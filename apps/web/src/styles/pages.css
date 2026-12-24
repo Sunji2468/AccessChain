@@ -98,3 +98,4 @@
 .venue-card { gap: var(--space-2); }
 .map-marker { position: relative; }
 .map-marker-cap { position: absolute; left: calc(100% + 6px); top: 50%; transform: translateY(-50%); white-space: nowrap; font: 600 0.78rem/1.2 var(--font-body); color: var(--c-ink); background: var(--c-surface); border: 1px solid var(--c-line); border-radius: 999px; padding: 0.15rem 0.55rem; box-shadow: var(--shadow-sm); pointer-events: none; }
+.entrance-btn .tag, .entrance-btn .status { justify-self: start; }
