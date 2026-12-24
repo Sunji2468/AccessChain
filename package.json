@@ -4,8 +4,13 @@
   "version": "0.1.0",
   "description": "AccessChain: complete-journey accessibility assessment on the open agentic web.",
   "type": "module",
-  "workspaces": ["packages/*", "apps/*"],
-  "engines": { "node": ">=22" },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "npm run dev -w @accesschain/web",
     "build": "npm run build -w @accesschain/core && npm run build -w @accesschain/web",
@@ -13,5 +18,6 @@
     "typecheck": "npm run typecheck -w @accesschain/core && npm run typecheck -w @accesschain/web",
     "agent:build": "npm run agent:build -w @accesschain/web",
     "agent:check": "npm run agent:check -w @accesschain/web"
-  }
+  },
+  "license": "Apache-2.0"
 }
