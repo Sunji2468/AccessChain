@@ -1,0 +1,34 @@
+# AccessChain Tasks
+
+A task is marked complete only after its verification step passed. Each completed task is committed and pushed to `https://github.com/Sunji2468/AccessChain.git`.
+
+- [x] 1. Reference runtime proof of concept (R1, R2)
+  - Verified: `npm test -w @accesschain/web` (5 Node tests on the real runtime), `npx playwright test` (Chromium, runtime UI), official `conformance/check_site.mjs` PASS locally with `--local-site`.
+- [x] 2. Specification documents in `.kiro/specs/accesschain/` (all)
+  - Verified: files exist and every later task references requirement IDs.
+- [ ] 3. Shared models and deterministic engine in `@accesschain/core` (R3, R18.2)
+  - [ ] 3.1 Zod schemas for requirement, segment, source, observation, journey, assessment
+  - [ ] 3.2 Freshness policy and evidence validation
+  - [ ] 3.3 Conflict detection and requirement evaluation
+  - [ ] 3.4 Segment and journey aggregation, preferences, recheck list, disclaimer
+  - [ ] 3.5 Alternative comparison and assessment diff
+  - [ ] 3.6 Wording lint test (no guarantee language) and determinism tests
+  - Verify: `npm test -w @accesschain/core` passes, `npm run typecheck`.
+- [ ] 4. Design system, landing page, Ari and planner layout (R6, R7, R8, R15, R16, R17)
+  - [ ] 4.1 Tokens, themes (light, dark, high contrast), typography, large-text setting
+  - [ ] 4.2 App shell, header, mobile bottom navigation
+  - [ ] 4.3 Landing page with illustration and illustrative outage demo
+  - [ ] 4.4 Ari character, states, hide/minimize, assistance panel shell
+  - [ ] 4.5 Journey planner form with requirements (essential vs preference) and sample journey
+  - Verify: Playwright at six widths, axe-core in both themes, reduced-motion check.
+  - **STOP for the owner's visual approval before task 5.**
+- [ ] 5. Interactive results, map, evidence explorer, alternatives (R9, R10, R12)
+- [ ] 6. Real data sources and browser-executed agent networks (R1, R2, R4, R5)
+  - [ ] 6.1 Verify MTA feeds, GTFS accessibility fields, licenses; write DATA_SOURCES.md
+  - [ ] 6.2 Adapters and timestamped fixtures
+  - [ ] 6.3 Full network (six agents), deterministic demo planner, BYOK path
+  - [ ] 6.4 Two peer agentic sites, links.json, consent flow, cross-origin execution
+- [ ] 7. Reports, saved journeys, mobile navigation, settings, monitoring (R11, R13, R14, R15)
+- [ ] 8. Reusable package polish, developer portal, AccessBench (R18, R19)
+- [ ] 9. Documentation set, SPEC_COMPLIANCE, deployment guide (R20)
+- [ ] 10. Final verification: real browser, axe audit, production build, public deployment, official conformance on the public URL (R21)
