@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("Ari's natural-language request runs the agent network and only proposes values", async ({ page }) => {
   await page.goto("/plan");
   await page.getByRole("button", { name: "Ask Ari" }).first().click();
-  await page.getByLabel("Describe your trip").fill("From Park Slope to the Brooklyn Museum at 10am, step-free, and return at 4pm.");
+  await page.getByLabel("Describe your trip").fill("From Prospect Park to the Brooklyn Botanic Garden at 10am, step-free, and return at 4pm.");
   await page.getByRole("button", { name: "Send" }).click();
 
   const log = page.getByRole("log", { name: "Conversation with Ari" });
@@ -20,8 +20,8 @@ test("Ari's natural-language request runs the agent network and only proposes va
   await expect(page.getByLabel("Start", { exact: true })).toHaveValue("");
   await expect(page.getByRole("heading", { name: "Ari proposed these values" })).toBeVisible();
   await page.getByRole("button", { name: "Apply to the form" }).click();
-  await expect(page.getByLabel("Start", { exact: true })).toHaveValue("park-slope-brooklyn");
-  await expect(page.getByLabel("Destination")).toHaveValue("brooklyn-museum");
+  await expect(page.getByLabel("Start", { exact: true })).toHaveValue("prospect-park-brooklyn");
+  await expect(page.getByLabel("Destination")).toHaveValue("brooklyn-botanic-garden");
   await expect(page.getByRole("checkbox", { name: "Step-free access" })).toBeChecked();
 });
 

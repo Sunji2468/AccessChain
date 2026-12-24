@@ -34,7 +34,8 @@ export type Level = z.infer<typeof LevelSchema>;
 export const ProvenanceSchema = z.enum(["live", "saved", "synthetic", "unavailable"]);
 export type Provenance = z.infer<typeof ProvenanceSchema>;
 
-export const AuthoritySchema = z.enum(["official", "user_reported", "derived"]);
+/** `self_attested`: the traveler confirms something about their own start. Adequate only for the departure segment. */
+export const AuthoritySchema = z.enum(["official", "user_reported", "derived", "self_attested"]);
 export type Authority = z.infer<typeof AuthoritySchema>;
 
 export const EVIDENCE_KINDS = [

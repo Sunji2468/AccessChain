@@ -6,9 +6,11 @@ export interface Settings {
   text: "normal" | "large";
   motion: "system" | "reduce";
   ari: "on" | "minimized" | "off";
+  /** Loads map tiles from a third-party tile server. Off keeps every request on this site and the data feeds. */
+  map: "on" | "off";
 }
 
-export const DEFAULT_SETTINGS: Settings = { theme: "system", contrast: "system", text: "normal", motion: "system", ari: "on" };
+export const DEFAULT_SETTINGS: Settings = { theme: "system", contrast: "system", text: "normal", motion: "system", ari: "on", map: "on" };
 export const SETTINGS_KEY = "accesschain.settings.v1";
 
 export function loadSettings(): Settings {
@@ -22,6 +24,7 @@ export function loadSettings(): Settings {
       text: parsed.text === "large" ? "large" : "normal",
       motion: parsed.motion === "reduce" ? "reduce" : "system",
       ari: parsed.ari === "off" || parsed.ari === "minimized" ? parsed.ari : "on",
+      map: parsed.map === "off" ? "off" : "on",
     };
   } catch {
     return DEFAULT_SETTINGS;

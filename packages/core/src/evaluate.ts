@@ -191,16 +191,22 @@ function evaluateWalk(segment: Segment, req: Requirement): { decision: Decision;
  * A newer observation from the same source and evidence kind replaces older ones, so a feed that
  * reports "in service" and later "out of service" does not conflict with itself. Observations with
  * the same timestamp are all kept, so a source contradicting itself at one instant stays visible.
+ * A failed read never supersedes an earlier successful one, so a feed outage cannot hide a known barrier.
  */
 function latestPerSource(all: Observation[]): { current: Observation[]; superseded: Observation[] } {
   const newest = new Map<string, number>();
   for (const o of all) {
+    if (o.finding === "source_unavailable") continue; // a failed read says nothing about the earlier state
     const key = `${o.sourceId}|${o.evidenceKind}`;
     newest.set(key, Math.max(newest.get(key) ?? -Infinity, observationTime(o)));
   }
   const current: Observation[] = [];
   const superseded: Observation[] = [];
   for (const o of all) {
+    if (o.finding === "source_unavailable") {
+      current.push(o);
+      continue;
+    }
     (observationTime(o) === newest.get(`${o.sourceId}|${o.evidenceKind}`) ? current : superseded).push(o);
   }
   return { current, superseded };
@@ -246,7 +252,13 @@ function evaluateRequirementCore(
   const failures = fresh.filter((o) => o.finding === "source_unavailable");
   const absences = relevant.filter((o) => o.basis === "absence_of_report" || o.finding === "unknown");
   const staleBarriers = stale.filter((o) => o.finding === "barrier" && o.basis === "positive_statement");
-  const adequate = supports.filter((o) => ctx.sources.get(o.sourceId)?.authority !== "user_reported");
+  // A user report is never enough alone. The traveler's own word counts only for their own departure.
+  const adequate = supports.filter((o) => {
+    const authority = ctx.sources.get(o.sourceId)?.authority;
+    if (authority === "user_reported") return false;
+    if (authority === "self_attested") return segment.kind === "departure";
+    return true;
+  });
 
   const refs = (list: Observation[], role: EvidenceRef["role"]): EvidenceRef[] =>
     list.map((o) => ({ observationId: o.id, role }));
@@ -324,7 +336,7 @@ function evaluateRequirementCore(
   if (supports.length > 0) {
     return {
       ...base,
-      ...decide("unverified", "USER_REPORT_ONLY", `The only support for ${label} at "${segment.label}" is a user report from ${srcName(ctx, supports[0]!)}. A user report is not enough on its own.`),
+      ...decide("unverified", "USER_REPORT_ONLY", `The only support for ${label} at "${segment.label}" is a report from ${srcName(ctx, supports[0]!)}. A report from a user is not enough on its own.`),
       evidence: refs(supports, "insufficient"),
     };
   }

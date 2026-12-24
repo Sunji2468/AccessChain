@@ -44,6 +44,8 @@ export default function SettingsPage() {
       <Choice name="motion" legend="Motion" value={settings.motion} onChange={(v) => update({ motion: v })} options={[["system", "Match my device"], ["reduce", "Reduce motion"]]} />
       <Choice name="ari" legend="Ari, the travel companion" value={settings.ari} onChange={(v) => update({ ari: v })} options={[["on", "Show Ari"], ["minimized", "Minimize Ari"], ["off", "Turn Ari off"]]} hint="Every feature works without Ari." />
 
+      <Choice name="map" legend="Map" value={settings.map} onChange={(v) => update({ map: v })} options={[["on", "Show the map"], ["off", "List only"]]} hint="The map loads tiles from OpenFreeMap, which sees your IP address. Choose List only to avoid that. Everything on the map is also in the list." />
+
       <section id="privacy" aria-labelledby="privacy-title">
         <h2 id="privacy-title">What is stored on this device</h2>
         <ul>

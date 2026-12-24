@@ -30,5 +30,6 @@ export interface Coverage {
   note: string;
   locations: LocationEntry[];
   samples: SampleEntry[];
+  journeys: Array<{ id: string; originId: string; destinationId: string; label: string }>;
   requirements: RequirementInfo[];
 }

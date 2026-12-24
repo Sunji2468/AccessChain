@@ -44,6 +44,11 @@ export default function Plan() {
     if (draft.returnAt && draft.departAt && draft.returnAt <= draft.departAt) e["return"] = "The return time must be after the departure time.";
     const walk = draft.requirements.find((r) => r.kind === "max_walk");
     if (walk?.included && !(Number(walk.maxMeters) >= 50)) e["maxMeters"] = "Enter a walking limit of at least 50 meters.";
+    if (draft.originId && draft.destinationId && !cov.journeys.some((j) => j.originId === draft.originId && j.destinationId === draft.destinationId)) {
+      e["pair"] = `No assessed route exists between these two places yet. Assessed journeys: ${cov.journeys.map((j) => j.label).join("; ")}.`;
+    } else if ((draft.originText.trim() && !draft.originId) || (draft.destinationText.trim() && !draft.destinationId)) {
+      e["pair"] = "Typed places cannot be assessed in this version. Choose places from the lists, or use a sample.";
+    }
     if (!draft.requirements.some((r) => r.included && r.level === "essential")) e["requirements"] = "Choose at least one essential need, or the journey has nothing to be checked against.";
     return e;
   }
@@ -95,7 +100,7 @@ export default function Plan() {
           {errorList.length > 0 && (
             <div className="error-summary" role="alert" tabIndex={-1} ref={summary}>
               <h2>Please fix {errorList.length === 1 ? "this" : "these"} before continuing</h2>
-              <ul>{errorList.map(([k, v]) => (<li key={k}><a href={`#${k === "requirements" ? "req-legend" : k}`}>{v}</a></li>))}</ul>
+              <ul>{errorList.map(([k, v]) => (<li key={k}><a href={`#${k === "requirements" ? "req-legend" : k === "pair" ? "origin" : k}`}>{v}</a></li>))}</ul>
             </div>
           )}
 

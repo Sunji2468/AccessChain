@@ -1,0 +1,56 @@
+{
+ "schema": "accesschain.capture/0",
+ "capturedAt": "2026-12-24T17:59:00.000Z",
+ "feedsCapturedAt": "2026-12-24T17:55:39.087Z",
+ "script": "apps/web/scripts/capture-fixtures.mjs",
+ "inputs": [
+  {
+   "id": "mta-stations",
+   "url": "https://data.ny.gov/resource/39hk-dx4f.json?$limit=2000",
+   "bytes": 285417,
+   "sha256": "40f829816b08434dfd23ddd6e2b75a98ad7bd9bc2c00861c9a257726435cb0cb",
+   "records": 496
+  },
+  {
+   "id": "mta-equipment",
+   "url": "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fnyct_ene.json",
+   "bytes": 44157,
+   "sha256": "68e9108ba7a1971f071a28b0e0b0dec3cf775da6a3ea9f3aebb50f11e392813c",
+   "records": 107
+  },
+  {
+   "id": "mta-equipment-inventory",
+   "url": "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fnyct_ene_equipments.json",
+   "bytes": 643543,
+   "sha256": "51f550146236b0b98682f3de024001701dabfc3cfe67f615fb3761616c90259e",
+   "records": 707
+  },
+  {
+   "id": "mta-gtfs",
+   "url": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_subway.zip",
+   "bytes": 5606305,
+   "sha256": "acb122715bd90aeacf61f4559722ccf0b7de9c63317200a6dd7480246488f1e6",
+   "hasWheelchairBoarding": false,
+   "hasWheelchairAccessible": false,
+   "hasPathways": false
+  }
+ ],
+ "manualReads": [
+  {
+   "id": "venue-queens-museum",
+   "readAt": "2026-12-24T17:58:00.000Z",
+   "method": "Page read by hand; failed requests are recorded as unavailable observations."
+  },
+  {
+   "id": "venue-amnh",
+   "readAt": "2026-12-24T17:57:00.000Z",
+   "method": "Page read by hand; failed requests are recorded as unavailable observations."
+  },
+  {
+   "id": "venue-bbg",
+   "readAt": "2026-12-24T17:59:00.000Z",
+   "method": "Page read by hand; failed requests are recorded as unavailable observations."
+  }
+ ],
+ "coordinates": "Venue coordinates from OpenStreetMap Nominatim (ODbL) on the capture date. Station coordinates from the MTA stations dataset."
+}

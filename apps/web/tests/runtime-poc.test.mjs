@@ -75,8 +75,8 @@ test("front agent delegates to the evidence agent, which calls a real site actio
   const model = new ScriptedModel([
     { tool: "evidence_agent", arguments: { request: "Which journeys can you assess?" } },
     { tool: "website_list_supported_journeys", arguments: {} },
-    { text: "Three sample journeys are available: sample-queens, sample-brooklyn and sample-manhattan." },
-    { text: "I can assess sample-queens, sample-brooklyn and sample-manhattan." },
+    { text: "Three sample journeys are available: sample-queens, sample-inwood and sample-brooklyn." },
+    { text: "I can assess sample-queens, sample-inwood and sample-brooklyn." },
   ]);
   const ctx = context(loaded, actions, model);
   const result = await runAgent(ctx, ctx.frontMan, "Which journeys can you assess?", null, []);
@@ -87,7 +87,7 @@ test("front agent delegates to the evidence agent, which calls a real site actio
   assert.ok(model.toolNames(1).includes("website_list_supported_journeys"));
   const actionResult = model.toolResults(2)[0];
   assert.equal(actionResult.status, "succeeded");
-  assert.deepEqual(actionResult.result.journeys.map((j) => j.id), ["sample-queens", "sample-brooklyn", "sample-manhattan"]);
+  assert.deepEqual(actionResult.result.journeys.map((j) => j.id), ["sample-queens", "sample-inwood", "sample-brooklyn"]);
   assert.match(result.text, /sample-queens/);
 
   // The runtime recorded real agent and tool spans for this run.
@@ -126,7 +126,7 @@ test("proposing a journey request validates ids against the published coverage",
   const loaded = await load();
   const actions = await registry();
   const model = new ScriptedModel([
-    { tool: "website_propose_journey_request", arguments: { originId: "atlantis", destinationId: "met" } },
+    { tool: "website_propose_journey_request", arguments: { originId: "atlantis", destinationId: "amnh" } },
     { text: "That start is not supported." },
   ]);
   const ctx = context(loaded, actions, model);
@@ -139,13 +139,13 @@ test("proposing a journey request validates ids against the published coverage",
 test("a valid proposal reaches the page object and is not applied by the agent", async () => {
   const loaded = await load();
   const actions = await registry();
-  const proposal = { originId: "park-slope-brooklyn", destinationId: "brooklyn-museum", departTime: "10:00", requirements: [{ kind: "step_free", level: "essential" }] };
+  const proposal = { originId: "prospect-park-brooklyn", destinationId: "brooklyn-botanic-garden", departTime: "10:00", requirements: [{ kind: "step_free", level: "essential" }] };
   const model = new ScriptedModel([
     { tool: "website_propose_journey_request", arguments: proposal },
     { text: "I proposed the request. Please review it." },
   ]);
   const ctx = context(loaded, actions, model);
-  await runAgent(ctx, ctx.frontMan, "Park Slope to the Brooklyn Museum at 10, step-free", null, []);
+  await runAgent(ctx, ctx.frontMan, "Prospect Park to the botanic garden at 10, step-free", null, []);
   assert.deepEqual(globalThis.AccessChainPage.proposals, [proposal]);
   assert.equal(model.toolResults(1)[0].result.applied, false);
 });
@@ -155,7 +155,7 @@ test("the page refuses a malformed time and records nothing", async () => {
   const actions = await registry();
   const before = globalThis.AccessChainPage.proposals.length;
   const model = new ScriptedModel([
-    { tool: "website_propose_journey_request", arguments: { destinationId: "met", departTime: "25:99" } },
+    { tool: "website_propose_journey_request", arguments: { destinationId: "amnh", departTime: "25:99" } },
     { text: "That time is not valid." },
   ]);
   const ctx = context(loaded, actions, model);

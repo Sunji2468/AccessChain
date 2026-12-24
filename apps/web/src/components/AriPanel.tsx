@@ -10,8 +10,8 @@ import { useAriState } from "./AriCompanion";
 import { IconClose, IconSend } from "./icons";
 
 const SUGGESTIONS = [
-  "From Park Slope to the Brooklyn Museum at 10am, step-free, and return at 4pm.",
-  "I use a wheelchair and need an accessible restroom. Going to the Met at 11am from Washington Heights.",
+  "From Prospect Park to the Brooklyn Botanic Garden at 10am, step-free, and return at 4pm.",
+  "I use a wheelchair and need an accessible restroom. Going to the American Museum of Natural History at 11am from Inwood.",
   "Which sample journeys can you assess?",
 ];
 

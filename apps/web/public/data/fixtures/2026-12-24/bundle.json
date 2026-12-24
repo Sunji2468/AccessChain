@@ -1,0 +1,2712 @@
+{
+ "schema": "accesschain.fixtures/0",
+ "city": "nyc",
+ "capturedAt": "2026-12-24T17:59:00.000Z",
+ "feedsCapturedAt": "2026-12-24T17:55:39.087Z",
+ "provenance": "saved",
+ "sources": [
+  {
+   "id": "mta-stations",
+   "name": "MTA Subway Stations (data.ny.gov)",
+   "url": "https://data.ny.gov/Transportation/MTA-Subway-Stations/39hk-dx4f",
+   "authority": "official",
+   "attribution": "Data from the Metropolitan Transportation Authority via data.ny.gov. Not an MTA product and not endorsed by the MTA."
+  },
+  {
+   "id": "mta-equipment",
+   "name": "MTA elevator and escalator outage feed",
+   "url": "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fnyct_ene.json",
+   "authority": "official",
+   "attribution": "Data obtained from an MTA server. Not endorsed by the MTA."
+  },
+  {
+   "id": "mta-equipment-inventory",
+   "name": "MTA elevator and escalator equipment inventory",
+   "url": "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fnyct_ene_equipments.json",
+   "authority": "official",
+   "attribution": "Data obtained from an MTA server. Not endorsed by the MTA."
+  },
+  {
+   "id": "mta-gtfs",
+   "name": "MTA subway static GTFS",
+   "url": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_subway.zip",
+   "authority": "official",
+   "attribution": "Data obtained from an MTA server. Not endorsed by the MTA."
+  },
+  {
+   "id": "venue-queens-museum",
+   "name": "Queens Museum: Accessibility",
+   "url": "https://queensmuseum.org/visit/accessibility",
+   "authority": "official"
+  },
+  {
+   "id": "venue-amnh",
+   "name": "American Museum of Natural History: Accessibility",
+   "url": "https://www.amnh.org/plan-your-visit/accessibility",
+   "authority": "official"
+  },
+  {
+   "id": "venue-bbg",
+   "name": "Brooklyn Botanic Garden: Accessibility",
+   "url": "https://www.bbg.org/visit/accessibility",
+   "authority": "official"
+  },
+  {
+   "id": "osm",
+   "name": "OpenStreetMap contributors (Nominatim)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "authority": "derived",
+   "license": "ODbL 1.0",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ ],
+ "gtfsFacts": {
+  "hasWheelchairBoarding": false,
+  "hasWheelchairAccessible": false,
+  "hasPathways": false
+ },
+ "journeys": [
+  {
+   "id": "jh-queens-museum",
+   "label": "Jackson Heights to Queens Museum",
+   "originId": "jackson-heights-queens",
+   "destinationId": "queens-museum",
+   "alternativeOf": null,
+   "journey": {
+    "id": "jh-queens-museum",
+    "label": "Jackson Heights to Queens Museum",
+    "city": "nyc",
+    "segments": [
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "dep",
+      "kind": "departure",
+      "label": "Leave home"
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "entry",
+      "kind": "station_entry",
+      "label": "Enter 74 St-Broadway",
+      "coordinates": {
+       "lat": 40.746848,
+       "lon": -73.891394
+      },
+      "requiredEvidence": [
+       "equipment_status"
+      ]
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "board0",
+      "kind": "boarding",
+      "label": "Board the 7 train at 74 St-Broadway",
+      "coordinates": {
+       "lat": 40.746848,
+       "lon": -73.891394
+      }
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "ride0",
+      "kind": "ride",
+      "label": "Ride the 7 train toward Mets-Willets Point"
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "exit",
+      "kind": "station_exit",
+      "label": "Exit at Mets-Willets Point",
+      "coordinates": {
+       "lat": 40.754622,
+       "lon": -73.845625
+      }
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "walk",
+      "kind": "walk",
+      "label": "Walk from the station to Queens Museum"
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "dest",
+      "kind": "destination_entrance",
+      "label": "Queens Museum entrance",
+      "coordinates": {
+       "lat": 40.745869,
+       "lon": -73.846741
+      }
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "facilities",
+      "kind": "destination_facilities",
+      "label": "Queens Museum facilities",
+      "coordinates": {
+       "lat": 40.745869,
+       "lon": -73.846741
+      }
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-walk",
+      "kind": "walk",
+      "label": "Walk from Queens Museum to the station"
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-entry",
+      "kind": "station_entry",
+      "label": "Enter Mets-Willets Point",
+      "coordinates": {
+       "lat": 40.754622,
+       "lon": -73.845625
+      }
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-board0",
+      "kind": "boarding",
+      "label": "Board the return 7 train",
+      "coordinates": {
+       "lat": 40.746848,
+       "lon": -73.891394
+      }
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-ride0",
+      "kind": "ride",
+      "label": "Ride back"
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-exit",
+      "kind": "station_exit",
+      "label": "Exit at 74 St-Broadway",
+      "coordinates": {
+       "lat": 40.746848,
+       "lon": -73.891394
+      },
+      "requiredEvidence": [
+       "equipment_status"
+      ]
+     }
+    ],
+    "returnRequested": false,
+    "transfers": 0
+   },
+   "observations": [
+    {
+     "id": "jh-queens-museum.entry.1",
+     "segmentId": "entry",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "static_facility",
+     "sourceId": "mta-stations",
+     "excerpt": "ada=1",
+     "basis": "positive_statement",
+     "finding": "supported",
+     "claim": "MTA lists 74 St-Broadway (7) station entrance as fully ADA accessible."
+    },
+    {
+     "id": "jh-queens-museum.entry.2",
+     "segmentId": "entry",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "equipment_status",
+     "sourceId": "mta-equipment",
+     "finding": "unknown",
+     "basis": "absence_of_report",
+     "claim": "No current outage was listed for EL420 at capture. The feed lists outages only, so this is not confirmation that the equipment works. EL420 has an outage scheduled to begin 01/07/2027 10:00:00 PM.",
+     "excerpt": "Checked 107 listed outages."
+    },
+    {
+     "id": "jh-queens-museum.board0.3",
+     "segmentId": "board0",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "step_free",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-gtfs",
+     "claim": "MTA subway GTFS does not publish wheelchair_boarding, so it cannot say whether this part is accessible.",
+     "failureReason": "wheelchair_boarding is not a column in the subway feed (checked stops.txt in gtfs_subway.zip)."
+    },
+    {
+     "id": "jh-queens-museum.ride0.4",
+     "segmentId": "ride0",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "wheelchair_vehicle",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-gtfs",
+     "claim": "MTA subway GTFS does not publish wheelchair_accessible, so it cannot say whether this part is accessible.",
+     "failureReason": "wheelchair_accessible is not a column in the subway feed (checked trips.txt in gtfs_subway.zip)."
+    },
+    {
+     "id": "jh-queens-museum.exit.5",
+     "segmentId": "exit",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "static_facility",
+     "sourceId": "mta-stations",
+     "excerpt": "ada=0",
+     "basis": "positive_statement",
+     "finding": "barrier",
+     "claim": "MTA lists Mets-Willets Point (7) exit as not ADA accessible."
+    },
+    {
+     "id": "jh-queens-museum.dest.6",
+     "segmentId": "dest",
+     "retrievedAt": "2026-12-24T17:58:00.000Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "finding": "supported",
+     "basis": "positive_statement",
+     "evidenceKind": "venue_statement",
+     "sourceId": "venue-queens-museum",
+     "claim": "The Queens Museum says it is accessible to wheelchair and mobility-device users.",
+     "excerpt": "The Museum is accessible to wheelchair and mobility-device users."
+    },
+    {
+     "id": "jh-queens-museum.exit.5r",
+     "segmentId": "r-entry",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "static_facility",
+     "sourceId": "mta-stations",
+     "excerpt": "ada=0",
+     "basis": "positive_statement",
+     "finding": "barrier",
+     "claim": "MTA lists Mets-Willets Point (7) exit as not ADA accessible."
+    },
+    {
+     "id": "jh-queens-museum.board0.3r",
+     "segmentId": "r-board0",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "step_free",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-gtfs",
+     "claim": "MTA subway GTFS does not publish wheelchair_boarding, so it cannot say whether this part is accessible.",
+     "failureReason": "wheelchair_boarding is not a column in the subway feed (checked stops.txt in gtfs_subway.zip)."
+    },
+    {
+     "id": "jh-queens-museum.ride0.4r",
+     "segmentId": "r-ride0",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "wheelchair_vehicle",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-gtfs",
+     "claim": "MTA subway GTFS does not publish wheelchair_accessible, so it cannot say whether this part is accessible.",
+     "failureReason": "wheelchair_accessible is not a column in the subway feed (checked trips.txt in gtfs_subway.zip)."
+    },
+    {
+     "id": "jh-queens-museum.entry.1r",
+     "segmentId": "r-exit",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "static_facility",
+     "sourceId": "mta-stations",
+     "excerpt": "ada=1",
+     "basis": "positive_statement",
+     "finding": "supported",
+     "claim": "MTA lists 74 St-Broadway (7) station entrance as fully ADA accessible."
+    },
+    {
+     "id": "jh-queens-museum.entry.2r",
+     "segmentId": "r-exit",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "equipment_status",
+     "sourceId": "mta-equipment",
+     "finding": "unknown",
+     "basis": "absence_of_report",
+     "claim": "No current outage was listed for EL420 at capture. The feed lists outages only, so this is not confirmation that the equipment works. EL420 has an outage scheduled to begin 01/07/2027 10:00:00 PM.",
+     "excerpt": "Checked 107 listed outages."
+    }
+   ],
+   "segmentMeta": {
+    "dep": {},
+    "entry": {
+     "stopId": "710",
+     "station": "74 St-Broadway",
+     "equipment": [
+      {
+       "no": "EL420",
+       "serving": "Roosevelt Av & 74 St (SE corner) to Flushing Mn St-bound 7 plat & E/F/M/R/7 mezzanines.",
+       "redundant": false
+      }
+     ]
+    },
+    "board0": {
+     "stopId": "710"
+    },
+    "ride0": {
+     "scheduledMinutes": 9.5,
+     "scheduledTrips": 256,
+     "scheduledMethod": "Median scheduled in-vehicle minutes between the two stops, MTA static GTFS weekday trips. Excludes walking, waiting and transfers."
+    },
+    "exit": {
+     "stopId": "702",
+     "station": "Mets-Willets Point",
+     "equipment": []
+    },
+    "walk": {
+     "note": "No walking route or distance is recorded because no routing provider is connected."
+    },
+    "dest": {
+     "venue": "queens-museum",
+     "note": "The statement is general. It does not describe a specific entrance, and the page also says the museum is researching ways to improve physical accessibility."
+    },
+    "facilities": {},
+    "r-walk": {
+     "note": "No walking route or distance is recorded because no routing provider is connected.",
+     "returnOf": "walk"
+    },
+    "r-entry": {
+     "stopId": "702",
+     "station": "Mets-Willets Point",
+     "equipment": [],
+     "returnOf": "exit"
+    },
+    "r-board0": {
+     "stopId": "710",
+     "returnOf": "board0"
+    },
+    "r-ride0": {
+     "scheduledMinutes": 9.5,
+     "scheduledTrips": 256,
+     "scheduledMethod": "Median scheduled in-vehicle minutes between the two stops, MTA static GTFS weekday trips. Excludes walking, waiting and transfers.",
+     "returnOf": "ride0"
+    },
+    "r-exit": {
+     "stopId": "710",
+     "station": "74 St-Broadway",
+     "equipment": [
+      {
+       "no": "EL420",
+       "serving": "Roosevelt Av & 74 St (SE corner) to Flushing Mn St-bound 7 plat & E/F/M/R/7 mezzanines.",
+       "redundant": false
+      }
+     ],
+     "returnOf": "entry"
+    }
+   },
+   "sourceIds": [
+    "mta-stations",
+    "mta-equipment",
+    "mta-gtfs",
+    "venue-queens-museum"
+   ],
+   "notes": [
+    "The statement is general. It does not describe a specific entrance, and the page also says the museum is researching ways to improve physical accessibility."
+   ]
+  },
+  {
+   "id": "jh-queens-museum-via-flushing",
+   "label": "Via Flushing-Main St",
+   "originId": "jackson-heights-queens",
+   "destinationId": "queens-museum",
+   "alternativeOf": "jh-queens-museum",
+   "journey": {
+    "id": "jh-queens-museum-via-flushing",
+    "label": "Via Flushing-Main St",
+    "city": "nyc",
+    "segments": [
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "dep",
+      "kind": "departure",
+      "label": "Leave home"
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "entry",
+      "kind": "station_entry",
+      "label": "Enter 74 St-Broadway",
+      "coordinates": {
+       "lat": 40.746848,
+       "lon": -73.891394
+      },
+      "requiredEvidence": [
+       "equipment_status"
+      ]
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "board0",
+      "kind": "boarding",
+      "label": "Board the 7 train at 74 St-Broadway",
+      "coordinates": {
+       "lat": 40.746848,
+       "lon": -73.891394
+      }
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "ride0",
+      "kind": "ride",
+      "label": "Ride the 7 train toward Flushing-Main St"
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "exit",
+      "kind": "station_exit",
+      "label": "Exit at Flushing-Main St",
+      "coordinates": {
+       "lat": 40.7596,
+       "lon": -73.83003
+      },
+      "requiredEvidence": [
+       "equipment_status"
+      ]
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "walk",
+      "kind": "walk",
+      "label": "Walk from the station to Queens Museum"
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "dest",
+      "kind": "destination_entrance",
+      "label": "Queens Museum entrance",
+      "coordinates": {
+       "lat": 40.745869,
+       "lon": -73.846741
+      }
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "facilities",
+      "kind": "destination_facilities",
+      "label": "Queens Museum facilities",
+      "coordinates": {
+       "lat": 40.745869,
+       "lon": -73.846741
+      }
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-walk",
+      "kind": "walk",
+      "label": "Walk from Queens Museum to the station"
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-entry",
+      "kind": "station_entry",
+      "label": "Enter Flushing-Main St",
+      "coordinates": {
+       "lat": 40.7596,
+       "lon": -73.83003
+      },
+      "requiredEvidence": [
+       "equipment_status"
+      ]
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-board0",
+      "kind": "boarding",
+      "label": "Board the return 7 train",
+      "coordinates": {
+       "lat": 40.746848,
+       "lon": -73.891394
+      }
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-ride0",
+      "kind": "ride",
+      "label": "Ride back"
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-exit",
+      "kind": "station_exit",
+      "label": "Exit at 74 St-Broadway",
+      "coordinates": {
+       "lat": 40.746848,
+       "lon": -73.891394
+      },
+      "requiredEvidence": [
+       "equipment_status"
+      ]
+     }
+    ],
+    "returnRequested": false,
+    "transfers": 0
+   },
+   "observations": [
+    {
+     "id": "jh-queens-museum-via-flushing.entry.1",
+     "segmentId": "entry",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "static_facility",
+     "sourceId": "mta-stations",
+     "excerpt": "ada=1",
+     "basis": "positive_statement",
+     "finding": "supported",
+     "claim": "MTA lists 74 St-Broadway (7) station entrance as fully ADA accessible."
+    },
+    {
+     "id": "jh-queens-museum-via-flushing.entry.2",
+     "segmentId": "entry",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "equipment_status",
+     "sourceId": "mta-equipment",
+     "finding": "unknown",
+     "basis": "absence_of_report",
+     "claim": "No current outage was listed for EL420 at capture. The feed lists outages only, so this is not confirmation that the equipment works. EL420 has an outage scheduled to begin 01/07/2027 10:00:00 PM.",
+     "excerpt": "Checked 107 listed outages."
+    },
+    {
+     "id": "jh-queens-museum-via-flushing.board0.3",
+     "segmentId": "board0",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "step_free",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-gtfs",
+     "claim": "MTA subway GTFS does not publish wheelchair_boarding, so it cannot say whether this part is accessible.",
+     "failureReason": "wheelchair_boarding is not a column in the subway feed (checked stops.txt in gtfs_subway.zip)."
+    },
+    {
+     "id": "jh-queens-museum-via-flushing.ride0.4",
+     "segmentId": "ride0",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "wheelchair_vehicle",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-gtfs",
+     "claim": "MTA subway GTFS does not publish wheelchair_accessible, so it cannot say whether this part is accessible.",
+     "failureReason": "wheelchair_accessible is not a column in the subway feed (checked trips.txt in gtfs_subway.zip)."
+    },
+    {
+     "id": "jh-queens-museum-via-flushing.exit.5",
+     "segmentId": "exit",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "static_facility",
+     "sourceId": "mta-stations",
+     "excerpt": "ada=1",
+     "basis": "positive_statement",
+     "finding": "supported",
+     "claim": "MTA lists Flushing-Main St (7) exit as fully ADA accessible."
+    },
+    {
+     "id": "jh-queens-museum-via-flushing.exit.6",
+     "segmentId": "exit",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "equipment_status",
+     "sourceId": "mta-equipment",
+     "finding": "unknown",
+     "basis": "absence_of_report",
+     "claim": "No current outage was listed for EL414 at capture. The feed lists outages only, so this is not confirmation that the equipment works.",
+     "excerpt": "Checked 107 listed outages."
+    },
+    {
+     "id": "jh-queens-museum-via-flushing.dest.7",
+     "segmentId": "dest",
+     "retrievedAt": "2026-12-24T17:58:00.000Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "finding": "supported",
+     "basis": "positive_statement",
+     "evidenceKind": "venue_statement",
+     "sourceId": "venue-queens-museum",
+     "claim": "The Queens Museum says it is accessible to wheelchair and mobility-device users.",
+     "excerpt": "The Museum is accessible to wheelchair and mobility-device users."
+    },
+    {
+     "id": "jh-queens-museum-via-flushing.exit.5r",
+     "segmentId": "r-entry",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "static_facility",
+     "sourceId": "mta-stations",
+     "excerpt": "ada=1",
+     "basis": "positive_statement",
+     "finding": "supported",
+     "claim": "MTA lists Flushing-Main St (7) exit as fully ADA accessible."
+    },
+    {
+     "id": "jh-queens-museum-via-flushing.exit.6r",
+     "segmentId": "r-entry",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "equipment_status",
+     "sourceId": "mta-equipment",
+     "finding": "unknown",
+     "basis": "absence_of_report",
+     "claim": "No current outage was listed for EL414 at capture. The feed lists outages only, so this is not confirmation that the equipment works.",
+     "excerpt": "Checked 107 listed outages."
+    },
+    {
+     "id": "jh-queens-museum-via-flushing.board0.3r",
+     "segmentId": "r-board0",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "step_free",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-gtfs",
+     "claim": "MTA subway GTFS does not publish wheelchair_boarding, so it cannot say whether this part is accessible.",
+     "failureReason": "wheelchair_boarding is not a column in the subway feed (checked stops.txt in gtfs_subway.zip)."
+    },
+    {
+     "id": "jh-queens-museum-via-flushing.ride0.4r",
+     "segmentId": "r-ride0",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "wheelchair_vehicle",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-gtfs",
+     "claim": "MTA subway GTFS does not publish wheelchair_accessible, so it cannot say whether this part is accessible.",
+     "failureReason": "wheelchair_accessible is not a column in the subway feed (checked trips.txt in gtfs_subway.zip)."
+    },
+    {
+     "id": "jh-queens-museum-via-flushing.entry.1r",
+     "segmentId": "r-exit",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "static_facility",
+     "sourceId": "mta-stations",
+     "excerpt": "ada=1",
+     "basis": "positive_statement",
+     "finding": "supported",
+     "claim": "MTA lists 74 St-Broadway (7) station entrance as fully ADA accessible."
+    },
+    {
+     "id": "jh-queens-museum-via-flushing.entry.2r",
+     "segmentId": "r-exit",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "equipment_status",
+     "sourceId": "mta-equipment",
+     "finding": "unknown",
+     "basis": "absence_of_report",
+     "claim": "No current outage was listed for EL420 at capture. The feed lists outages only, so this is not confirmation that the equipment works. EL420 has an outage scheduled to begin 01/07/2027 10:00:00 PM.",
+     "excerpt": "Checked 107 listed outages."
+    }
+   ],
+   "segmentMeta": {
+    "dep": {},
+    "entry": {
+     "stopId": "710",
+     "station": "74 St-Broadway",
+     "equipment": [
+      {
+       "no": "EL420",
+       "serving": "Roosevelt Av & 74 St (SE corner) to Flushing Mn St-bound 7 plat & E/F/M/R/7 mezzanines.",
+       "redundant": false
+      }
+     ]
+    },
+    "board0": {
+     "stopId": "710"
+    },
+    "ride0": {
+     "scheduledMinutes": 13,
+     "scheduledTrips": 228,
+     "scheduledMethod": "Median scheduled in-vehicle minutes between the two stops, MTA static GTFS weekday trips. Excludes walking, waiting and transfers."
+    },
+    "exit": {
+     "stopId": "701",
+     "station": "Flushing-Main St",
+     "equipment": [
+      {
+       "no": "EL414",
+       "serving": "East of Main St & Roosevelt Ave to Manhattan-bound platform.",
+       "redundant": false
+      }
+     ]
+    },
+    "walk": {
+     "note": "This option ends at an accessible station. No route from Flushing-Main St to the Queens Museum is recorded, so that part is not assessed."
+    },
+    "dest": {
+     "venue": "queens-museum"
+    },
+    "facilities": {},
+    "r-walk": {
+     "note": "This option ends at an accessible station. No route from Flushing-Main St to the Queens Museum is recorded, so that part is not assessed.",
+     "returnOf": "walk"
+    },
+    "r-entry": {
+     "stopId": "701",
+     "station": "Flushing-Main St",
+     "equipment": [
+      {
+       "no": "EL414",
+       "serving": "East of Main St & Roosevelt Ave to Manhattan-bound platform.",
+       "redundant": false
+      }
+     ],
+     "returnOf": "exit"
+    },
+    "r-board0": {
+     "stopId": "710",
+     "returnOf": "board0"
+    },
+    "r-ride0": {
+     "scheduledMinutes": 13,
+     "scheduledTrips": 228,
+     "scheduledMethod": "Median scheduled in-vehicle minutes between the two stops, MTA static GTFS weekday trips. Excludes walking, waiting and transfers.",
+     "returnOf": "ride0"
+    },
+    "r-exit": {
+     "stopId": "710",
+     "station": "74 St-Broadway",
+     "equipment": [
+      {
+       "no": "EL420",
+       "serving": "Roosevelt Av & 74 St (SE corner) to Flushing Mn St-bound 7 plat & E/F/M/R/7 mezzanines.",
+       "redundant": false
+      }
+     ],
+     "returnOf": "entry"
+    }
+   },
+   "sourceIds": [
+    "mta-stations",
+    "mta-equipment",
+    "mta-gtfs",
+    "venue-queens-museum"
+   ],
+   "notes": [
+    "This option ends at an accessible station. No route from Flushing-Main St to the Queens Museum is recorded, so that part is not assessed."
+   ]
+  },
+  {
+   "id": "pp-brooklyn-botanic",
+   "label": "Prospect Park area to Brooklyn Botanic Garden",
+   "originId": "prospect-park-brooklyn",
+   "destinationId": "brooklyn-botanic-garden",
+   "alternativeOf": null,
+   "journey": {
+    "id": "pp-brooklyn-botanic",
+    "label": "Prospect Park area to Brooklyn Botanic Garden",
+    "city": "nyc",
+    "segments": [
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "dep",
+      "kind": "departure",
+      "label": "Leave home"
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "entry",
+      "kind": "station_entry",
+      "label": "Enter Prospect Park",
+      "coordinates": {
+       "lat": 40.661614,
+       "lon": -73.962246
+      },
+      "requiredEvidence": [
+       "equipment_status"
+      ]
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "board0",
+      "kind": "boarding",
+      "label": "Board the Q train at Prospect Park",
+      "coordinates": {
+       "lat": 40.661614,
+       "lon": -73.962246
+      }
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "ride0",
+      "kind": "ride",
+      "label": "Ride the Q train toward Atlantic Av-Barclays Ctr"
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "transfer",
+      "kind": "transfer",
+      "label": "Transfer at Atlantic Av-Barclays Ctr",
+      "coordinates": {
+       "lat": 40.68446,
+       "lon": -73.97689
+      },
+      "requiredEvidence": [
+       "equipment_status"
+      ]
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "board1",
+      "kind": "boarding",
+      "label": "Board the 2 train at Atlantic Av-Barclays Ctr",
+      "coordinates": {
+       "lat": 40.684359,
+       "lon": -73.977666
+      }
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "ride1",
+      "kind": "ride",
+      "label": "Ride the 2 train toward Eastern Pkwy-Brooklyn Museum"
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "exit",
+      "kind": "station_exit",
+      "label": "Exit at Eastern Pkwy-Brooklyn Museum",
+      "coordinates": {
+       "lat": 40.671987,
+       "lon": -73.964375
+      }
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "walk",
+      "kind": "walk",
+      "label": "Walk from the station to Brooklyn Botanic Garden"
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "dest",
+      "kind": "destination_entrance",
+      "label": "Brooklyn Botanic Garden entrance",
+      "coordinates": {
+       "lat": 40.667662,
+       "lon": -73.963626
+      }
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "facilities",
+      "kind": "destination_facilities",
+      "label": "Brooklyn Botanic Garden facilities",
+      "coordinates": {
+       "lat": 40.667662,
+       "lon": -73.963626
+      }
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-walk",
+      "kind": "walk",
+      "label": "Walk from Brooklyn Botanic Garden to the station"
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-entry",
+      "kind": "station_entry",
+      "label": "Enter Eastern Pkwy-Brooklyn Museum",
+      "coordinates": {
+       "lat": 40.671987,
+       "lon": -73.964375
+      }
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-board1",
+      "kind": "boarding",
+      "label": "Board the return 2 train",
+      "coordinates": {
+       "lat": 40.684359,
+       "lon": -73.977666
+      }
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-ride1",
+      "kind": "ride",
+      "label": "Ride back"
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-transfer",
+      "kind": "transfer",
+      "label": "Transfer at Atlantic Av-Barclays Ctr",
+      "coordinates": {
+       "lat": 40.68446,
+       "lon": -73.97689
+      },
+      "requiredEvidence": [
+       "equipment_status"
+      ]
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-board0",
+      "kind": "boarding",
+      "label": "Board the return Q train",
+      "coordinates": {
+       "lat": 40.661614,
+       "lon": -73.962246
+      }
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-ride0",
+      "kind": "ride",
+      "label": "Ride back"
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-exit",
+      "kind": "station_exit",
+      "label": "Exit at Prospect Park",
+      "coordinates": {
+       "lat": 40.661614,
+       "lon": -73.962246
+      },
+      "requiredEvidence": [
+       "equipment_status"
+      ]
+     }
+    ],
+    "returnRequested": false,
+    "transfers": 1
+   },
+   "observations": [
+    {
+     "id": "pp-brooklyn-botanic.entry.1",
+     "segmentId": "entry",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "static_facility",
+     "sourceId": "mta-stations",
+     "excerpt": "ada=1",
+     "basis": "positive_statement",
+     "finding": "supported",
+     "claim": "MTA lists Prospect Park (B Q S) station entrance as fully ADA accessible."
+    },
+    {
+     "id": "pp-brooklyn-botanic.entry.2",
+     "segmentId": "entry",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "equipment_status",
+     "sourceId": "mta-equipment",
+     "finding": "unknown",
+     "basis": "absence_of_report",
+     "claim": "No current outage was listed for EL382 at capture. The feed lists outages only, so this is not confirmation that the equipment works. EL382 has an outage scheduled to begin 12/28/2026 10:00:00 PM.",
+     "excerpt": "Checked 107 listed outages."
+    },
+    {
+     "id": "pp-brooklyn-botanic.board0.3",
+     "segmentId": "board0",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "step_free",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-gtfs",
+     "claim": "MTA subway GTFS does not publish wheelchair_boarding, so it cannot say whether this part is accessible.",
+     "failureReason": "wheelchair_boarding is not a column in the subway feed (checked stops.txt in gtfs_subway.zip)."
+    },
+    {
+     "id": "pp-brooklyn-botanic.ride0.4",
+     "segmentId": "ride0",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "wheelchair_vehicle",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-gtfs",
+     "claim": "MTA subway GTFS does not publish wheelchair_accessible, so it cannot say whether this part is accessible.",
+     "failureReason": "wheelchair_accessible is not a column in the subway feed (checked trips.txt in gtfs_subway.zip)."
+    },
+    {
+     "id": "pp-brooklyn-botanic.transfer.5",
+     "segmentId": "transfer",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "static_facility",
+     "sourceId": "mta-stations",
+     "excerpt": "ada=1",
+     "basis": "positive_statement",
+     "finding": "supported",
+     "claim": "MTA lists Atlantic Av-Barclays Ctr (B Q) transfer as fully ADA accessible."
+    },
+    {
+     "id": "pp-brooklyn-botanic.transfer.6",
+     "segmentId": "transfer",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "equipment_status",
+     "sourceId": "mta-equipment",
+     "finding": "unknown",
+     "basis": "absence_of_report",
+     "claim": "No current outage was listed for EL307, EL304 at capture. The feed lists outages only, so this is not confirmation that the equipment works. EL307 has an outage scheduled to begin 12/29/2026 10:00:00 PM. EL304 has an outage scheduled to begin 01/14/2027 10:00:00 PM.",
+     "excerpt": "Checked 107 listed outages."
+    },
+    {
+     "id": "pp-brooklyn-botanic.board1.7",
+     "segmentId": "board1",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "step_free",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-gtfs",
+     "claim": "MTA subway GTFS does not publish wheelchair_boarding, so it cannot say whether this part is accessible.",
+     "failureReason": "wheelchair_boarding is not a column in the subway feed (checked stops.txt in gtfs_subway.zip)."
+    },
+    {
+     "id": "pp-brooklyn-botanic.ride1.8",
+     "segmentId": "ride1",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "wheelchair_vehicle",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-gtfs",
+     "claim": "MTA subway GTFS does not publish wheelchair_accessible, so it cannot say whether this part is accessible.",
+     "failureReason": "wheelchair_accessible is not a column in the subway feed (checked trips.txt in gtfs_subway.zip)."
+    },
+    {
+     "id": "pp-brooklyn-botanic.exit.9",
+     "segmentId": "exit",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "static_facility",
+     "sourceId": "mta-stations",
+     "excerpt": "ada=1",
+     "basis": "positive_statement",
+     "finding": "supported",
+     "claim": "MTA lists Eastern Pkwy-Brooklyn Museum (2 3) exit as fully ADA accessible."
+    },
+    {
+     "id": "pp-brooklyn-botanic.exit.10",
+     "segmentId": "exit",
+     "retrievedAt": "2026-12-24T17:59:00.000Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "finding": "supported",
+     "basis": "positive_statement",
+     "evidenceKind": "venue_statement",
+     "sourceId": "venue-bbg",
+     "claim": "Brooklyn Botanic Garden says the nearby Prospect Park and Eastern Parkway/Brooklyn Museum stations have elevators.",
+     "excerpt": "The nearby Prospect Park and Eastern Parkway/Brooklyn Museum MTA stations have elevators."
+    },
+    {
+     "id": "pp-brooklyn-botanic.dest.11",
+     "segmentId": "dest",
+     "retrievedAt": "2026-12-24T17:59:00.000Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "finding": "supported",
+     "basis": "positive_statement",
+     "evidenceKind": "venue_statement",
+     "sourceId": "venue-bbg",
+     "claim": "Brooklyn Botanic Garden says visitors using wheelchairs can enter by any public entrance when the Garden is open.",
+     "excerpt": "Visitors using wheelchairs can enter the Garden using any of the public entrances when the Garden is open."
+    },
+    {
+     "id": "pp-brooklyn-botanic.facilities.12",
+     "segmentId": "facilities",
+     "retrievedAt": "2026-12-24T17:59:00.000Z",
+     "provenance": "saved",
+     "requirement": "accessible_restroom",
+     "finding": "supported",
+     "basis": "positive_statement",
+     "evidenceKind": "venue_statement",
+     "sourceId": "venue-bbg",
+     "claim": "Brooklyn Botanic Garden lists family-accessible single-user restrooms next to Yellow Magnolia Café and at the Flatbush Avenue entrance.",
+     "excerpt": "Family accessible, single-user restrooms are located adjacent to Yellow Magnolia Café and at the Flatbush Avenue entrance"
+    },
+    {
+     "id": "pp-brooklyn-botanic.facilities.13",
+     "segmentId": "facilities",
+     "retrievedAt": "2026-12-24T17:59:00.000Z",
+     "provenance": "saved",
+     "requirement": "rest_opportunity",
+     "finding": "unknown",
+     "basis": "absence_of_report",
+     "evidenceKind": "venue_statement",
+     "sourceId": "venue-bbg",
+     "claim": "The page does not describe seating or rest areas, so rest opportunities are not documented."
+    },
+    {
+     "id": "pp-brooklyn-botanic.exit.9r",
+     "segmentId": "r-entry",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "static_facility",
+     "sourceId": "mta-stations",
+     "excerpt": "ada=1",
+     "basis": "positive_statement",
+     "finding": "supported",
+     "claim": "MTA lists Eastern Pkwy-Brooklyn Museum (2 3) exit as fully ADA accessible."
+    },
+    {
+     "id": "pp-brooklyn-botanic.exit.10r",
+     "segmentId": "r-entry",
+     "retrievedAt": "2026-12-24T17:59:00.000Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "finding": "supported",
+     "basis": "positive_statement",
+     "evidenceKind": "venue_statement",
+     "sourceId": "venue-bbg",
+     "claim": "Brooklyn Botanic Garden says the nearby Prospect Park and Eastern Parkway/Brooklyn Museum stations have elevators.",
+     "excerpt": "The nearby Prospect Park and Eastern Parkway/Brooklyn Museum MTA stations have elevators."
+    },
+    {
+     "id": "pp-brooklyn-botanic.board1.7r",
+     "segmentId": "r-board1",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "step_free",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-gtfs",
+     "claim": "MTA subway GTFS does not publish wheelchair_boarding, so it cannot say whether this part is accessible.",
+     "failureReason": "wheelchair_boarding is not a column in the subway feed (checked stops.txt in gtfs_subway.zip)."
+    },
+    {
+     "id": "pp-brooklyn-botanic.ride1.8r",
+     "segmentId": "r-ride1",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "wheelchair_vehicle",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-gtfs",
+     "claim": "MTA subway GTFS does not publish wheelchair_accessible, so it cannot say whether this part is accessible.",
+     "failureReason": "wheelchair_accessible is not a column in the subway feed (checked trips.txt in gtfs_subway.zip)."
+    },
+    {
+     "id": "pp-brooklyn-botanic.transfer.5r",
+     "segmentId": "r-transfer",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "static_facility",
+     "sourceId": "mta-stations",
+     "excerpt": "ada=1",
+     "basis": "positive_statement",
+     "finding": "supported",
+     "claim": "MTA lists Atlantic Av-Barclays Ctr (B Q) transfer as fully ADA accessible."
+    },
+    {
+     "id": "pp-brooklyn-botanic.transfer.6r",
+     "segmentId": "r-transfer",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "equipment_status",
+     "sourceId": "mta-equipment",
+     "finding": "unknown",
+     "basis": "absence_of_report",
+     "claim": "No current outage was listed for EL307, EL304 at capture. The feed lists outages only, so this is not confirmation that the equipment works. EL307 has an outage scheduled to begin 12/29/2026 10:00:00 PM. EL304 has an outage scheduled to begin 01/14/2027 10:00:00 PM.",
+     "excerpt": "Checked 107 listed outages."
+    },
+    {
+     "id": "pp-brooklyn-botanic.board0.3r",
+     "segmentId": "r-board0",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "step_free",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-gtfs",
+     "claim": "MTA subway GTFS does not publish wheelchair_boarding, so it cannot say whether this part is accessible.",
+     "failureReason": "wheelchair_boarding is not a column in the subway feed (checked stops.txt in gtfs_subway.zip)."
+    },
+    {
+     "id": "pp-brooklyn-botanic.ride0.4r",
+     "segmentId": "r-ride0",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "wheelchair_vehicle",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-gtfs",
+     "claim": "MTA subway GTFS does not publish wheelchair_accessible, so it cannot say whether this part is accessible.",
+     "failureReason": "wheelchair_accessible is not a column in the subway feed (checked trips.txt in gtfs_subway.zip)."
+    },
+    {
+     "id": "pp-brooklyn-botanic.entry.1r",
+     "segmentId": "r-exit",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "static_facility",
+     "sourceId": "mta-stations",
+     "excerpt": "ada=1",
+     "basis": "positive_statement",
+     "finding": "supported",
+     "claim": "MTA lists Prospect Park (B Q S) station entrance as fully ADA accessible."
+    },
+    {
+     "id": "pp-brooklyn-botanic.entry.2r",
+     "segmentId": "r-exit",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "equipment_status",
+     "sourceId": "mta-equipment",
+     "finding": "unknown",
+     "basis": "absence_of_report",
+     "claim": "No current outage was listed for EL382 at capture. The feed lists outages only, so this is not confirmation that the equipment works. EL382 has an outage scheduled to begin 12/28/2026 10:00:00 PM.",
+     "excerpt": "Checked 107 listed outages."
+    }
+   ],
+   "segmentMeta": {
+    "dep": {},
+    "entry": {
+     "stopId": "D26",
+     "station": "Prospect Park",
+     "equipment": [
+      {
+       "no": "EL382",
+       "serving": "Lincoln Rd & Ocean Ave (NE corner) to platform for Manhattan-bound B/Q service and Franklin Shuttle",
+       "redundant": false
+      }
+     ]
+    },
+    "board0": {
+     "stopId": "D26"
+    },
+    "ride0": {
+     "scheduledMinutes": 5.5,
+     "scheduledTrips": 157,
+     "scheduledMethod": "Median scheduled in-vehicle minutes between the two stops, MTA static GTFS weekday trips. Excludes walking, waiting and transfers."
+    },
+    "transfer": {
+     "stopId": "D24",
+     "station": "Atlantic Av-Barclays Ctr",
+     "equipment": [
+      {
+       "no": "EL307",
+       "serving": "mezzanine to B/Q platform for service in both directions",
+       "redundant": false
+      },
+      {
+       "no": "EL304",
+       "serving": "Brooklyn-bound 2/3 platform to mezzanine for access to rest of complex",
+       "redundant": true
+      }
+     ]
+    },
+    "board1": {
+     "stopId": "235"
+    },
+    "ride1": {
+     "scheduledMinutes": 5,
+     "scheduledTrips": 162,
+     "scheduledMethod": "Median scheduled in-vehicle minutes between the two stops, MTA static GTFS weekday trips. Excludes walking, waiting and transfers."
+    },
+    "exit": {
+     "stopId": "238",
+     "station": "Eastern Pkwy-Brooklyn Museum",
+     "equipment": []
+    },
+    "walk": {
+     "note": "No walking route or distance is recorded because no routing provider is connected."
+    },
+    "dest": {
+     "venue": "brooklyn-botanic-garden",
+     "note": "The page also warns that some garden paths may be narrow, rough, uneven or steep."
+    },
+    "facilities": {},
+    "r-walk": {
+     "note": "No walking route or distance is recorded because no routing provider is connected.",
+     "returnOf": "walk"
+    },
+    "r-entry": {
+     "stopId": "238",
+     "station": "Eastern Pkwy-Brooklyn Museum",
+     "equipment": [],
+     "returnOf": "exit"
+    },
+    "r-board1": {
+     "stopId": "235",
+     "returnOf": "board1"
+    },
+    "r-ride1": {
+     "scheduledMinutes": 5,
+     "scheduledTrips": 162,
+     "scheduledMethod": "Median scheduled in-vehicle minutes between the two stops, MTA static GTFS weekday trips. Excludes walking, waiting and transfers.",
+     "returnOf": "ride1"
+    },
+    "r-transfer": {
+     "stopId": "D24",
+     "station": "Atlantic Av-Barclays Ctr",
+     "equipment": [
+      {
+       "no": "EL307",
+       "serving": "mezzanine to B/Q platform for service in both directions",
+       "redundant": false
+      },
+      {
+       "no": "EL304",
+       "serving": "Brooklyn-bound 2/3 platform to mezzanine for access to rest of complex",
+       "redundant": true
+      }
+     ],
+     "returnOf": "transfer"
+    },
+    "r-board0": {
+     "stopId": "D26",
+     "returnOf": "board0"
+    },
+    "r-ride0": {
+     "scheduledMinutes": 5.5,
+     "scheduledTrips": 157,
+     "scheduledMethod": "Median scheduled in-vehicle minutes between the two stops, MTA static GTFS weekday trips. Excludes walking, waiting and transfers.",
+     "returnOf": "ride0"
+    },
+    "r-exit": {
+     "stopId": "D26",
+     "station": "Prospect Park",
+     "equipment": [
+      {
+       "no": "EL382",
+       "serving": "Lincoln Rd & Ocean Ave (NE corner) to platform for Manhattan-bound B/Q service and Franklin Shuttle",
+       "redundant": false
+      }
+     ],
+     "returnOf": "entry"
+    }
+   },
+   "sourceIds": [
+    "mta-stations",
+    "mta-equipment",
+    "mta-gtfs",
+    "venue-bbg"
+   ],
+   "notes": [
+    "The page also warns that some garden paths may be narrow, rough, uneven or steep."
+   ]
+  },
+  {
+   "id": "inwood-amnh",
+   "label": "Inwood to American Museum of Natural History",
+   "originId": "inwood-manhattan",
+   "destinationId": "amnh",
+   "alternativeOf": null,
+   "journey": {
+    "id": "inwood-amnh",
+    "label": "Inwood to American Museum of Natural History",
+    "city": "nyc",
+    "segments": [
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "dep",
+      "kind": "departure",
+      "label": "Leave home"
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "entry",
+      "kind": "station_entry",
+      "label": "Enter Inwood-207 St",
+      "coordinates": {
+       "lat": 40.868072,
+       "lon": -73.919899
+      },
+      "requiredEvidence": [
+       "equipment_status"
+      ]
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "board0",
+      "kind": "boarding",
+      "label": "Board the A train at Inwood-207 St",
+      "coordinates": {
+       "lat": 40.868072,
+       "lon": -73.919899
+      }
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "ride0",
+      "kind": "ride",
+      "label": "Ride the A train toward 168 St"
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "transfer",
+      "kind": "transfer",
+      "label": "Transfer at 168 St",
+      "coordinates": {
+       "lat": 40.840719,
+       "lon": -73.939561
+      },
+      "requiredEvidence": [
+       "equipment_status"
+      ]
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "board1",
+      "kind": "boarding",
+      "label": "Board the C train at 168 St",
+      "coordinates": {
+       "lat": 40.840719,
+       "lon": -73.939561
+      }
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "ride1",
+      "kind": "ride",
+      "label": "Ride the C train toward 81 St-Museum of Natural History"
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "exit",
+      "kind": "station_exit",
+      "label": "Exit at 81 St-Museum of Natural History",
+      "coordinates": {
+       "lat": 40.781433,
+       "lon": -73.972143
+      }
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "walk",
+      "kind": "walk",
+      "label": "Walk from the station to American Museum of Natural History"
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "dest",
+      "kind": "destination_entrance",
+      "label": "American Museum of Natural History entrance",
+      "coordinates": {
+       "lat": 40.781101,
+       "lon": -73.974236
+      }
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "facilities",
+      "kind": "destination_facilities",
+      "label": "American Museum of Natural History facilities",
+      "coordinates": {
+       "lat": 40.781101,
+       "lon": -73.974236
+      }
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-walk",
+      "kind": "walk",
+      "label": "Walk from American Museum of Natural History to the station"
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-entry",
+      "kind": "station_entry",
+      "label": "Enter 81 St-Museum of Natural History",
+      "coordinates": {
+       "lat": 40.781433,
+       "lon": -73.972143
+      }
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-board1",
+      "kind": "boarding",
+      "label": "Board the return C train",
+      "coordinates": {
+       "lat": 40.840719,
+       "lon": -73.939561
+      }
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-ride1",
+      "kind": "ride",
+      "label": "Ride back"
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-transfer",
+      "kind": "transfer",
+      "label": "Transfer at 168 St",
+      "coordinates": {
+       "lat": 40.840719,
+       "lon": -73.939561
+      },
+      "requiredEvidence": [
+       "equipment_status"
+      ]
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-board0",
+      "kind": "boarding",
+      "label": "Board the return A train",
+      "coordinates": {
+       "lat": 40.868072,
+       "lon": -73.919899
+      }
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-ride0",
+      "kind": "ride",
+      "label": "Ride back"
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-exit",
+      "kind": "station_exit",
+      "label": "Exit at Inwood-207 St",
+      "coordinates": {
+       "lat": 40.868072,
+       "lon": -73.919899
+      },
+      "requiredEvidence": [
+       "equipment_status"
+      ]
+     }
+    ],
+    "returnRequested": false,
+    "transfers": 1
+   },
+   "observations": [
+    {
+     "id": "inwood-amnh.entry.1",
+     "segmentId": "entry",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "static_facility",
+     "sourceId": "mta-stations",
+     "excerpt": "ada=1",
+     "basis": "positive_statement",
+     "finding": "supported",
+     "claim": "MTA lists Inwood-207 St (A) station entrance as fully ADA accessible."
+    },
+    {
+     "id": "inwood-amnh.entry.2",
+     "segmentId": "entry",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "equipment_status",
+     "sourceId": "mta-equipment",
+     "finding": "barrier",
+     "basis": "positive_statement",
+     "claim": "EL148 (207 St & Broadway (NW corner) to mezzanine for Downtown and Brooklyn-bound service.) is out of service since 12/24/2026 05:24:00 AM, estimated return 12/28/2026 02:00:00 PM. Reason listed: Repair.",
+     "excerpt": "outagedate=12/24/2026 05:24:00 AM; isupcomingoutage=N"
+    },
+    {
+     "id": "inwood-amnh.board0.3",
+     "segmentId": "board0",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "step_free",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-gtfs",
+     "claim": "MTA subway GTFS does not publish wheelchair_boarding, so it cannot say whether this part is accessible.",
+     "failureReason": "wheelchair_boarding is not a column in the subway feed (checked stops.txt in gtfs_subway.zip)."
+    },
+    {
+     "id": "inwood-amnh.ride0.4",
+     "segmentId": "ride0",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "wheelchair_vehicle",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-gtfs",
+     "claim": "MTA subway GTFS does not publish wheelchair_accessible, so it cannot say whether this part is accessible.",
+     "failureReason": "wheelchair_accessible is not a column in the subway feed (checked trips.txt in gtfs_subway.zip)."
+    },
+    {
+     "id": "inwood-amnh.transfer.5",
+     "segmentId": "transfer",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "static_facility",
+     "sourceId": "mta-stations",
+     "excerpt": "ada=1",
+     "basis": "positive_statement",
+     "finding": "supported",
+     "claim": "MTA lists 168 St (A C) transfer as fully ADA accessible."
+    },
+    {
+     "id": "inwood-amnh.transfer.6",
+     "segmentId": "transfer",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "equipment_status",
+     "sourceId": "mta-equipment",
+     "finding": "unknown",
+     "basis": "absence_of_report",
+     "claim": "No current outage was listed for EL141, EL140 at capture. The feed lists outages only, so this is not confirmation that the equipment works.",
+     "excerpt": "Checked 107 listed outages."
+    },
+    {
+     "id": "inwood-amnh.board1.7",
+     "segmentId": "board1",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "step_free",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-gtfs",
+     "claim": "MTA subway GTFS does not publish wheelchair_boarding, so it cannot say whether this part is accessible.",
+     "failureReason": "wheelchair_boarding is not a column in the subway feed (checked stops.txt in gtfs_subway.zip)."
+    },
+    {
+     "id": "inwood-amnh.ride1.8",
+     "segmentId": "ride1",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "wheelchair_vehicle",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-gtfs",
+     "claim": "MTA subway GTFS does not publish wheelchair_accessible, so it cannot say whether this part is accessible.",
+     "failureReason": "wheelchair_accessible is not a column in the subway feed (checked trips.txt in gtfs_subway.zip)."
+    },
+    {
+     "id": "inwood-amnh.exit.9",
+     "segmentId": "exit",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "static_facility",
+     "sourceId": "mta-stations",
+     "excerpt": "ada=0",
+     "basis": "positive_statement",
+     "finding": "barrier",
+     "claim": "MTA lists 81 St-Museum of Natural History (C B) exit as not ADA accessible."
+    },
+    {
+     "id": "inwood-amnh.dest.10",
+     "segmentId": "dest",
+     "retrievedAt": "2026-12-24T17:57:00.000Z",
+     "provenance": "unavailable",
+     "requirement": "step_free",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "venue_statement",
+     "sourceId": "venue-amnh",
+     "claim": "American Museum of Natural History's accessibility page could not be read.",
+     "failureReason": "The page returned HTTP 403 Forbidden to an automated request, so its accessibility statements could not be read."
+    },
+    {
+     "id": "inwood-amnh.exit.9r",
+     "segmentId": "r-entry",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "static_facility",
+     "sourceId": "mta-stations",
+     "excerpt": "ada=0",
+     "basis": "positive_statement",
+     "finding": "barrier",
+     "claim": "MTA lists 81 St-Museum of Natural History (C B) exit as not ADA accessible."
+    },
+    {
+     "id": "inwood-amnh.board1.7r",
+     "segmentId": "r-board1",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "step_free",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-gtfs",
+     "claim": "MTA subway GTFS does not publish wheelchair_boarding, so it cannot say whether this part is accessible.",
+     "failureReason": "wheelchair_boarding is not a column in the subway feed (checked stops.txt in gtfs_subway.zip)."
+    },
+    {
+     "id": "inwood-amnh.ride1.8r",
+     "segmentId": "r-ride1",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "wheelchair_vehicle",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-gtfs",
+     "claim": "MTA subway GTFS does not publish wheelchair_accessible, so it cannot say whether this part is accessible.",
+     "failureReason": "wheelchair_accessible is not a column in the subway feed (checked trips.txt in gtfs_subway.zip)."
+    },
+    {
+     "id": "inwood-amnh.transfer.5r",
+     "segmentId": "r-transfer",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "static_facility",
+     "sourceId": "mta-stations",
+     "excerpt": "ada=1",
+     "basis": "positive_statement",
+     "finding": "supported",
+     "claim": "MTA lists 168 St (A C) transfer as fully ADA accessible."
+    },
+    {
+     "id": "inwood-amnh.transfer.6r",
+     "segmentId": "r-transfer",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "equipment_status",
+     "sourceId": "mta-equipment",
+     "finding": "unknown",
+     "basis": "absence_of_report",
+     "claim": "No current outage was listed for EL141, EL140 at capture. The feed lists outages only, so this is not confirmation that the equipment works.",
+     "excerpt": "Checked 107 listed outages."
+    },
+    {
+     "id": "inwood-amnh.board0.3r",
+     "segmentId": "r-board0",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "step_free",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-gtfs",
+     "claim": "MTA subway GTFS does not publish wheelchair_boarding, so it cannot say whether this part is accessible.",
+     "failureReason": "wheelchair_boarding is not a column in the subway feed (checked stops.txt in gtfs_subway.zip)."
+    },
+    {
+     "id": "inwood-amnh.ride0.4r",
+     "segmentId": "r-ride0",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "wheelchair_vehicle",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-gtfs",
+     "claim": "MTA subway GTFS does not publish wheelchair_accessible, so it cannot say whether this part is accessible.",
+     "failureReason": "wheelchair_accessible is not a column in the subway feed (checked trips.txt in gtfs_subway.zip)."
+    },
+    {
+     "id": "inwood-amnh.entry.1r",
+     "segmentId": "r-exit",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "static_facility",
+     "sourceId": "mta-stations",
+     "excerpt": "ada=1",
+     "basis": "positive_statement",
+     "finding": "supported",
+     "claim": "MTA lists Inwood-207 St (A) station entrance as fully ADA accessible."
+    },
+    {
+     "id": "inwood-amnh.entry.2r",
+     "segmentId": "r-exit",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "equipment_status",
+     "sourceId": "mta-equipment",
+     "finding": "barrier",
+     "basis": "positive_statement",
+     "claim": "EL148 (207 St & Broadway (NW corner) to mezzanine for Downtown and Brooklyn-bound service.) is out of service since 12/24/2026 05:24:00 AM, estimated return 12/28/2026 02:00:00 PM. Reason listed: Repair.",
+     "excerpt": "outagedate=12/24/2026 05:24:00 AM; isupcomingoutage=N"
+    }
+   ],
+   "segmentMeta": {
+    "dep": {},
+    "entry": {
+     "stopId": "A02",
+     "station": "Inwood-207 St",
+     "equipment": [
+      {
+       "no": "EL148",
+       "serving": "207 St & Broadway (NW corner) to mezzanine for Downtown and Brooklyn-bound service.",
+       "redundant": false
+      },
+      {
+       "no": "EL149",
+       "serving": "Mezzanine to platform for Downtown and Brooklyn-bound service.",
+       "redundant": false
+      }
+     ]
+    },
+    "board0": {
+     "stopId": "A02"
+    },
+    "ride0": {
+     "scheduledMinutes": 9.5,
+     "scheduledTrips": 163,
+     "scheduledMethod": "Median scheduled in-vehicle minutes between the two stops, MTA static GTFS weekday trips. Excludes walking, waiting and transfers."
+    },
+    "transfer": {
+     "stopId": "A09",
+     "station": "168 St",
+     "equipment": [
+      {
+       "no": "EL141",
+       "serving": "mezzanine to downtown A/C platform",
+       "redundant": false
+      },
+      {
+       "no": "EL140",
+       "serving": "mezzanine to platform for uptown A service and C terminal",
+       "redundant": false
+      }
+     ]
+    },
+    "board1": {
+     "stopId": "A09"
+    },
+    "ride1": {
+     "scheduledMinutes": 17.5,
+     "scheduledTrips": 111,
+     "scheduledMethod": "Median scheduled in-vehicle minutes between the two stops, MTA static GTFS weekday trips. Excludes walking, waiting and transfers."
+    },
+    "exit": {
+     "stopId": "A21",
+     "station": "81 St-Museum of Natural History",
+     "equipment": []
+    },
+    "walk": {
+     "note": "No walking route or distance is recorded because no routing provider is connected."
+    },
+    "dest": {
+     "venue": "amnh"
+    },
+    "facilities": {},
+    "r-walk": {
+     "note": "No walking route or distance is recorded because no routing provider is connected.",
+     "returnOf": "walk"
+    },
+    "r-entry": {
+     "stopId": "A21",
+     "station": "81 St-Museum of Natural History",
+     "equipment": [],
+     "returnOf": "exit"
+    },
+    "r-board1": {
+     "stopId": "A09",
+     "returnOf": "board1"
+    },
+    "r-ride1": {
+     "scheduledMinutes": 17.5,
+     "scheduledTrips": 111,
+     "scheduledMethod": "Median scheduled in-vehicle minutes between the two stops, MTA static GTFS weekday trips. Excludes walking, waiting and transfers.",
+     "returnOf": "ride1"
+    },
+    "r-transfer": {
+     "stopId": "A09",
+     "station": "168 St",
+     "equipment": [
+      {
+       "no": "EL141",
+       "serving": "mezzanine to downtown A/C platform",
+       "redundant": false
+      },
+      {
+       "no": "EL140",
+       "serving": "mezzanine to platform for uptown A service and C terminal",
+       "redundant": false
+      }
+     ],
+     "returnOf": "transfer"
+    },
+    "r-board0": {
+     "stopId": "A02",
+     "returnOf": "board0"
+    },
+    "r-ride0": {
+     "scheduledMinutes": 9.5,
+     "scheduledTrips": 163,
+     "scheduledMethod": "Median scheduled in-vehicle minutes between the two stops, MTA static GTFS weekday trips. Excludes walking, waiting and transfers.",
+     "returnOf": "ride0"
+    },
+    "r-exit": {
+     "stopId": "A02",
+     "station": "Inwood-207 St",
+     "equipment": [
+      {
+       "no": "EL148",
+       "serving": "207 St & Broadway (NW corner) to mezzanine for Downtown and Brooklyn-bound service.",
+       "redundant": false
+      },
+      {
+       "no": "EL149",
+       "serving": "Mezzanine to platform for Downtown and Brooklyn-bound service.",
+       "redundant": false
+      }
+     ],
+     "returnOf": "entry"
+    }
+   },
+   "sourceIds": [
+    "mta-stations",
+    "mta-equipment",
+    "mta-gtfs",
+    "venue-amnh"
+   ],
+   "notes": []
+  },
+  {
+   "id": "inwood-amnh-via-181",
+   "label": "Bus to 181 St, then the same route",
+   "originId": "inwood-manhattan",
+   "destinationId": "amnh",
+   "alternativeOf": "inwood-amnh",
+   "journey": {
+    "id": "inwood-amnh-via-181",
+    "label": "Bus to 181 St, then the same route",
+    "city": "nyc",
+    "segments": [
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "dep",
+      "kind": "departure",
+      "label": "Leave home"
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "bus",
+      "kind": "ride",
+      "label": "Bx7 bus toward 185 St and Broadway"
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "walk-to-181",
+      "kind": "walk",
+      "label": "Walk along 184 St to the 181 St A station (Overlook Terrace)"
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "entry",
+      "kind": "station_entry",
+      "label": "Enter 181 St",
+      "coordinates": {
+       "lat": 40.851695,
+       "lon": -73.937969
+      },
+      "requiredEvidence": [
+       "equipment_status"
+      ]
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "board0",
+      "kind": "boarding",
+      "label": "Board the A train at 181 St",
+      "coordinates": {
+       "lat": 40.851695,
+       "lon": -73.937969
+      }
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "ride0",
+      "kind": "ride",
+      "label": "Ride the A train toward 168 St"
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "transfer",
+      "kind": "transfer",
+      "label": "Transfer at 168 St",
+      "coordinates": {
+       "lat": 40.840719,
+       "lon": -73.939561
+      },
+      "requiredEvidence": [
+       "equipment_status"
+      ]
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "board1",
+      "kind": "boarding",
+      "label": "Board the C train at 168 St",
+      "coordinates": {
+       "lat": 40.840719,
+       "lon": -73.939561
+      }
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "ride1",
+      "kind": "ride",
+      "label": "Ride the C train toward 81 St-Museum of Natural History"
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "exit",
+      "kind": "station_exit",
+      "label": "Exit at 81 St-Museum of Natural History",
+      "coordinates": {
+       "lat": 40.781433,
+       "lon": -73.972143
+      }
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "walk",
+      "kind": "walk",
+      "label": "Walk from the station to American Museum of Natural History"
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "dest",
+      "kind": "destination_entrance",
+      "label": "American Museum of Natural History entrance",
+      "coordinates": {
+       "lat": 40.781101,
+       "lon": -73.974236
+      }
+     },
+     {
+      "essential": true,
+      "direction": "outbound",
+      "id": "facilities",
+      "kind": "destination_facilities",
+      "label": "American Museum of Natural History facilities",
+      "coordinates": {
+       "lat": 40.781101,
+       "lon": -73.974236
+      }
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-walk",
+      "kind": "walk",
+      "label": "Walk from American Museum of Natural History to the station"
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-entry",
+      "kind": "station_entry",
+      "label": "Enter 81 St-Museum of Natural History",
+      "coordinates": {
+       "lat": 40.781433,
+       "lon": -73.972143
+      }
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-board1",
+      "kind": "boarding",
+      "label": "Board the return C train",
+      "coordinates": {
+       "lat": 40.840719,
+       "lon": -73.939561
+      }
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-ride1",
+      "kind": "ride",
+      "label": "Ride back"
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-transfer",
+      "kind": "transfer",
+      "label": "Transfer at 168 St",
+      "coordinates": {
+       "lat": 40.840719,
+       "lon": -73.939561
+      },
+      "requiredEvidence": [
+       "equipment_status"
+      ]
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-board0",
+      "kind": "boarding",
+      "label": "Board the return A train",
+      "coordinates": {
+       "lat": 40.851695,
+       "lon": -73.937969
+      }
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-ride0",
+      "kind": "ride",
+      "label": "Ride back"
+     },
+     {
+      "essential": true,
+      "direction": "return",
+      "id": "r-exit",
+      "kind": "station_exit",
+      "label": "Exit at 181 St",
+      "coordinates": {
+       "lat": 40.851695,
+       "lon": -73.937969
+      },
+      "requiredEvidence": [
+       "equipment_status"
+      ]
+     }
+    ],
+    "returnRequested": false,
+    "transfers": 1
+   },
+   "observations": [
+    {
+     "id": "inwood-amnh-via-181.bus.1",
+     "segmentId": "bus",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "wheelchair_vehicle",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-equipment-inventory",
+     "claim": "No bus accessibility or schedule data is loaded in this version.",
+     "failureReason": "Bus feeds are not part of this build."
+    },
+    {
+     "id": "inwood-amnh-via-181.walk-to-181.2",
+     "segmentId": "walk-to-181",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "finding": "unknown",
+     "basis": "absence_of_report",
+     "evidenceKind": "static_facility",
+     "sourceId": "mta-equipment-inventory",
+     "claim": "The MTA describes this walking route but gives no distance or step-free detail for it.",
+     "excerpt": "If you are on the street: \nTake a downtown Bx7 bus to W 185 St and Broadway. Then, proceed west on 184 St to Overlook Terrace for 181 St A station. \nIf you are on the mezzanine: \nSee a station agent t"
+    },
+    {
+     "id": "inwood-amnh-via-181.entry.3",
+     "segmentId": "entry",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "static_facility",
+     "sourceId": "mta-stations",
+     "excerpt": "ada=1",
+     "basis": "positive_statement",
+     "finding": "supported",
+     "claim": "MTA lists 181 St (A) station entrance as fully ADA accessible."
+    },
+    {
+     "id": "inwood-amnh-via-181.entry.4",
+     "segmentId": "entry",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "equipment_status",
+     "sourceId": "mta-equipment",
+     "finding": "unknown",
+     "basis": "absence_of_report",
+     "claim": "No current outage was listed for EL119, EL518 at capture. The feed lists outages only, so this is not confirmation that the equipment works.",
+     "excerpt": "Checked 107 listed outages."
+    },
+    {
+     "id": "inwood-amnh-via-181.board0.5",
+     "segmentId": "board0",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "step_free",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-gtfs",
+     "claim": "MTA subway GTFS does not publish wheelchair_boarding, so it cannot say whether this part is accessible.",
+     "failureReason": "wheelchair_boarding is not a column in the subway feed (checked stops.txt in gtfs_subway.zip)."
+    },
+    {
+     "id": "inwood-amnh-via-181.ride0.6",
+     "segmentId": "ride0",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "wheelchair_vehicle",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-gtfs",
+     "claim": "MTA subway GTFS does not publish wheelchair_accessible, so it cannot say whether this part is accessible.",
+     "failureReason": "wheelchair_accessible is not a column in the subway feed (checked trips.txt in gtfs_subway.zip)."
+    },
+    {
+     "id": "inwood-amnh-via-181.transfer.7",
+     "segmentId": "transfer",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "static_facility",
+     "sourceId": "mta-stations",
+     "excerpt": "ada=1",
+     "basis": "positive_statement",
+     "finding": "supported",
+     "claim": "MTA lists 168 St (A C) transfer as fully ADA accessible."
+    },
+    {
+     "id": "inwood-amnh-via-181.transfer.8",
+     "segmentId": "transfer",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "equipment_status",
+     "sourceId": "mta-equipment",
+     "finding": "unknown",
+     "basis": "absence_of_report",
+     "claim": "No current outage was listed for EL141, EL140 at capture. The feed lists outages only, so this is not confirmation that the equipment works.",
+     "excerpt": "Checked 107 listed outages."
+    },
+    {
+     "id": "inwood-amnh-via-181.board1.9",
+     "segmentId": "board1",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "step_free",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-gtfs",
+     "claim": "MTA subway GTFS does not publish wheelchair_boarding, so it cannot say whether this part is accessible.",
+     "failureReason": "wheelchair_boarding is not a column in the subway feed (checked stops.txt in gtfs_subway.zip)."
+    },
+    {
+     "id": "inwood-amnh-via-181.ride1.10",
+     "segmentId": "ride1",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "wheelchair_vehicle",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-gtfs",
+     "claim": "MTA subway GTFS does not publish wheelchair_accessible, so it cannot say whether this part is accessible.",
+     "failureReason": "wheelchair_accessible is not a column in the subway feed (checked trips.txt in gtfs_subway.zip)."
+    },
+    {
+     "id": "inwood-amnh-via-181.exit.11",
+     "segmentId": "exit",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "static_facility",
+     "sourceId": "mta-stations",
+     "excerpt": "ada=0",
+     "basis": "positive_statement",
+     "finding": "barrier",
+     "claim": "MTA lists 81 St-Museum of Natural History (C B) exit as not ADA accessible."
+    },
+    {
+     "id": "inwood-amnh-via-181.dest.12",
+     "segmentId": "dest",
+     "retrievedAt": "2026-12-24T17:57:00.000Z",
+     "provenance": "unavailable",
+     "requirement": "step_free",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "venue_statement",
+     "sourceId": "venue-amnh",
+     "claim": "American Museum of Natural History's accessibility page could not be read.",
+     "failureReason": "The page returned HTTP 403 Forbidden to an automated request, so its accessibility statements could not be read."
+    },
+    {
+     "id": "inwood-amnh-via-181.exit.11r",
+     "segmentId": "r-entry",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "static_facility",
+     "sourceId": "mta-stations",
+     "excerpt": "ada=0",
+     "basis": "positive_statement",
+     "finding": "barrier",
+     "claim": "MTA lists 81 St-Museum of Natural History (C B) exit as not ADA accessible."
+    },
+    {
+     "id": "inwood-amnh-via-181.board1.9r",
+     "segmentId": "r-board1",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "step_free",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-gtfs",
+     "claim": "MTA subway GTFS does not publish wheelchair_boarding, so it cannot say whether this part is accessible.",
+     "failureReason": "wheelchair_boarding is not a column in the subway feed (checked stops.txt in gtfs_subway.zip)."
+    },
+    {
+     "id": "inwood-amnh-via-181.ride1.10r",
+     "segmentId": "r-ride1",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "wheelchair_vehicle",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-gtfs",
+     "claim": "MTA subway GTFS does not publish wheelchair_accessible, so it cannot say whether this part is accessible.",
+     "failureReason": "wheelchair_accessible is not a column in the subway feed (checked trips.txt in gtfs_subway.zip)."
+    },
+    {
+     "id": "inwood-amnh-via-181.transfer.7r",
+     "segmentId": "r-transfer",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "static_facility",
+     "sourceId": "mta-stations",
+     "excerpt": "ada=1",
+     "basis": "positive_statement",
+     "finding": "supported",
+     "claim": "MTA lists 168 St (A C) transfer as fully ADA accessible."
+    },
+    {
+     "id": "inwood-amnh-via-181.transfer.8r",
+     "segmentId": "r-transfer",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "equipment_status",
+     "sourceId": "mta-equipment",
+     "finding": "unknown",
+     "basis": "absence_of_report",
+     "claim": "No current outage was listed for EL141, EL140 at capture. The feed lists outages only, so this is not confirmation that the equipment works.",
+     "excerpt": "Checked 107 listed outages."
+    },
+    {
+     "id": "inwood-amnh-via-181.board0.5r",
+     "segmentId": "r-board0",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "step_free",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-gtfs",
+     "claim": "MTA subway GTFS does not publish wheelchair_boarding, so it cannot say whether this part is accessible.",
+     "failureReason": "wheelchair_boarding is not a column in the subway feed (checked stops.txt in gtfs_subway.zip)."
+    },
+    {
+     "id": "inwood-amnh-via-181.ride0.6r",
+     "segmentId": "r-ride0",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "unavailable",
+     "requirement": "wheelchair_vehicle",
+     "finding": "source_unavailable",
+     "basis": "failure",
+     "evidenceKind": "schedule_attribute",
+     "sourceId": "mta-gtfs",
+     "claim": "MTA subway GTFS does not publish wheelchair_accessible, so it cannot say whether this part is accessible.",
+     "failureReason": "wheelchair_accessible is not a column in the subway feed (checked trips.txt in gtfs_subway.zip)."
+    },
+    {
+     "id": "inwood-amnh-via-181.entry.3r",
+     "segmentId": "r-exit",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "static_facility",
+     "sourceId": "mta-stations",
+     "excerpt": "ada=1",
+     "basis": "positive_statement",
+     "finding": "supported",
+     "claim": "MTA lists 181 St (A) station entrance as fully ADA accessible."
+    },
+    {
+     "id": "inwood-amnh-via-181.entry.4r",
+     "segmentId": "r-exit",
+     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "evidenceKind": "equipment_status",
+     "sourceId": "mta-equipment",
+     "finding": "unknown",
+     "basis": "absence_of_report",
+     "claim": "No current outage was listed for EL119, EL518 at capture. The feed lists outages only, so this is not confirmation that the equipment works.",
+     "excerpt": "Checked 107 listed outages."
+    }
+   ],
+   "segmentMeta": {
+    "dep": {},
+    "bus": {
+     "note": "Route text published by the MTA for this elevator outage. Bus accessibility and times are not in the data used here."
+    },
+    "walk-to-181": {
+     "note": "MTA text: Take a downtown Bx7 bus to W 185 St and Broadway. Then proceed west on 184 St to Overlook Terrace for 181 St A station."
+    },
+    "entry": {
+     "stopId": "A06",
+     "station": "181 St",
+     "equipment": [
+      {
+       "no": "EL119",
+       "serving": "Upper mezzanine (184 St & Ft Washington Av) to lower mezzanine for service in both directions.",
+       "redundant": true
+      },
+      {
+       "no": "EL518",
+       "serving": "Mezzanine to platform for Downtown and Brooklyn-bound service.",
+       "redundant": false
+      }
+     ]
+    },
+    "board0": {
+     "stopId": "A06"
+    },
+    "ride0": {
+     "scheduledMinutes": 3,
+     "scheduledTrips": 168,
+     "scheduledMethod": "Median scheduled in-vehicle minutes between the two stops, MTA static GTFS weekday trips. Excludes walking, waiting and transfers."
+    },
+    "transfer": {
+     "stopId": "A09",
+     "station": "168 St",
+     "equipment": [
+      {
+       "no": "EL141",
+       "serving": "mezzanine to downtown A/C platform",
+       "redundant": false
+      },
+      {
+       "no": "EL140",
+       "serving": "mezzanine to platform for uptown A service and C terminal",
+       "redundant": false
+      }
+     ]
+    },
+    "board1": {
+     "stopId": "A09"
+    },
+    "ride1": {
+     "scheduledMinutes": 17.5,
+     "scheduledTrips": 111,
+     "scheduledMethod": "Median scheduled in-vehicle minutes between the two stops, MTA static GTFS weekday trips. Excludes walking, waiting and transfers."
+    },
+    "exit": {
+     "stopId": "A21",
+     "station": "81 St-Museum of Natural History",
+     "equipment": []
+    },
+    "walk": {
+     "note": "No walking route or distance is recorded because no routing provider is connected."
+    },
+    "dest": {
+     "venue": "amnh"
+    },
+    "facilities": {},
+    "r-walk": {
+     "note": "No walking route or distance is recorded because no routing provider is connected.",
+     "returnOf": "walk"
+    },
+    "r-entry": {
+     "stopId": "A21",
+     "station": "81 St-Museum of Natural History",
+     "equipment": [],
+     "returnOf": "exit"
+    },
+    "r-board1": {
+     "stopId": "A09",
+     "returnOf": "board1"
+    },
+    "r-ride1": {
+     "scheduledMinutes": 17.5,
+     "scheduledTrips": 111,
+     "scheduledMethod": "Median scheduled in-vehicle minutes between the two stops, MTA static GTFS weekday trips. Excludes walking, waiting and transfers.",
+     "returnOf": "ride1"
+    },
+    "r-transfer": {
+     "stopId": "A09",
+     "station": "168 St",
+     "equipment": [
+      {
+       "no": "EL141",
+       "serving": "mezzanine to downtown A/C platform",
+       "redundant": false
+      },
+      {
+       "no": "EL140",
+       "serving": "mezzanine to platform for uptown A service and C terminal",
+       "redundant": false
+      }
+     ],
+     "returnOf": "transfer"
+    },
+    "r-board0": {
+     "stopId": "A06",
+     "returnOf": "board0"
+    },
+    "r-ride0": {
+     "scheduledMinutes": 3,
+     "scheduledTrips": 168,
+     "scheduledMethod": "Median scheduled in-vehicle minutes between the two stops, MTA static GTFS weekday trips. Excludes walking, waiting and transfers.",
+     "returnOf": "ride0"
+    },
+    "r-exit": {
+     "stopId": "A06",
+     "station": "181 St",
+     "equipment": [
+      {
+       "no": "EL119",
+       "serving": "Upper mezzanine (184 St & Ft Washington Av) to lower mezzanine for service in both directions.",
+       "redundant": true
+      },
+      {
+       "no": "EL518",
+       "serving": "Mezzanine to platform for Downtown and Brooklyn-bound service.",
+       "redundant": false
+      }
+     ],
+     "returnOf": "entry"
+    }
+   },
+   "sourceIds": [
+    "mta-equipment-inventory",
+    "mta-stations",
+    "mta-equipment",
+    "mta-gtfs",
+    "venue-amnh"
+   ],
+   "notes": []
+  }
+ ]
+}

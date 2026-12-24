@@ -133,6 +133,33 @@ describe("newer reading from the same source", () => {
   });
 });
 
+describe("traveler's own confirmation", () => {
+  const self = { id: "me", name: "Traveler (self-attested)", url: "https://example.test/me", authority: "self_attested" as const };
+  it("counts for the departure segment only", () => {
+    const dep = obs({ segmentId: "dep", requirement: "step_free", sourceId: "me", evidenceKind: "user_report", claim: "Traveler confirms a level exit" });
+    const elsewhere = obs({ segmentId: "dest", requirement: "step_free", sourceId: "me", evidenceKind: "user_report", claim: "Traveler says it is fine" });
+    const rest = fullSupport().filter((o) => o.segmentId !== "dep" && o.segmentId !== "dest");
+    const a = assessJourney({ journey: journey(), requirements: reqs, observations: [...rest, dep, elsewhere], sources: [...SOURCES, self], now: NOW });
+    expect(seg(a, "dep").condition).toBe("supported");
+    expect(seg(a, "dest").reasonCode).toBe("USER_REPORT_ONLY");
+  });
+});
+
+describe("a failed read", () => {
+  it("does not erase an earlier fresh barrier from the same source", () => {
+    const outage = obs({ segmentId: "entry", requirement: "step_free", finding: "barrier", sourceId: "equip", evidenceKind: "equipment_status", claim: "Elevator out of service", retrievedAt: minutesAgo(10) });
+    const failed = obs({ segmentId: "entry", requirement: "step_free", finding: "source_unavailable", basis: "failure", provenance: "unavailable", sourceId: "equip", evidenceKind: "equipment_status", failureReason: "timeout", claim: "Feed unreadable", retrievedAt: minutesAgo(1) });
+    const rest = fullSupport().filter((o) => o.evidenceKind !== "equipment_status");
+    expect(run([...rest, outage, failed]).condition).toBe("barrier");
+  });
+
+  it("does not erase an earlier fresh working reading either", () => {
+    const failed = obs({ segmentId: "entry", requirement: "step_free", finding: "source_unavailable", basis: "failure", provenance: "unavailable", sourceId: "equip", evidenceKind: "equipment_status", failureReason: "timeout", claim: "Feed unreadable", retrievedAt: minutesAgo(1) });
+    const a = run([...fullSupport(), failed]);
+    expect(seg(a, "entry").condition).toBe("supported");
+  });
+});
+
 describe("conflicting sources", () => {
   const supportOfficial = obs({ segmentId: "dest", requirement: "step_free", sourceId: "venue", evidenceKind: "venue_statement", claim: "Step-free main entrance" });
   const reportedBarrier = obs({ segmentId: "dest", requirement: "step_free", finding: "barrier", sourceId: "rider", evidenceKind: "user_report", claim: "Main door has a step", retrievedAt: minutesAgo(60) });
