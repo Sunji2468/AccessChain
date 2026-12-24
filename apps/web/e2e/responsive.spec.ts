@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const WIDTHS = [320, 375, 390, 768, 1024, 1440];
-const PAGES = ["/", "/plan", "/explore", "/developers", "/settings", "/journeys"];
+const PAGES = ["/", "/home", "/plan", "/explore", "/developers", "/settings", "/journeys", "/saved"];
 
 for (const width of WIDTHS) {
   test(`no horizontal scrolling at ${width}px`, async ({ page }) => {

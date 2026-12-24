@@ -31,6 +31,10 @@ A task is marked complete only after its verification step passed. Each complete
   - Data: source-documented AMNH entrances (museum map and visitor guide excerpts), Brooklyn Botanic Garden entrances (official page plus OpenStreetMap tags), Queens Museum (building-level only). Coordinates only where a source gives them.
   - App: Entrance Explorer on the results page (list, map, evidence, arrival time, labeled synthetic closure), Entrance Agent and two site actions in the published network, Ari answers through the agent.
   - Verified: 49 Playwright tests including entrance flows, phone layout, keyboard, axe in both themes; 35 app unit tests.
+- [ ] 5c. Frontend redesign (owner request): warm travel-journal identity, Ari the otter
+  - [x] Phase 1: design tokens (cream, forest, sage, tangerine, honey, charcoal; light, dark, high contrast), tactile components, original otter character with seven poses, travel scene, landing page with The Last 100 Meters demo, Home, curved forest-green bottom navigation. 54 Playwright tests pass including axe in both themes on all pages.
+  - [ ] **Waiting for the owner's visual approval of docs/screenshots/** before Phase 2.
+  - [ ] Phase 2: Explore map with bottom sheet and filters, journey timeline restyle, entrance explorer restyle, saved journeys, preferences, Agent Network page.
 - [ ] 6. Real data sources and browser-executed agent networks (R1, R2, R4, R5)
   - [ ] 6.1 Verify MTA feeds, GTFS accessibility fields, licenses; write DATA_SOURCES.md
   - [ ] 6.2 Adapters and timestamped fixtures

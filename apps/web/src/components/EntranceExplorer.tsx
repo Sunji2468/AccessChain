@@ -173,7 +173,7 @@ export function EntranceExplorer() {
           </section>
           <section aria-label="What is still unknown">
             <h4>Still to confirm</h4>
-            {selected.outstanding.length === 0 ? <p className="small muted">Nothing is left open for your requirements.</p> : <ul className="small">{selected.outstanding.map((o) => <li key={o}>{o}</li>)}</ul>}
+            {selected.outstanding.length === 0 ? <p className="small muted">Nothing is left open for your requirements.</p> : <ul className="small">{selected.outstanding.map((o) => <li key={o}>{o.replace(/^[a-z_ ]+: /, (m) => m.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase()))}</li>)}</ul>}
           </section>
         </div>
         <h4>Evidence</h4>

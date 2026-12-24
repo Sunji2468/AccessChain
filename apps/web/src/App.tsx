@@ -4,7 +4,9 @@ import { installPageObject } from "./agent/bridge";
 import { Layout } from "./components/Layout";
 import Developers from "./pages/Developers";
 import Explore from "./pages/Explore";
+import Home from "./pages/Home";
 import Journeys from "./pages/Journeys";
+import Saved from "./pages/Saved";
 import Landing from "./pages/Landing";
 import Plan from "./pages/Plan";
 import Journey from "./pages/Journey";
@@ -38,6 +40,8 @@ export default function App() {
               <Routes>
                 <Route element={<Layout />}>
                   <Route index element={<Landing />} />
+                  <Route path="home" element={<Home />} />
+                  <Route path="saved" element={<Saved />} />
                   <Route path="plan" element={<Plan />} />
                   <Route path="journey/current" element={<Journey />} />
                   <Route path="journey/current/evidence" element={<Evidence />} />

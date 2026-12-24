@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const PAGES = ["/", "/plan", "/explore", "/developers", "/settings", "/journeys"];
+const PAGES = ["/", "/home", "/plan", "/explore", "/developers", "/settings", "/journeys", "/saved"];
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
 for (const scheme of ["light", "dark"] as const) {
@@ -18,7 +18,7 @@ for (const scheme of ["light", "dark"] as const) {
 
 test("axe: landing demo with outage and the Ari panel open", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: /Report an elevator outage/ }).click();
+  await page.getByRole("button", { name: "Close the east entrance" }).click();
   let results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   expect(results.violations.map((v) => v.id)).toEqual([]);
   await page.getByRole("button", { name: "Ask Ari" }).first().click();
