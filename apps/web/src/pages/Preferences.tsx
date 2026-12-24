@@ -14,7 +14,6 @@ export default function Preferences() {
 
   return (
     <div className="wrap section prefs">
-      <p className="hand" aria-hidden="true">your needs, your way</p>
       <h1>Accessibility needs</h1>
       <p className="lead-sm">Choose what a trip must have and what you would like to have. You can use your choices for one trip, or save them as a profile for next time. We do not ask for a diagnosis or any medical history.</p>
 

@@ -10,7 +10,7 @@ export interface Settings {
   map: "on" | "off";
 }
 
-export const DEFAULT_SETTINGS: Settings = { theme: "system", contrast: "system", text: "normal", motion: "system", ari: "on", map: "on" };
+export const DEFAULT_SETTINGS: Settings = { theme: "light", contrast: "system", text: "normal", motion: "system", ari: "on", map: "on" };
 export const SETTINGS_KEY = "accesschain.settings.v1";
 
 export function loadSettings(): Settings {
@@ -19,7 +19,7 @@ export function loadSettings(): Settings {
     if (!raw) return DEFAULT_SETTINGS;
     const parsed = JSON.parse(raw) as Partial<Settings>;
     return {
-      theme: ["system", "light", "dark"].includes(parsed.theme ?? "") ? (parsed.theme as Settings["theme"]) : "system",
+      theme: ["system", "light", "dark"].includes(parsed.theme ?? "") ? (parsed.theme as Settings["theme"]) : "light",
       contrast: parsed.contrast === "high" ? "high" : "system",
       text: parsed.text === "large" ? "large" : "normal",
       motion: parsed.motion === "reduce" ? "reduce" : "system",

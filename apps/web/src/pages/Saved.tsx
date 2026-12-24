@@ -16,7 +16,6 @@ export default function Saved() {
 
   return (
     <div className="wrap section">
-      <p className="hand" aria-hidden="true">saved for later</p>
       <h1>Saved destinations</h1>
       <p className="small muted">Places you saved from Explore. Their status is judged against your current needs from the saved snapshot, so it can change when your needs do.</p>
       {fixtures.status === "loading" && <p role="status">Loading…</p>}

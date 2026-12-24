@@ -133,7 +133,6 @@ export default function Explore() {
   return (
     <div className="explore" data-view={view} data-sheet={sheet}>
       <section className="explore-panel" aria-labelledby="explore-title">
-        <p className="hand" aria-hidden="true">find your way in</p>
         <h1 id="explore-title">Explore places</h1>
         <p className="small muted" id="coverage-note">
           Covers {counts.venues} places in {cov.cityName}, with saved evidence for {counts.journeys} journeys from {counts.starts} start areas. Nothing outside that is assessed.

@@ -1,55 +1,67 @@
-/* AccessChain design tokens: a warm travel-journal palette.
-   Every text pair is at least 4.5:1. Status colors always travel with an icon and words. */
+/* AccessChain design tokens. Light is the default: ivory and sand surfaces, forest for actions, peach used sparingly.
+   Dark is its own charcoal theme, not an inversion. Every text pair is at least 4.5:1.
+   Status colors always travel with an icon and words. */
 :root {
   color-scheme: light;
-  --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-head: "Fraunces Variable", Georgia, "Times New Roman", serif;
-  --font-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive; /* decorative only */
+  --font-body: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: var(--font-body);
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --step--1: 0.875rem;
-  --step-0: 1.0625rem;
-  --step-1: 1.25rem;
-  --step-2: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
-  --step-3: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem);
-  --step-4: clamp(2.1rem, 1.4rem + 2.4vw, 3.4rem);
+  --step-0: 1rem;
+  --step-1: 1.1875rem;
+  --step-2: clamp(1.3rem, 1.2rem + 0.5vw, 1.6rem);
+  --step-3: clamp(1.6rem, 1.4rem + 1vw, 2.15rem);
+  --step-4: clamp(2rem, 1.6rem + 1.6vw, 3rem);
 
   --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
   --space-5: 1.5rem; --space-6: 2rem; --space-7: 3rem; --space-8: 4.5rem;
-  --radius: 14px; --radius-lg: 24px; --radius-xl: 32px;
-  --measure: 62ch;
-  --page-max: 76rem;
-  --nav-h: 4.25rem;
-  --bottom-nav-h: 4.75rem;
+  --radius: 10px; --radius-lg: 14px; --radius-xl: 20px;
+  --measure: 64ch;
+  --page-max: 78rem;
+  --nav-h: 4rem;
+  --bottom-nav-h: 4rem;
   --tap: 2.75rem;
+  --shadow-sm: 0 1px 2px rgba(32, 45, 41, 0.06);
+  --shadow-md: 0 6px 20px rgba(32, 45, 41, 0.08), 0 1px 2px rgba(32, 45, 41, 0.06);
 
-  /* Brand palette */
-  --cream: #FAF5EB;
-  --forest: #224C3D;
-  --sage: #DCE8D9;
-  --tangerine: #E78A43;
-  --honey: #F4C65D;
-  --charcoal: #24352D;
+  /* Palette */
+  --ivory: #FCFAF6;
+  --sand: #EFECE4;
+  --forest: #225944;
+  --sage: #CFE3D4;
+  --peach: #ED9255;
+  --ink: #202D29;
+  /* Older names, kept so existing components resolve to the new palette. */
+  --cream: var(--ivory);
+  --tangerine: var(--peach);
+  --charcoal: var(--ink);
+  --honey: #F8DCC4;
 
   /* Roles (light) */
-  --c-bg: var(--cream);
-  --c-bg-sunk: #F1E9D7;
-  --c-surface: #FFFDF8;
-  --c-ink: var(--charcoal);
-  --c-ink-2: #4B5F54;
-  --c-line: #D8CFB8;
-  --c-line-strong: #7A826F;
+  --c-bg: var(--ivory);
+  --c-bg-sunk: var(--sand);
+  --c-surface: #FFFFFF;
+  --c-ink: var(--ink);
+  --c-ink-2: #4A5953;
+  --c-line: #E2DED3;
+  --c-line-strong: #7E8983;
   --c-primary: var(--forest);
-  --c-on-primary: var(--cream);
-  --c-accent: var(--tangerine);
+  --c-on-primary: #FFFFFF;
+  --c-accent: var(--peach);
   --c-accent-ink: #9A4A12;
   --c-honey: var(--honey);
   --c-link: var(--forest);
   --c-seafoam: var(--sage);
-  --c-focus: var(--charcoal);
-  --c-focus-halo: var(--honey);
-  --c-shadow: rgba(36, 53, 45, 0.16);
-  --btn-edge: #14291F;
+  --c-focus: #1B6F8F;
+  --c-focus-halo: #FFFFFF;
+  --c-shadow: rgba(32, 45, 41, 0.12);
+  --btn-edge: var(--forest);
+
+  /* Ari the otter: the original character colors, unchanged. */
+  --otter: #8A5A3B; --otter-dark: #5A3A24; --otter-belly: #F3E2C0; --otter-line: #3B2415;
+  --otter-scarf: #224C3D; --otter-pack: #E78A43; --otter-eye: #2A1A10;
+  --ari-honey: #F4C65D; --ari-orange: #E78A43;
 
   /* Conditions: background, text, border */
   --s-supported-bg: #DCE8D9; --s-supported-fg: #17382C; --s-supported-bd: #2F7A55;
@@ -59,39 +71,33 @@
   --s-outdated-bg: #F7E8B8;  --s-outdated-fg: #5A4300;  --s-outdated-bd: #8F6F00;
   --s-unavailable-bg: #E3E5E0; --s-unavailable-fg: #38433F; --s-unavailable-bd: #626C66;
 
-  /* Ari the otter */
-  --otter: #8A5A3B;
-  --otter-dark: #5A3A24;
-  --otter-belly: #F3E2C0;
-  --otter-line: #3B2415;
-  --otter-scarf: var(--forest);
-  --otter-pack: var(--tangerine);
-  --otter-eye: #2A1A10;
-
-  /* Illustration */
-  --il-sky: #EAF1E3;
-  --il-ground: #DCE8D9;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --c-bg: #14211B;
-  --c-bg-sunk: #0E1814;
-  --c-surface: #1D2D25;
-  --c-ink: #F2EBDD;
-  --c-ink-2: #C4CFC2;
-  --c-line: #33463C;
-  --c-line-strong: #7F9486;
-  --c-primary: #9CC9A8;
-  --c-on-primary: #14211B;
-  --c-accent: #F09A57;
-  --c-accent-ink: #F6B27B;
-  --c-link: #A9D6B5;
-  --c-seafoam: #22382C;
-  --c-focus: #F4C65D;
-  --c-focus-halo: #14211B;
-  --c-shadow: rgba(0, 0, 0, 0.5);
-  --btn-edge: #5F8A6E;
+  --c-bg: #1C2220;
+  --c-bg-sunk: #171C1A;
+  --c-surface: #262D2A;
+  --c-ink: #EDF0EC;
+  --c-ink-2: #B6C1BB;
+  --c-line: #38413D;
+  --c-line-strong: #7C8A83;
+  --c-primary: #8FC7A8;
+  --c-on-primary: #0E1713;
+  --c-accent: #EFA070;
+  --c-accent-ink: #F2B48C;
+  --c-link: #9CCDB2;
+  --c-seafoam: #2B3A33;
+  --c-honey: #3A2C22;
+  --honey: #3A2C22;
+  --sage: #33463C;
+  --c-focus: #7CC4E4;
+  --c-focus-halo: #1C2220;
+  --c-shadow: rgba(0, 0, 0, 0.45);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --btn-edge: #8FC7A8;
+  --otter: #A06E4A; --otter-dark: #6E4A31; --otter-line: #1E120A; --otter-scarf: #2F6A52;
 
   --s-supported-bg: #1E3A2B; --s-supported-fg: #D3EBD9; --s-supported-bd: #5FB483;
   --s-barrier-bg: #4D1F1A;   --s-barrier-fg: #FFD4CC;   --s-barrier-bd: #F0847A;
@@ -100,31 +106,24 @@
   --s-outdated-bg: #40340C;  --s-outdated-fg: #F6E3A1;  --s-outdated-bd: #D1B04A;
   --s-unavailable-bg: #2B3733; --s-unavailable-fg: #D7DFDA; --s-unavailable-bd: #94A39B;
 
-  --otter: #A06E4A;
-  --otter-dark: #6E4A31;
-  --otter-belly: #F3E2C0;
-  --otter-line: #1E120A;
-  --otter-scarf: #2F6A52;
-
-  --il-sky: #1A2B23;
-  --il-ground: #22382C;
 }
 
 @media (prefers-color-scheme: dark) {
   :root[data-theme="system"] {
     color-scheme: dark;
-    --c-bg: #14211B; --c-bg-sunk: #0E1814; --c-surface: #1D2D25; --c-ink: #F2EBDD; --c-ink-2: #C4CFC2;
-    --c-line: #33463C; --c-line-strong: #7F9486; --c-primary: #9CC9A8; --c-on-primary: #14211B;
-    --c-accent: #F09A57; --c-accent-ink: #F6B27B; --c-link: #A9D6B5; --c-seafoam: #22382C;
-    --c-focus: #F4C65D; --c-focus-halo: #14211B; --c-shadow: rgba(0, 0, 0, 0.5); --btn-edge: #5F8A6E;
+    --c-bg: #1C2220; --c-bg-sunk: #171C1A; --c-surface: #262D2A; --c-ink: #EDF0EC; --c-ink-2: #B6C1BB;
+    --c-line: #38413D; --c-line-strong: #7C8A83; --c-primary: #8FC7A8; --c-on-primary: #0E1713;
+    --c-accent: #EFA070; --c-accent-ink: #F2B48C; --c-link: #9CCDB2; --c-seafoam: #2B3A33; --c-honey: #3A2C22; --honey: #3A2C22; --sage: #33463C;
+    --c-focus: #7CC4E4; --c-focus-halo: #1C2220; --c-shadow: rgba(0, 0, 0, 0.45); --btn-edge: #8FC7A8;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3); --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+    --otter: #A06E4A; --otter-dark: #6E4A31; --otter-line: #1E120A; --otter-scarf: #2F6A52;
     --s-supported-bg: #1E3A2B; --s-supported-fg: #D3EBD9; --s-supported-bd: #5FB483;
-    --s-barrier-bg: #4D1F1A; --s-barrier-fg: #FFD4CC; --s-barrier-bd: #F0847A;
+    --s-barrier-bg: #4D1F1A;   --s-barrier-fg: #FFD4CC;   --s-barrier-bd: #F0847A;
     --s-unverified-bg: #33403A; --s-unverified-fg: #DDE2DC; --s-unverified-bd: #9AA89F;
     --s-conflicting-bg: #4F2E0E; --s-conflicting-fg: #FFDDB8; --s-conflicting-bd: #F09A57;
-    --s-outdated-bg: #40340C; --s-outdated-fg: #F6E3A1; --s-outdated-bd: #D1B04A;
+    --s-outdated-bg: #40340C;  --s-outdated-fg: #F6E3A1;  --s-outdated-bd: #D1B04A;
     --s-unavailable-bg: #2B3733; --s-unavailable-fg: #D7DFDA; --s-unavailable-bd: #94A39B;
-    --otter: #A06E4A; --otter-dark: #6E4A31; --otter-line: #1E120A; --otter-scarf: #2F6A52;
-    --il-sky: #1A2B23; --il-ground: #22382C;
+
   }
 }
 

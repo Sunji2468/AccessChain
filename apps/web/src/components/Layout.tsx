@@ -11,13 +11,13 @@ import { Logo } from "./Logo";
 const REPO = "https://github.com/Sunji2468/AccessChain";
 
 function IconHome(props: React.SVGProps<SVGSVGElement>) {
-  return (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" {...props}><path d="M4 11l8-7 8 7M6 10v9h12v-9M10 19v-5h4v5" /></svg>);
+  return (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" {...props}><path d="M4 11l8-7 8 7M6 10v9h12v-9M10 19v-5h4v5" /></svg>);
 }
 function IconMap(props: React.SVGProps<SVGSVGElement>) {
-  return (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" {...props}><path d="M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6zM9 4v14M15 6v14" /></svg>);
+  return (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" {...props}><path d="M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6zM9 4v14M15 6v14" /></svg>);
 }
 function IconTrail(props: React.SVGProps<SVGSVGElement>) {
-  return (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" {...props}><circle cx="6" cy="18" r="2.2" /><circle cx="18" cy="6" r="2.2" /><path d="M8.2 18H14a3 3 0 000-6h-4a3 3 0 010-6h5.8" /></svg>);
+  return (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" {...props}><circle cx="6" cy="18" r="2.2" /><circle cx="18" cy="6" r="2.2" /><path d="M8.2 18H14a3 3 0 000-6h-4a3 3 0 010-6h5.8" /></svg>);
 }
 
 function ThemeToggle() {
@@ -26,7 +26,7 @@ function ThemeToggle() {
   const label = settings.theme === "system" ? "system" : settings.theme;
   return (
     <button type="button" className="icon-btn theme-btn" onClick={() => update({ theme: next[settings.theme] })} aria-label={`Theme: ${label}. Switch to ${next[settings.theme]}.`}>
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
         <circle cx="12" cy="12" r="4.5" />
         <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" />
       </svg>
@@ -42,7 +42,7 @@ function AriEntry() {
   if (settings.ari === "off") return null;
   return (
     <button type="button" className="ari-entry" onClick={() => openPanel(context)} aria-label="Ask Ari">
-      <Ari state={state} size={34} />
+      <Ari state={state} size={38} />
       <span className="ari-entry-text">Ask Ari</span>
     </button>
   );
@@ -70,14 +70,13 @@ export function Layout() {
             <span>AccessChain</span>
           </Link>
           <nav aria-label="Main" className="main-nav">
-            <NavLink to="/home">Home</NavLink>
-            <NavLink to="/plan">Plan a journey</NavLink>
-            <Link to="/#how-it-works">How it works</Link>
             <NavLink to="/explore">Explore</NavLink>
-            <NavLink to="/developers">Developers</NavLink>
+            <NavLink to="/journeys">My journeys</NavLink>
+            <NavLink to="/saved">Saved</NavLink>
           </nav>
           <div className="header-tools">
             <AriEntry />
+            <Link to="/plan" className="btn header-cta">Plan a journey</Link>
             <NavLink to="/settings" className="icon-btn" aria-label="Settings"><IconGear /></NavLink>
             <ThemeToggle />
           </div>

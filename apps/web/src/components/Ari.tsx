@@ -98,8 +98,8 @@ function Pose({ state }: { state: AriState }) {
           <Arm d="M60 142 C50 160 56 178 68 184" paw={[70, 184]} />
           <rect x="66" y="158" width="68" height="46" rx="6" fill="#FFF6DF" stroke="var(--otter-line)" strokeWidth="3" />
           <path d="M100 158 V204 M66 181 H134" stroke="var(--otter-line)" strokeWidth="1.6" opacity="0.35" />
-          <path d="M74 196 C84 186 92 192 100 180 S120 176 126 166" fill="none" stroke="var(--tangerine)" strokeWidth="3" strokeDasharray="2 6" strokeLinecap="round" />
-          <circle cx="126" cy="166" r="5" fill="var(--tangerine)" stroke="var(--otter-line)" strokeWidth="2" />
+          <path d="M74 196 C84 186 92 192 100 180 S120 176 126 166" fill="none" stroke="var(--ari-orange)" strokeWidth="3" strokeDasharray="2 6" strokeLinecap="round" />
+          <circle cx="126" cy="166" r="5" fill="var(--ari-orange)" stroke="var(--otter-line)" strokeWidth="2" />
           <Arm d="M140 142 C150 160 144 178 132 184" paw={[130, 184]} />
         </g>
       );
@@ -108,7 +108,7 @@ function Pose({ state }: { state: AriState }) {
         <g>
           <Arm d="M60 142 C50 160 52 178 60 192" paw={[60, 194]} />
           <path d="M162 150 V96" stroke="var(--otter-line)" strokeWidth="4" strokeLinecap="round" />
-          <path d="M162 52 L188 98 H136 Z" fill="var(--honey)" stroke="var(--otter-line)" strokeWidth="3.5" strokeLinejoin="round" />
+          <path d="M162 52 L188 98 H136 Z" fill="var(--ari-honey)" stroke="var(--otter-line)" strokeWidth="3.5" strokeLinejoin="round" />
           <path d="M162 68 V84" stroke="var(--otter-line)" strokeWidth="4" strokeLinecap="round" />
           <circle cx="162" cy="91" r="2.4" fill="var(--otter-line)" />
           <Arm d="M140 142 C156 150 164 140 162 122" paw={[162, 118]} />
@@ -118,7 +118,7 @@ function Pose({ state }: { state: AriState }) {
       return (
         <g>
           <path d="M30 98 V204" stroke="var(--otter-line)" strokeWidth="4" strokeLinecap="round" />
-          <rect x="6" y="70" width="64" height="34" rx="8" fill="var(--honey)" stroke="var(--otter-line)" strokeWidth="3.5" />
+          <rect x="6" y="70" width="64" height="34" rx="8" fill="var(--ari-honey)" stroke="var(--otter-line)" strokeWidth="3.5" />
           <path d="M16 87 H50 M42 79 L52 87 L42 95" fill="none" stroke="var(--otter-line)" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
           <Arm d="M60 142 C44 148 36 140 32 124" paw={[32, 120]} />
           <Arm d="M140 142 C158 140 172 134 184 124" paw={[186, 122]} />
@@ -130,13 +130,13 @@ function Pose({ state }: { state: AriState }) {
           <Arm d="M60 142 C42 124 38 100 44 78" paw={[44, 74]} />
           <Arm d="M140 142 C158 124 162 100 156 78" paw={[156, 74]} />
           <g stroke="var(--otter-line)" strokeWidth="2">
-            <circle cx="30" cy="40" r="5" fill="var(--honey)" />
-            <rect x="52" y="14" width="9" height="9" rx="2" fill="var(--tangerine)" transform="rotate(20 56 18)" />
+            <circle cx="30" cy="40" r="5" fill="var(--ari-honey)" />
+            <rect x="52" y="14" width="9" height="9" rx="2" fill="var(--ari-orange)" transform="rotate(20 56 18)" />
             <circle cx="172" cy="38" r="5" fill="var(--sage)" />
-            <rect x="140" y="12" width="9" height="9" rx="2" fill="var(--honey)" transform="rotate(-18 144 16)" />
-            <circle cx="100" cy="8" r="4" fill="var(--tangerine)" />
+            <rect x="140" y="12" width="9" height="9" rx="2" fill="var(--ari-honey)" transform="rotate(-18 144 16)" />
+            <circle cx="100" cy="8" r="4" fill="var(--ari-orange)" />
             <rect x="12" y="76" width="8" height="8" rx="2" fill="var(--sage)" />
-            <circle cx="188" cy="82" r="4" fill="var(--tangerine)" />
+            <circle cx="188" cy="82" r="4" fill="var(--ari-orange)" />
           </g>
         </g>
       );
@@ -196,7 +196,7 @@ export function Ari({ state = "idle", size = 150, label, className = "" }: { sta
       {/* backpack */}
       <rect x="124" y="118" width="48" height="76" rx="18" fill="var(--otter-pack)" {...OUT} />
       <rect x="134" y="152" width="28" height="24" rx="8" fill="#C96B25" stroke="var(--otter-line)" strokeWidth="3" />
-      <circle cx="148" cy="136" r="5" fill="var(--honey)" stroke="var(--otter-line)" strokeWidth="2.4" />
+      <circle cx="148" cy="136" r="5" fill="var(--ari-honey)" stroke="var(--otter-line)" strokeWidth="2.4" />
       {/* body */}
       <g className="otter-pose" style={{ transform: state === "confirm" ? "rotate(-4deg)" : undefined }}>
         <path d="M100 104 C62 104 48 148 52 188 C54 212 78 224 100 224 C122 224 146 212 148 188 C152 148 138 104 100 104Z" fill="var(--otter)" {...OUT} />
@@ -216,8 +216,8 @@ export function Ari({ state = "idle", size = 150, label, className = "" }: { sta
         <ellipse cx="100" cy="92" rx="32" ry="22" fill="var(--otter-belly)" stroke="var(--otter-line)" strokeWidth="2.4" />
         <ellipse cx="100" cy="82" rx="9" ry="6.4" fill="var(--otter-line)" />
         <path d="M100 88 V94" stroke="var(--otter-line)" strokeWidth="3" strokeLinecap="round" />
-        <circle cx="62" cy="90" r="7" fill="var(--tangerine)" opacity="0.45" />
-        <circle cx="138" cy="90" r="7" fill="var(--tangerine)" opacity="0.45" />
+        <circle cx="62" cy="90" r="7" fill="var(--ari-orange)" opacity="0.45" />
+        <circle cx="138" cy="90" r="7" fill="var(--ari-orange)" opacity="0.45" />
         <g stroke="var(--otter-line)" strokeWidth="1.8" strokeLinecap="round" opacity="0.7">
           <path d="M78 94 L56 90 M78 98 L58 100 M122 94 L144 90 M122 98 L142 100" />
         </g>
@@ -226,7 +226,7 @@ export function Ari({ state = "idle", size = 150, label, className = "" }: { sta
         <Mouth state={state} />
         {/* scarf */}
         <path d="M54 118 C78 136 122 136 146 118 L151 138 C122 156 78 156 49 138 Z" fill="var(--otter-scarf)" {...OUT} />
-        <path d="M60 128 C82 144 118 144 140 128" fill="none" stroke="var(--honey)" strokeWidth="3" strokeLinecap="round" strokeDasharray="1 7" />
+        <path d="M60 128 C82 144 118 144 140 128" fill="none" stroke="var(--ari-honey)" strokeWidth="3" strokeLinecap="round" strokeDasharray="1 7" />
         <path d="M116 146 L136 184 L119 190 L106 152 Z" fill="var(--otter-scarf)" {...OUT} />
         <Pose state={state} />
       </g>

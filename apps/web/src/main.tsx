@@ -1,12 +1,10 @@
-import "@fontsource-variable/fraunces";
-import "@fontsource/atkinson-hyperlegible/400.css";
-import "@fontsource/atkinson-hyperlegible/700.css";
-import "@fontsource/caveat/600.css";
+import "@fontsource-variable/plus-jakarta-sans";
 import { createRoot } from "react-dom/client";
 import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/components.css";
-import "./styles/travel.css";
+import "./styles/design.css";
+import "./styles/landing.css";
 import App from "./App";
 import { applySettings, loadSettings } from "./state/settings";
 

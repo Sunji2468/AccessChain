@@ -20,7 +20,6 @@ export default function Home() {
       <header className="home-head">
         <AriCompanion context="your home screen" message="Where to next? I'll check the whole way, including the door." size={96} compact />
         <div>
-          <p className="hand" aria-hidden="true">welcome back</p>
           <h1>Where to next?</h1>
         </div>
       </header>

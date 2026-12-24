@@ -106,7 +106,6 @@ export default function Journeys() {
 
   return (
     <div className="wrap section">
-      <p className="hand" aria-hidden="true">your trips</p>
       <h1>My journeys</h1>
       <p className="notice small" role="note">
         Journeys are rechecked when you press <strong>Recheck now</strong>, while this page is open. AccessChain does not watch journeys in the background and cannot notify you when something changes.

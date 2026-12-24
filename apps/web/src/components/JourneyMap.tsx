@@ -50,7 +50,7 @@ const ATTRIBUTION =
  * Places stations and venues as markers. No line is drawn between them: no routing provider is
  * connected, so any line would imply a verified route that does not exist.
  */
-export default function JourneyMap({ points, selectedId, onSelect, dark, onFail, zoomOnSelect = false, className = "", padding }: { points: MapPoint[]; selectedId: string | null; onSelect: (id: string) => void; dark: boolean; onFail: (reason: string) => void; zoomOnSelect?: boolean; className?: string; padding?: { top: number; right: number; bottom: number; left: number } }) {
+export default function JourneyMap({ points, selectedId, onSelect, dark, onFail, zoomOnSelect = false, className = "", padding, softDark = false }: { points: MapPoint[]; selectedId: string | null; onSelect: (id: string) => void; dark: boolean; onFail: (reason: string) => void; zoomOnSelect?: boolean; className?: string; padding?: { top: number; right: number; bottom: number; left: number }; softDark?: boolean }) {
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markers = useRef<Marker[]>([]);
@@ -62,7 +62,7 @@ export default function JourneyMap({ points, selectedId, onSelect, dark, onFail,
     try {
       map = new maplibregl.Map({
         container: container.current,
-        style: `https://tiles.openfreemap.org/styles/${dark ? "dark" : "liberty"}`,
+        style: `https://tiles.openfreemap.org/styles/${dark && !softDark ? "dark" : "liberty"}`,
         center: [-73.95, 40.73],
         zoom: 10,
         attributionControl: false,
@@ -109,5 +109,5 @@ export default function JourneyMap({ points, selectedId, onSelect, dark, onFail,
     if (map && p) map.easeTo({ center: [p.lon, p.lat], ...(zoomOnSelect ? { zoom: Math.max(map.getZoom(), 15.5) } : {}), duration: 0 });
   }, [selectedId, points, zoomOnSelect]);
 
-  return <div ref={container} className={`map-canvas ${className}`.trim()} role="region" aria-label="Map of stations and venue. The same information is in the list." />;
+  return <div ref={container} className={`map-canvas${dark && softDark ? " map-soft-dark" : ""} ${className}`.trim()} role="region" aria-label="Map of stations and venue. The same information is in the list." />;
 }
