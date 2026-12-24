@@ -1,0 +1,9 @@
+{
+  "schema": "accesschain.supported-journeys/0",
+  "provenance": "synthetic-demo",
+  "note": "Runtime proof-of-concept data. Replaced by timestamped fixtures in packages/core.",
+  "journeys": [
+    { "id": "poc-1", "label": "Sample journey A (synthetic)", "city": "nyc" },
+    { "id": "poc-2", "label": "Sample journey B (synthetic)", "city": "nyc" }
+  ]
+}

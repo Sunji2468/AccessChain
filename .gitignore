@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+playwright-report/
+test-results/
+# Official runtime is copied from vendor/ at build time (scripts/sync-runtime.mjs).
+apps/*/public/runtime/

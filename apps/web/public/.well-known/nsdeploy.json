@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "accesschain_journey",
+      "front_man": "journey_coordinator",
+      "aliases": [
+        "accesschain_journey",
+        "journey_coordinator"
+      ],
+      "url": "accesschain_journey"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

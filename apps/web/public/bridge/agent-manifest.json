@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "accesschain_journey"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}
