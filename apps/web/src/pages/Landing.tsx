@@ -1,32 +1,15 @@
 import { Link } from "react-router-dom";
-import { Ari, ARI_DESCRIPTION } from "../components/Ari";
-import { useAriState } from "../components/AriCompanion";
 import { DestinationSearch } from "../components/DestinationSearch";
 import { IconExternal } from "../components/icons";
 import { LastMetersDemo } from "../components/LastMetersDemo";
 import { MapPreview } from "../components/MapPreview";
 import photos from "../data/photos.json";
-import { useAri } from "../state/ari";
-import { useSettings } from "../state/settings";
 const STEPS = [
   { title: "Tell us the trip", text: "Where, when, and what you need. Needs you cannot skip stay separate from ones you would like.", icon: "M12 21s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12zm0-9.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z" },
   { title: "Agents gather evidence", text: "Specialist agents read transit data and venue pages in your browser. You can see each step they take.", icon: "M4 6h16M4 12h10M4 18h7M17 15l3 3-3 3" },
   { title: "Fixed rules decide", text: "The result comes from rules, not a language model. Anything missing stays marked unverified.", icon: "M12 3v18M5 7h14M7 7l-3 7a3 3 0 006 0L7 7zm10 0l-3 7a3 3 0 006 0l-3-7z" },
   { title: "You see what you can use", text: "Every segment, entrance and source, with the time it was read. Never a guarantee.", icon: "M5 12.5l4.5 4.5L19 7.5" },
 ];
-function AriCard() {
-  const { settings } = useSettings();
-  const { openPanel } = useAri();
-  const state = useAriState();
-  if (settings.ari === "off") return null;
-  return (
-    <button type="button" className="ari-card" onClick={() => openPanel("the AccessChain home page")} aria-label={`Meet Ari, your travel companion. ${ARI_DESCRIPTION[state]}.`}>
-      <Ari state={state} size={64} />
-      <span className="ari-card-text">Meet Ari, your travel companion.</span>
-      <span className="ari-card-arrow" aria-hidden="true">→</span>
-    </button>
-  );
-}
 export default function Landing() {
   const hero = photos.hero;
   const card = photos.bbg;
@@ -42,7 +25,6 @@ export default function Landing() {
         <div className="lp-hero-media">
           <div className="lp-hero-photo">
             <img src={`${import.meta.env.BASE_URL}photos/${hero.file}`} alt={hero.alt} fetchPriority="high" />
-            <AriCard />
           </div>
           <p className="lp-credit">
             Illustrative photo, not an assessed place. Photo: <a href={hero.source}>{hero.author}, public domain <IconExternal width={11} height={11} style={{ verticalAlign: "-1px" }} /></a>

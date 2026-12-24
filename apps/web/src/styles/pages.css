@@ -99,3 +99,27 @@
 .map-marker { position: relative; }
 .map-marker-cap { position: absolute; left: calc(100% + 6px); top: 50%; transform: translateY(-50%); white-space: nowrap; font: 600 0.78rem/1.2 var(--font-body); color: var(--c-ink); background: var(--c-surface); border: 1px solid var(--c-line); border-radius: 999px; padding: 0.15rem 0.55rem; box-shadow: var(--shadow-sm); pointer-events: none; }
 .entrance-btn .tag, .entrance-btn .status { justify-self: start; }
+
+/* Tiles that are still loading should look like blank land, not like a separate band. */
+.map-canvas { background: #f8f4f0; }
+:root[data-theme="dark"] .map-canvas:not(.map-soft-dark) { background: #15201d; }
+:root[data-theme="dark"] .map-soft-dark { background: #2a2f2c; }
+
+/* Entrance page */
+.entrance-page { padding-block: var(--space-4) var(--space-7); max-width: 56rem; }
+.ep-head h1 { font-size: var(--step-3); color: var(--c-primary); margin-bottom: var(--space-2); }
+.ep-assess { background: var(--c-surface); border: 1px solid var(--c-line); border-left: 4px solid var(--st-bd); border-radius: var(--radius-xl); padding: var(--space-4) var(--space-5); margin: var(--space-4) 0; box-shadow: var(--shadow-sm); display: grid; gap: var(--space-2); justify-items: start; }
+.ep-assess h2, .ep-facts h2, .ep-alt h2 { font-size: var(--step-1); margin: 0; }
+.ep-assess p, .ep-assess ul { margin: 0; max-width: 62ch; }
+.ep-facts { margin-block: var(--space-5); }
+.ep-arrival { margin: var(--space-3) 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.ep-arrival label { margin: 0; }
+.ep-arrival input { width: auto; }
+.ep-grid { display: grid; gap: var(--space-3); margin: 0; }
+@media (min-width: 52rem) { .ep-grid { grid-template-columns: 1fr 1fr; } }
+.ep-grid > div { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--radius-lg); padding: var(--space-3) var(--space-4); }
+.ep-grid dt { font-weight: 700; margin-bottom: var(--space-1); }
+.ep-grid dd { margin: 0; }
+.ep-alt { margin-block: var(--space-5); }
+.ep-actions { margin-top: var(--space-5); }
+.sheet-entrance { text-decoration: none; }

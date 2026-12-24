@@ -63,6 +63,10 @@ export default function JourneyMap({ points, selectedId, onSelect, dark, onFail,
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markers = useRef<Marker[]>([]);
   const [ready, setReady] = useState(false);
+  const pointsRef = useRef(points);
+  pointsRef.current = points;
+  const paddingRef = useRef(padding);
+  paddingRef.current = padding;
 
   useEffect(() => {
     if (!container.current) return;
@@ -71,8 +75,10 @@ export default function JourneyMap({ points, selectedId, onSelect, dark, onFail,
       map = new maplibregl.Map({
         container: container.current,
         style: `https://tiles.openfreemap.org/styles/${dark && !softDark ? "dark" : "liberty"}`,
-        center: [-73.95, 40.73],
-        zoom: 10,
+        // Start on the places themselves when they are known, so the first tiles requested are the ones that are needed.
+        ...(pointsRef.current.length > 0
+          ? { bounds: pointsRef.current.reduce((b, p) => b.extend([p.lon, p.lat]), new maplibregl.LngLatBounds()), fitBoundsOptions: { padding: paddingRef.current ?? 56, maxZoom: 14 } }
+          : { center: [-73.95, 40.73] as [number, number], zoom: 10 }),
         attributionControl: false,
         cooperativeGestures: true,
       });

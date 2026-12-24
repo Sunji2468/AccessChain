@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { entranceSegmentId, openingObservations, type Condition, type Entrance, type EntranceAssessment, type Observation, type Source } from "@accesschain/core";
 import type { MapPoint } from "./JourneyMap";
 import { EvidenceItem } from "./EvidenceItem";
@@ -185,6 +186,7 @@ export function EntranceExplorer() {
           <p className="small muted">Last read {formatTime(ent.entrances.capturedAt)}. Reasons are computed by the deterministic engine, not by a language model.</p>
         </details>
         <div className="btn-row">
+          <Link className="btn small" to={`/entrances/${venue.venueId}/${selectedEntrance.id}`}>Open the entrance page</Link>
           <button type="button" className="btn secondary small" onClick={() => openPanel(`the ${selectedEntrance.name} (${selected.condition})`)}>Ask Ari about this entrance</button>
         </div>
       </div>

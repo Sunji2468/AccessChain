@@ -85,7 +85,6 @@ function Card({ j, label, open, onToggle }: { j: SavedJourney; label: (id: strin
             const d = await saved.recheck(j.id);
             setMsg(d ? (d.unchanged ? "Reassessed. Nothing changed." : `Reassessed. ${d.segments.length} part${d.segments.length === 1 ? "" : "s"} changed.`) : "The reassessment could not run.");
           }}>{busy ? "Reassessing…" : "Reassess"}</button>
-          <span className="grow" />
           <button type="button" className="btn quiet small" aria-pressed={j.pinned} onClick={() => saved.togglePin(j.id)}>{j.pinned ? "Unpin" : "Pin"}</button>
           <button type="button" className="btn quiet small" onClick={() => setEditing(true)}>Rename or group</button>
           <button type="button" className="btn quiet small" onClick={() => openPanel(`the saved journey "${j.name}"`)}>Ask Ari</button>

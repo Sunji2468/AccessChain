@@ -8,6 +8,7 @@ import Home from "./pages/Home";
 import Journeys from "./pages/Journeys";
 import Saved from "./pages/Saved";
 import Landing from "./pages/Landing";
+import EntrancePage from "./pages/EntrancePage";
 import Plan from "./pages/Plan";
 import Preferences from "./pages/Preferences";
 import Journey from "./pages/Journey";
@@ -69,6 +70,7 @@ export default function App() {
                   <Route path="journey/current/evidence" element={<Evidence />} />
                   <Route path="journeys" element={<Journeys />} />
                   <Route path="explore" element={<Explore />} />
+                  <Route path="entrances/:venue/:entrance" element={<EntrancePage />} />
                   <Route path="developers" element={<Developers />} />
                   <Route path="settings" element={<SettingsPage />} />
                   <Route path="*" element={<div className="wrap section"><h1>Page not found</h1></div>} />

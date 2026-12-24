@@ -14,7 +14,7 @@ await p.addInitScript((t) => { if (!localStorage.getItem("accesschain.settings.v
 await p.goto("http://127.0.0.1:5173/", { waitUntil: "networkidle" });
 const inApp = (path) => p.evaluate((x) => { history.pushState({}, "", x); dispatchEvent(new PopStateEvent("popstate")); }, path);
 for (const spec of args.slice(1).filter((a) => a.includes("="))) {
-  const [name, path] = spec.split("=");
+  const [name, rawPath] = spec.split("="); const path = rawPath.replace("@fold", "");
   if (path.startsWith("sample:")) { await inApp("/plan"); await p.waitForTimeout(500); await p.getByRole("button", { name: new RegExp(path.slice(7), "i") }).first().click(); await p.waitForTimeout(300); await inApp("/journey/current"); }
   else await inApp(path);
   await p.waitForTimeout(3000);
