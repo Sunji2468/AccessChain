@@ -1,14 +1,9 @@
-// Boots the official browser runtime against this site's published network.
-// The page object below is what site-actions.js wraps. The app shell will replace it
-// with the real journey store; this console keeps a small, honest implementation.
-const dataUrl = new URL("./data/supported-journeys.json", import.meta.url);
-const data = await (await fetch(dataUrl, { credentials: "omit" })).json();
+// Boots the official browser runtime against this site's published network, in its own page.
+// The page object comes from console-page.js, which reads the published coverage data.
+import { createStaticPage } from "./console-page.js";
 
-globalThis.AccessChainPage = {
-  listSupportedJourneys() {
-    return { provenance: data.provenance, journeys: data.journeys };
-  },
-};
+const coverage = await (await fetch(new URL("./data/coverage.json", import.meta.url), { credentials: "omit" })).json();
+globalThis.AccessChainPage = createStaticPage(coverage);
 
 const status = document.querySelector("#assistant-status");
 try {
@@ -19,7 +14,7 @@ try {
     sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
   });
   status.textContent = booted.engine.mockLLM
-    ? "Runtime ready. Using the deterministic mock router (no real model)."
+    ? "Runtime ready. Using the runtime's generic mock router (no language model)."
     : "Runtime ready.";
 } catch (error) {
   status.textContent = "The runtime could not start: " + (error && error.message ? error.message : error);

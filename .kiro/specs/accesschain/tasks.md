@@ -15,14 +15,14 @@ A task is marked complete only after its verification step passed. Each complete
   - [x] 3.6 Wording lint test (no guarantee language) and determinism tests
   - Verified: 57 Vitest tests (rules, randomized invariants over 400 seeds, order independence, wording lint, diff, alternatives) and `tsc --noEmit` pass.
   - Design change recorded: a current-status barrier (equipment_status, service_alert) supersedes design-level support instead of conflicting with it, and a newer reading from the same source and kind supersedes an older one.
-- [ ] 4. Design system, landing page, Ari and planner layout (R6, R7, R8, R15, R16, R17)
-  - [ ] 4.1 Tokens, themes (light, dark, high contrast), typography, large-text setting
-  - [ ] 4.2 App shell, header, mobile bottom navigation
-  - [ ] 4.3 Landing page with illustration and illustrative outage demo
-  - [ ] 4.4 Ari character, states, hide/minimize, assistance panel shell
-  - [ ] 4.5 Journey planner form with requirements (essential vs preference) and sample journey
-  - Verify: Playwright at six widths, axe-core in both themes, reduced-motion check.
-  - **STOP for the owner's visual approval before task 5.**
+- [x] 4. Design system, landing page, Ari and planner layout (R6, R7, R8, R15, R16, R17)
+  - [x] 4.1 Tokens, themes (light, dark, high contrast), typography, large-text setting
+  - [x] 4.2 App shell, header, mobile bottom navigation
+  - [x] 4.3 Landing page with illustration and illustrative outage demo
+  - [x] 4.4 Ari character, states, hide/minimize, assistance panel shell
+  - [x] 4.5 Journey planner form with requirements (essential vs preference) and sample journey
+  - Verified: Playwright at 320/375/390/768/1024/1440 (no horizontal scroll on six pages), axe-core WCAG 2.2 AA tags on six pages in light and dark plus the demo and Ari panel (0 violations), Ari natural-language flow through the real runtime, Ari off, reduced-motion setting. 26 e2e, 10 unit, 8 runtime tests.
+  - Owner asked to continue through all tasks, so the visual-approval stop was waived. Screenshots are in docs/screenshots.
 - [ ] 5. Interactive results, map, evidence explorer, alternatives (R9, R10, R12)
 - [ ] 6. Real data sources and browser-executed agent networks (R1, R2, R4, R5)
   - [ ] 6.1 Verify MTA feeds, GTFS accessibility fields, licenses; write DATA_SOURCES.md

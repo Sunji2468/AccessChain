@@ -33,9 +33,11 @@
           ]
         }
       },
-      "instructions": "\nYou are the Journey Coordinator for AccessChain. You help a traveler find out whether every essential segment of a journey is accessible according to available evidence.\n{grounding_rules}\nHow to work:\n- Ask evidence_agent for the journeys this site can assess and for what is known about the one the visitor means.\n- Summarize its answer in plain language. Do not add facts of your own.\n",
+      "instructions": "\nYou are the Journey Coordinator for AccessChain. You help a traveler find out whether every essential segment of a journey is accessible according to available evidence.\n{grounding_rules}\nHow to work:\n- To help the visitor describe a trip, call website_list_supported_locations, then call website_propose_journey_request with only ids from that list and only details the visitor gave. It fills in the planning form as a proposal. The visitor reviews and applies it. Say so, and name anything still missing. Do not ask for a home address, a diagnosis or medical details.\n- If the visitor names a place that is not on the list, say it is outside the supported area and do not substitute another place.\n- Ask evidence_agent for the journeys this site can assess and for what is known about the one the visitor means.\n- Summarize answers in plain language. Do not add facts of your own.\n",
       "tools": [
-        "evidence_agent"
+        "evidence_agent",
+        "website_list_supported_locations",
+        "website_propose_journey_request"
       ]
     },
     {
@@ -59,6 +61,14 @@
       "tools": [
         "website_list_supported_journeys"
       ]
+    },
+    {
+      "name": "website_list_supported_locations",
+      "toolbox": "website_list_supported_locations"
+    },
+    {
+      "name": "website_propose_journey_request",
+      "toolbox": "website_propose_journey_request"
     },
     {
       "name": "website_list_supported_journeys",

@@ -1,0 +1,99 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 1rem); }
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+img, svg { max-width: 100%; }
+h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 600; line-height: 1.12; letter-spacing: -0.012em; margin: 0 0 var(--space-3); text-wrap: balance; }
+h1 { font-size: var(--step-4); }
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-1); line-height: 1.25; }
+p { margin: 0 0 var(--space-4); max-width: var(--measure); }
+a { color: var(--c-link); text-underline-offset: 0.18em; text-decoration-thickness: 0.08em; }
+a:hover { text-decoration-thickness: 0.14em; }
+ul, ol { padding-left: 1.25rem; margin: 0 0 var(--space-4); }
+hr { border: 0; border-top: 1px solid var(--c-line); margin: var(--space-6) 0; }
+small, .small { font-size: var(--step--1); }
+.muted { color: var(--c-ink-2); }
+code, kbd, pre { font-family: var(--font-mono); font-size: 0.9em; }
+code { background: var(--c-bg-sunk); padding: 0.1em 0.35em; border-radius: 4px; }
+
+:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; border-radius: 3px; }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; left: var(--space-3); top: -4rem; z-index: 100;
+  background: var(--c-primary); color: var(--c-on-primary); padding: var(--space-3) var(--space-4); border-radius: var(--radius);
+}
+.skip-link:focus { top: var(--space-3); }
+
+.wrap { width: 100%; max-width: var(--page-max); margin-inline: auto; padding-inline: max(var(--space-4), env(safe-area-inset-left)); padding-inline-end: max(var(--space-4), env(safe-area-inset-right)); }
+.section { padding-block: var(--space-7); }
+.eyebrow { font-size: var(--step--1); letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-ink-2); font-weight: 700; margin: 0 0 var(--space-2); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: var(--tap); padding: 0.6rem 1.15rem; border-radius: var(--radius);
+  font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
+  border: 2px solid var(--c-primary); background: var(--c-primary); color: var(--c-on-primary);
+}
+.btn:hover { filter: brightness(1.08); }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; filter: none; }
+.btn.secondary { background: transparent; color: var(--c-ink); border-color: var(--c-line-strong); }
+.btn.quiet { background: transparent; border-color: transparent; color: var(--c-link); padding-inline: 0.5rem; }
+.btn.small { min-height: 2.25rem; padding: 0.3rem 0.8rem; font-size: var(--step--1); }
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+/* Form controls */
+label, .label { font-weight: 700; display: block; margin-bottom: var(--space-1); }
+.hint { color: var(--c-ink-2); font-size: var(--step--1); margin: 0 0 var(--space-2); max-width: none; }
+input[type="text"], input[type="datetime-local"], input[type="date"], input[type="time"], input[type="number"], select, textarea {
+  width: 100%; min-height: var(--tap); font: inherit; color: var(--c-ink); background: var(--c-surface);
+  border: 2px solid var(--c-line-strong); border-radius: var(--radius); padding: 0.5rem 0.75rem;
+}
+textarea { min-height: 5.5rem; resize: vertical; }
+input[type="checkbox"], input[type="radio"] { width: 1.35rem; height: 1.35rem; accent-color: var(--c-accent); flex: none; margin: 0; }
+fieldset { border: 0; padding: 0; margin: 0 0 var(--space-5); min-width: 0; }
+legend { font-weight: 700; padding: 0; margin-bottom: var(--space-2); }
+
+/* Status badge: icon + text + border, never color alone. */
+.status {
+  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.2rem 0.6rem 0.2rem 0.45rem;
+  border: 2px solid var(--st-bd); border-radius: 999px; background: var(--st-bg); color: var(--st-fg);
+  font-size: var(--step--1); font-weight: 700; line-height: 1.3; max-width: 100%;
+}
+.status svg { width: 1.1em; height: 1.1em; flex: none; }
+.status[data-condition="outdated"] { border-style: dashed; }
+.status[data-condition="unavailable"] { border-style: dotted; }
+[data-condition="supported"] { --st-bg: var(--s-supported-bg); --st-fg: var(--s-supported-fg); --st-bd: var(--s-supported-bd); }
+[data-condition="barrier"] { --st-bg: var(--s-barrier-bg); --st-fg: var(--s-barrier-fg); --st-bd: var(--s-barrier-bd); }
+[data-condition="unverified"] { --st-bg: var(--s-unverified-bg); --st-fg: var(--s-unverified-fg); --st-bd: var(--s-unverified-bd); }
+[data-condition="conflicting"] { --st-bg: var(--s-conflicting-bg); --st-fg: var(--s-conflicting-fg); --st-bd: var(--s-conflicting-bd); }
+[data-condition="outdated"] { --st-bg: var(--s-outdated-bg); --st-fg: var(--s-outdated-fg); --st-bd: var(--s-outdated-bd); }
+[data-condition="unavailable"] { --st-bg: var(--s-unavailable-bg); --st-fg: var(--s-unavailable-fg); --st-bd: var(--s-unavailable-bd); }
+
+.tag {
+  display: inline-block; font-size: var(--step--1); font-weight: 700; padding: 0.1rem 0.5rem; border: 1px solid var(--c-line-strong);
+  border-radius: 4px; color: var(--c-ink); background: transparent;
+}
+.tag.synthetic { border-style: dashed; }
+
+/* Reduced motion: honor the OS setting and the in-app setting. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+:root[data-motion="reduce"] *, :root[data-motion="reduce"] *::before, :root[data-motion="reduce"] *::after {
+  animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important;
+}

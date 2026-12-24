@@ -15,7 +15,7 @@ test("published network executes on the official runtime in a browser", async ({
   await page.locator("#ns-input").press("Enter");
 
   // The answer is built from the real tool result returned by the site action.
-  await expect(page.locator("#ns-msgs")).toContainText("poc-1", { timeout: 20_000 });
+  await expect(page.locator("#ns-msgs")).toContainText("sample-queens", { timeout: 20_000 });
 
   const trace = await page.evaluate(() => {
     const t = (window as any).__nsweb.trace;

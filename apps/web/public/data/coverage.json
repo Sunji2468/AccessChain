@@ -1,0 +1,33 @@
+{
+  "schema": "accesschain.coverage/0",
+  "city": "nyc",
+  "cityName": "New York City",
+  "coverage": "Curated New York City journeys by subway, bus and on foot. Anywhere else, you can describe a trip, but nothing can be assessed yet.",
+  "note": "Places are named for selection only. This file carries no accessibility claims and no coordinates. Evidence and coordinates come from the data adapters, each with its own source and timestamp.",
+  "locations": [
+    { "id": "astoria-queens", "label": "Astoria, Queens", "role": "start", "kind": "neighborhood", "aliases": ["astoria"] },
+    { "id": "jackson-heights-queens", "label": "Jackson Heights, Queens", "role": "start", "kind": "neighborhood", "aliases": ["jackson heights"] },
+    { "id": "park-slope-brooklyn", "label": "Park Slope, Brooklyn", "role": "start", "kind": "neighborhood", "aliases": ["park slope"] },
+    { "id": "washington-heights-manhattan", "label": "Washington Heights, Manhattan", "role": "start", "kind": "neighborhood", "aliases": ["washington heights"] },
+    { "id": "fordham-bronx", "label": "Fordham, Bronx", "role": "start", "kind": "neighborhood", "aliases": ["fordham"] },
+    { "id": "amnh", "label": "American Museum of Natural History", "role": "destination", "kind": "venue", "aliases": ["natural history museum", "museum of natural history", "amnh"] },
+    { "id": "met", "label": "The Metropolitan Museum of Art", "role": "destination", "kind": "venue", "aliases": ["the met", "met museum", "metropolitan museum"] },
+    { "id": "brooklyn-museum", "label": "Brooklyn Museum", "role": "destination", "kind": "venue", "aliases": ["brooklyn museum"] },
+    { "id": "queens-museum", "label": "Queens Museum", "role": "destination", "kind": "venue", "aliases": ["queens museum"] },
+    { "id": "bronx-zoo", "label": "Bronx Zoo", "role": "destination", "kind": "venue", "aliases": ["bronx zoo", "the zoo"] },
+    { "id": "brooklyn-botanic-garden", "label": "Brooklyn Botanic Garden", "role": "destination", "kind": "venue", "aliases": ["botanic garden", "brooklyn botanic"] }
+  ],
+  "samples": [
+    { "id": "sample-queens", "label": "Jackson Heights to Queens Museum", "originId": "jackson-heights-queens", "destinationId": "queens-museum", "departTime": "10:00", "returnTime": "15:30", "status": "request-preset" },
+    { "id": "sample-brooklyn", "label": "Park Slope to Brooklyn Museum", "originId": "park-slope-brooklyn", "destinationId": "brooklyn-museum", "departTime": "11:00", "returnTime": "16:00", "status": "request-preset" },
+    { "id": "sample-manhattan", "label": "Washington Heights to The Met", "originId": "washington-heights-manhattan", "destinationId": "met", "departTime": "10:30", "returnTime": "", "status": "request-preset" }
+  ],
+  "requirements": [
+    { "kind": "step_free", "label": "Step-free access", "help": "No stairs. Elevators or ramps wherever the level changes." },
+    { "kind": "wheelchair_vehicle", "label": "Wheelchair-compatible transportation", "help": "Vehicles with level boarding, a ramp or a lift." },
+    { "kind": "max_walk", "label": "Limit continuous walking", "help": "Longest distance you can walk at one time.", "unit": "meters" },
+    { "kind": "accessible_restroom", "label": "Accessible restroom", "help": "At the destination." },
+    { "kind": "rest_opportunity", "label": "Places to rest", "help": "Seating or somewhere to pause on longer walks." },
+    { "kind": "avoid_stairs", "label": "Avoid stairs", "help": "Stairs are a dealbreaker even if an elevator is listed." }
+  ]
+}

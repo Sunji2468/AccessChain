@@ -1,0 +1,135 @@
+/* Design tokens. Colors come from the brief; status colors always travel with an icon and text. */
+:root {
+  color-scheme: light;
+  --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
+  --step-3: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem);
+  --step-4: clamp(2.25rem, 1.6rem + 3vw, 3.75rem);
+
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.5rem; --space-6: 2rem; --space-7: 3rem; --space-8: 4.5rem;
+  --radius: 6px; --radius-lg: 12px;
+  --measure: 62ch;
+  --page-max: 76rem;
+  --nav-h: 4rem;
+  --bottom-nav-h: 4.25rem;
+  --tap: 2.75rem;
+
+  /* Brand */
+  --teal-900: #183D3B;
+  --green-600: #287C69;
+  --seafoam-100: #D9EDE4;
+  --ivory-50: #F8F7F2;
+  --terra-400: #D77D63;
+  --blue-500: #456FA6;
+  --ink-900: #182B2A;
+  --amber-400: #E9A92F;
+
+  /* Light theme roles */
+  --c-bg: var(--ivory-50);
+  --c-bg-sunk: #EFEDE3;
+  --c-surface: #FCFBF7;
+  --c-ink: var(--ink-900);
+  --c-ink-2: #3B504E;
+  --c-line: #C9D1CA;
+  --c-line-strong: #7F948F;
+  --c-primary: var(--teal-900);
+  --c-on-primary: #FFFFFF;
+  --c-accent: var(--green-600);
+  --c-link: #1D6150;
+  --c-seafoam: var(--seafoam-100);
+  --c-focus: #1B5FB4;
+  --c-shadow: rgba(24, 43, 42, 0.12);
+
+  /* Condition colors: background, text, border. Text on background is at least 4.5:1. */
+  --s-supported-bg: #D9EDE4; --s-supported-fg: #124A3C; --s-supported-bd: #287C69;
+  --s-barrier-bg: #F8DDD3;   --s-barrier-fg: #7E2E19;   --s-barrier-bd: #B8553A;
+  --s-unverified-bg: #E3EAF4; --s-unverified-fg: #263F66; --s-unverified-bd: #456FA6;
+  --s-conflicting-bg: #FCE8B8; --s-conflicting-fg: #5E3A00; --s-conflicting-bd: #B87800;
+  --s-outdated-bg: #EFE7D2;  --s-outdated-fg: #54411A;  --s-outdated-bd: #8C7436;
+  --s-unavailable-bg: #E4E8E8; --s-unavailable-fg: #34444A; --s-unavailable-bd: #66777D;
+
+  /* Ari */
+  --ari-body: var(--seafoam-100);
+  --ari-outline: var(--teal-900);
+  --ari-bag: var(--green-600);
+  --ari-scarf: var(--terra-400);
+  --ari-flag: var(--amber-400);
+  --ari-eye: #FFFFFF;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --c-bg: #0E1B1A;
+  --c-bg-sunk: #0A1514;
+  --c-surface: #142625;
+  --c-ink: #E9F1EC;
+  --c-ink-2: #B7C8C2;
+  --c-line: #2A3F3C;
+  --c-line-strong: #5F7A75;
+  --c-primary: #8FD1BC;
+  --c-on-primary: #0A1514;
+  --c-accent: #6FBFA6;
+  --c-link: #9ADBC6;
+  --c-seafoam: #1B3633;
+  --c-focus: #8CC4FF;
+  --c-shadow: rgba(0, 0, 0, 0.4);
+
+  --s-supported-bg: #17372F; --s-supported-fg: #B5E8D6; --s-supported-bd: #4FA88F;
+  --s-barrier-bg: #4A2419;   --s-barrier-fg: #FFC9B8;   --s-barrier-bd: #E58A6E;
+  --s-unverified-bg: #1F2F49; --s-unverified-fg: #BFD4F2; --s-unverified-bd: #7BA2D9;
+  --s-conflicting-bg: #4A3508; --s-conflicting-fg: #FFE2A0; --s-conflicting-bd: #E9A92F;
+  --s-outdated-bg: #3A3320;  --s-outdated-fg: #EADFB8;  --s-outdated-bd: #B39C57;
+  --s-unavailable-bg: #26343A; --s-unavailable-fg: #CFDCE0; --s-unavailable-bd: #8CA2AA;
+
+  --ari-body: #BFE3D4;
+  --ari-outline: #0A1514;
+  --ari-bag: #2F8B75;
+  --ari-eye: #FFFFFF;
+}
+
+/* System preference applies when the user has not chosen a theme. */
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    color-scheme: dark;
+    --c-bg: #0E1B1A; --c-bg-sunk: #0A1514; --c-surface: #142625; --c-ink: #E9F1EC; --c-ink-2: #B7C8C2;
+    --c-line: #2A3F3C; --c-line-strong: #5F7A75; --c-primary: #8FD1BC; --c-on-primary: #0A1514;
+    --c-accent: #6FBFA6; --c-link: #9ADBC6; --c-seafoam: #1B3633; --c-focus: #8CC4FF; --c-shadow: rgba(0, 0, 0, 0.4);
+    --s-supported-bg: #17372F; --s-supported-fg: #B5E8D6; --s-supported-bd: #4FA88F;
+    --s-barrier-bg: #4A2419; --s-barrier-fg: #FFC9B8; --s-barrier-bd: #E58A6E;
+    --s-unverified-bg: #1F2F49; --s-unverified-fg: #BFD4F2; --s-unverified-bd: #7BA2D9;
+    --s-conflicting-bg: #4A3508; --s-conflicting-fg: #FFE2A0; --s-conflicting-bd: #E9A92F;
+    --s-outdated-bg: #3A3320; --s-outdated-fg: #EADFB8; --s-outdated-bd: #B39C57;
+    --s-unavailable-bg: #26343A; --s-unavailable-fg: #CFDCE0; --s-unavailable-bd: #8CA2AA;
+    --ari-body: #BFE3D4; --ari-outline: #0A1514; --ari-bag: #2F8B75;
+  }
+}
+
+/* High contrast: stronger ink, borders and focus, in either theme. */
+:root[data-contrast="high"] {
+  --c-ink: #000000;
+  --c-ink-2: #1A1A1A;
+  --c-bg: #FFFFFF;
+  --c-bg-sunk: #F2F2F2;
+  --c-surface: #FFFFFF;
+  --c-line: #4D4D4D;
+  --c-line-strong: #000000;
+  --c-primary: #0B2624;
+  --c-link: #0A4A3B;
+  --c-focus: #0044CC;
+}
+:root[data-contrast="high"][data-theme="dark"] {
+  --c-ink: #FFFFFF; --c-ink-2: #F0F0F0; --c-bg: #000000; --c-bg-sunk: #000000; --c-surface: #0B0B0B;
+  --c-line: #BDBDBD; --c-line-strong: #FFFFFF; --c-primary: #B8F0DD; --c-on-primary: #000000; --c-link: #B8F0DD; --c-focus: #7DB8FF;
+}
+@media (prefers-contrast: more) {
+  :root[data-contrast="system"] { --c-line: #4D4D4D; --c-line-strong: #000000; }
+}
+
+:root[data-text="large"] { font-size: 118.75%; }

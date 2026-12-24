@@ -5,6 +5,8 @@
 // Each action wraps a method on the page object that the app publishes as
 // globalThis.AccessChainPage before it boots the runtime. The app's own buttons and
 // the agents call the same methods, so there is one set of rules.
+const REQUIREMENT_KINDS = ["step_free", "wheelchair_vehicle", "max_walk", "accessible_restroom", "rest_opportunity", "avoid_stairs"];
+
 class SiteActions {
   /**
    * Register every site action with the runtime.
@@ -13,6 +15,8 @@ class SiteActions {
    */
   static registerActions(actions) {
     actions.register(SiteActions.listSupportedJourneysAction());
+    actions.register(SiteActions.listSupportedLocationsAction());
+    actions.register(SiteActions.proposeJourneyRequestAction());
   }
 
   /**
@@ -29,21 +33,71 @@ class SiteActions {
   }
 
   /**
-   * Describe the read that lists the journeys AccessChain can assess.
+   * Describe the read that lists the sample journeys.
    *
    * :return: The action definition.
    */
   static listSupportedJourneysAction() {
     return {
       name: "list_supported_journeys",
-      description: "List the journeys AccessChain can assess, each with its id, label, city and data provenance. Changes nothing. Call it before answering which journeys are supported.",
+      description: "List the sample journeys AccessChain offers, each with its id, label, start and destination ids. Changes nothing.",
       effect: "read",
+      inputSchema: { type: "object", properties: {}, additionalProperties: false },
+      execute: () => SiteActions.page().listSupportedJourneys(),
+    };
+  }
+
+  /**
+   * Describe the read that lists the places a journey can start or end.
+   *
+   * :return: The action definition.
+   */
+  static listSupportedLocationsAction() {
+    return {
+      name: "list_supported_locations",
+      description: "List the supported New York City start areas and destination venues with their ids, labels and roles. Call it before proposing a journey request. Changes nothing.",
+      effect: "read",
+      inputSchema: { type: "object", properties: {}, additionalProperties: false },
+      execute: () => SiteActions.page().listSupportedLocations(),
+    };
+  }
+
+  /**
+   * Describe the write that proposes values for the planning form.
+   *
+   * :return: The action definition.
+   */
+  static proposeJourneyRequestAction() {
+    const ids = SiteActions.page().locationIds();
+    return {
+      name: "propose_journey_request",
+      description: "Propose values for the journey planning form from what the visitor said. Nothing is applied until the visitor reviews and accepts the proposal on the page. Use only ids from website_list_supported_locations and only details the visitor gave. Omit anything they did not say.",
+      effect: "write",
       inputSchema: {
         type: "object",
-        properties: {},
         additionalProperties: false,
+        properties: {
+          originId: { type: "string", enum: ids.starts, description: "Start area id." },
+          destinationId: { type: "string", enum: ids.destinations, description: "Destination venue id." },
+          departTime: { type: "string", minLength: 5, maxLength: 5, description: "Departure time as HH:MM on a 24-hour clock, such as 09:30." },
+          returnTime: { type: "string", minLength: 5, maxLength: 5, description: "Return time as HH:MM on a 24-hour clock, such as 16:00." },
+          requirements: {
+            type: "array",
+            maxItems: 6,
+            items: {
+              type: "object",
+              additionalProperties: false,
+              required: ["kind", "level"],
+              properties: {
+                kind: { type: "string", enum: REQUIREMENT_KINDS },
+                level: { type: "string", enum: ["essential", "preference"], description: "essential means a dealbreaker; preference means nice to have." },
+                maxMeters: { type: "integer", minimum: 50, maximum: 5000, description: "Only for max_walk: the longest continuous walk, in meters." },
+              },
+            },
+          },
+        },
       },
-      execute: () => SiteActions.page().listSupportedJourneys(),
+      execute: (args) => SiteActions.page().proposeJourneyRequest(args),
     };
   }
 }

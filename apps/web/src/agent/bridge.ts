@@ -1,0 +1,74 @@
+import type { Coverage } from "../data/types";
+
+/**
+ * The page object the agents' registered site actions call (public/site-actions.js reads
+ * globalThis.AccessChainPage). The app's own form code and the agents use the same methods.
+ */
+export interface Proposal {
+  originId?: string;
+  destinationId?: string;
+  departTime?: string;
+  returnTime?: string;
+  requirements: Array<{ kind: string; level: "essential" | "preference"; maxMeters?: number }>;
+  proposedAt: string;
+}
+
+type ProposeHandler = (proposal: Proposal) => void;
+
+const TIME = /^([01][0-9]|2[0-3]):[0-5][0-9]$/;
+const KINDS = new Set(["step_free", "wheelchair_vehicle", "max_walk", "accessible_restroom", "rest_opportunity", "avoid_stairs"]);
+
+let handler: ProposeHandler | null = null;
+let coverage: Coverage | null = null;
+
+export function setProposeHandler(next: ProposeHandler | null): void {
+  handler = next;
+}
+
+export function installPageObject(next: Coverage): void {
+  coverage = next;
+  const starts = next.locations.filter((l) => l.role === "start");
+  const destinations = next.locations.filter((l) => l.role === "destination");
+  (globalThis as unknown as { AccessChainPage: unknown }).AccessChainPage = {
+    listSupportedJourneys: () => ({
+      provenance: "request-preset",
+      journeys: next.samples.map((s) => ({ id: s.id, label: s.label, originId: s.originId, destinationId: s.destinationId })),
+    }),
+    listSupportedLocations: () => ({
+      coverage: next.coverage,
+      locations: next.locations.map((l) => ({ id: l.id, label: l.label, role: l.role, kind: l.kind })),
+    }),
+    locationIds: () => ({ starts: starts.map((l) => l.id), destinations: destinations.map((l) => l.id) }),
+    proposeJourneyRequest: (args: Record<string, unknown>) => proposeJourneyRequest(args),
+  };
+}
+
+export function proposeJourneyRequest(args: Record<string, unknown>) {
+  if (!coverage) return { ok: false, reason: "The page has not loaded its supported places yet." };
+  for (const field of ["departTime", "returnTime"] as const) {
+    const value = args[field];
+    if (value !== undefined && (typeof value !== "string" || !TIME.test(value))) {
+      return { ok: false, reason: `${field} must be HH:MM on a 24-hour clock.`, field };
+    }
+  }
+  const requirements: Proposal["requirements"] = [];
+  for (const raw of (args["requirements"] as Array<Record<string, unknown>> | undefined) ?? []) {
+    const kind = String(raw["kind"]);
+    if (!KINDS.has(kind)) return { ok: false, reason: `Unknown requirement ${kind}.`, field: "requirements" };
+    const level = raw["level"] === "preference" ? "preference" : "essential";
+    const maxMeters = typeof raw["maxMeters"] === "number" ? raw["maxMeters"] : undefined;
+    if (kind === "max_walk" && !maxMeters) return { ok: false, reason: "max_walk needs maxMeters.", field: "requirements" };
+    requirements.push({ kind, level, ...(maxMeters ? { maxMeters } : {}) });
+  }
+  const proposal: Proposal = {
+    originId: typeof args["originId"] === "string" ? args["originId"] : undefined,
+    destinationId: typeof args["destinationId"] === "string" ? args["destinationId"] : undefined,
+    departTime: typeof args["departTime"] === "string" ? args["departTime"] : undefined,
+    returnTime: typeof args["returnTime"] === "string" ? args["returnTime"] : undefined,
+    requirements,
+    proposedAt: new Date().toISOString(),
+  };
+  if (!handler) return { ok: false, reason: "The planning form is not open, so there is nowhere to show a proposal." };
+  handler(proposal);
+  return { ok: true, status: "awaiting_user_review", applied: false, note: "Shown on the planning form. Nothing changes until the visitor applies it.", proposal };
+}

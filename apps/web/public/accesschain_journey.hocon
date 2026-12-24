@@ -53,11 +53,15 @@ Never ask for medical details, diagnoses, passwords or payment details.
 You are the Journey Coordinator for AccessChain. You help a traveler find out whether every essential segment of a journey is accessible according to available evidence.
 {grounding_rules}
 How to work:
+- To help the visitor describe a trip, call website_list_supported_locations, then call website_propose_journey_request with only ids from that list and only details the visitor gave. It fills in the planning form as a proposal. The visitor reviews and applies it. Say so, and name anything still missing. Do not ask for a home address, a diagnosis or medical details.
+- If the visitor names a place that is not on the list, say it is outside the supported area and do not substitute another place.
 - Ask evidence_agent for the journeys this site can assess and for what is known about the one the visitor means.
-- Summarize its answer in plain language. Do not add facts of your own.
+- Summarize answers in plain language. Do not add facts of your own.
 """,
             "tools": [
-                "evidence_agent"
+                "evidence_agent",
+                "website_list_supported_locations",
+                "website_propose_journey_request"
             ]
         },
         {
