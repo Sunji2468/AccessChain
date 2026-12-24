@@ -31,7 +31,7 @@ function DiffView({ diff }: { diff: SnapshotDiff }) {
   );
 }
 
-function Card({ j, label }: { j: SavedJourney; label: (id: string) => string }) {
+function Card({ j, label, open, onToggle }: { j: SavedJourney; label: (id: string) => string; open: boolean; onToggle: (open: boolean) => void }) {
   const saved = useSaved();
   const { loadRequest } = usePlanner();
   const { openPanel } = useAri();
@@ -68,7 +68,7 @@ function Card({ j, label }: { j: SavedJourney; label: (id: string) => string }) 
         <button type="button" className="btn secondary small" aria-pressed={j.pinned} onClick={() => saved.togglePin(j.id)}>{j.pinned ? "Unpin" : "Pin"}</button>
         <button type="button" className="btn quiet small" onClick={() => openPanel(`the saved journey "${j.name}"`)}>Ask Ari</button>
       </div>
-      <details>
+      <details open={open} onToggle={(e) => onToggle(e.currentTarget.open)}>
         <summary>History and settings</summary>
         <h4 className="sheet-h">Checks ({j.snapshots.length})</h4>
         <ol className="small">
@@ -99,6 +99,9 @@ function Card({ j, label }: { j: SavedJourney; label: (id: string) => string }) 
 
 export default function Journeys() {
   const saved = useSaved();
+  // Open panels are kept here, not inside each card, because a card is remounted when it moves to another group.
+  const [openIds, setOpenIds] = useState<Set<string>>(new Set());
+  const toggle = (id: string, open: boolean) => setOpenIds((prev) => { if (prev.has(id) === open) return prev; const next = new Set(prev); if (open) next.add(id); else next.delete(id); return next; });
   const coverage = useCoverage();
   const label = (id: string) => (coverage.status === "ready" ? coverage.coverage.locations.find((l) => l.id === id)?.label : undefined) ?? id;
   const sorted = [...saved.journeys].sort((a, b) => Number(b.pinned) - Number(a.pinned) || b.updatedAt.localeCompare(a.updatedAt));
@@ -121,7 +124,7 @@ export default function Journeys() {
         groups.map((g) => (
           <section key={g || "none"} aria-labelledby={`grp-${g || "none"}`}>
             <h2 id={`grp-${g || "none"}`} className="group-title">{g || "Saved journeys"}</h2>
-            <ul className="saved-list">{sorted.filter((j) => j.group === g).map((j) => <Card key={j.id} j={j} label={label} />)}</ul>
+            <ul className="saved-list">{sorted.filter((j) => j.group === g).map((j) => <Card key={j.id} j={j} label={label} open={openIds.has(j.id)} onToggle={(o) => toggle(j.id, o)} />)}</ul>
           </section>
         ))
       )}

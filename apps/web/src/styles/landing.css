@@ -15,20 +15,21 @@
 .dsearch.hero .btn { white-space: nowrap; min-height: 3.1rem; }
 @media (max-width: 30rem) { .dsearch.hero .dsearch-row { flex-wrap: wrap; } .dsearch.hero .btn { width: 100%; } }
 
-.lp-hero-photo { position: relative; min-height: 24rem; margin: 0 var(--space-3) var(--space-5); border-radius: var(--radius-xl); overflow: hidden; background: var(--c-bg-sunk); }
+.lp-hero-photo { position: relative; flex: 1; min-height: 24rem; margin: 0 var(--space-3); border-radius: var(--radius-xl); overflow: hidden; background: var(--c-bg-sunk); }
 .lp-hero-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 40%; }
-.lp-credit { position: absolute; left: var(--space-3); top: var(--space-3); margin: 0; max-width: calc(100% - 1.5rem); font-size: 0.72rem; line-height: 1.3; background: color-mix(in srgb, var(--c-surface) 92%, transparent); color: var(--c-ink); padding: 0.25rem 0.6rem; border-radius: 999px; }
-.lp-credit a { color: var(--c-ink); }
-.ari-card { position: absolute; right: var(--space-3); bottom: var(--space-3); display: flex; align-items: center; gap: var(--space-3); max-width: 17rem; padding: 0.5rem 1rem 0.5rem 0.6rem; background: var(--c-surface); color: var(--c-ink); border: 1px solid var(--c-line); border-radius: var(--radius-xl); box-shadow: var(--shadow-md); font: inherit; text-align: left; cursor: pointer; }
-.ari-card:hover { border-color: var(--c-accent); }
+.lp-hero-media { display: flex; flex-direction: column; min-width: 0; }
+.lp-credit { margin: 0; padding: var(--space-2) var(--space-4) var(--space-4); max-width: none; font-size: 0.75rem; line-height: 1.4; color: var(--c-ink-2); }
+.lp-credit a { color: var(--c-ink-2); }
+.ari-card { position: absolute; right: var(--space-3); bottom: var(--space-3); display: flex; align-items: center; gap: var(--space-3); max-width: 17rem; padding: 0.5rem 1rem 0.5rem 0.6rem; background: var(--c-surface); color: var(--c-ink); border: 0; border-radius: var(--radius-xl); box-shadow: var(--shadow-md); font: inherit; text-align: left; cursor: pointer; }
+.ari-card:hover { box-shadow: var(--shadow-md), 0 0 0 2px var(--c-accent); }
 .ari-card-text { font-weight: 700; font-size: var(--step--1); line-height: 1.3; }
 .ari-card-arrow { color: var(--c-accent-ink); font-weight: 700; }
 @media (min-width: 62rem) {
   .lp-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 36rem; }
   .lp-hero::before { content: ""; position: absolute; left: -6%; bottom: -16%; width: 40%; height: 40%; background: var(--c-seafoam); opacity: 0.45; border-radius: 60% 40% 0 0 / 70% 60% 0 0; z-index: 1; }
   .lp-hero-copy { padding: var(--space-8) var(--space-5) var(--space-8) max(var(--space-5), calc((100vw - var(--page-max)) / 2 + var(--space-4))); align-self: center; }
-  .lp-hero-photo { margin: 0; border-radius: 0; min-height: 100%; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M16 0 H100 V100 H6 C30 82 0 52 12 30 C20 15 10 8 16 0 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M16 0 H100 V100 H6 C30 82 0 52 12 30 C20 15 10 8 16 0 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
-  .lp-credit { left: auto; right: var(--space-4); max-width: 20rem; }
+  .lp-hero-photo { margin: 0; border-radius: 0; min-height: 28rem; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M16 0 H100 V100 H6 C30 82 0 52 12 30 C20 15 10 8 16 0 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M16 0 H100 V100 H6 C30 82 0 52 12 30 C20 15 10 8 16 0 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+  .lp-credit { padding-inline: var(--space-5); }
   .ari-card { right: var(--space-5); bottom: var(--space-5); }
 }
 

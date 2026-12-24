@@ -39,12 +39,14 @@ export default function Landing() {
           <DestinationSearch hero />
           <p className="lp-sub"><Link to="/explore" className="lp-textlink">Explore supported places</Link></p>
         </div>
-        <div className="lp-hero-photo">
-          <img src={`${import.meta.env.BASE_URL}photos/${hero.file}`} alt={hero.alt} fetchPriority="high" />
+        <div className="lp-hero-media">
+          <div className="lp-hero-photo">
+            <img src={`${import.meta.env.BASE_URL}photos/${hero.file}`} alt={hero.alt} fetchPriority="high" />
+            <AriCard />
+          </div>
           <p className="lp-credit">
-            Illustrative photo, not an assessed place. <a href={hero.source}>{hero.author}, public domain <IconExternal width={11} height={11} style={{ verticalAlign: "-1px" }} /></a>
+            Illustrative photo, not an assessed place. Photo: <a href={hero.source}>{hero.author}, public domain <IconExternal width={11} height={11} style={{ verticalAlign: "-1px" }} /></a>
           </p>
-          <AriCard />
         </div>
       </section>
 
