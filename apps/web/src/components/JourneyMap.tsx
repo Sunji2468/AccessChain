@@ -12,6 +12,8 @@ export interface MapPoint {
   lat: number;
   lon: number;
   muted?: boolean;
+  /** Overrides the icon, for statuses that are not one of the six conditions. */
+  shape?: string;
 }
 
 maplibregl.setWorkerUrl(workerUrl);
@@ -36,7 +38,7 @@ function markerElement(p: MapPoint, selected: boolean, onClick: () => void): HTM
   el.tabIndex = -1; // The timeline is the keyboard path; markers are for pointer and touch.
   el.setAttribute("aria-label", `${p.label}: ${CONDITION_LABEL[p.condition]}`);
   el.style.setProperty("--mk", COLOR[p.condition]);
-  el.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${SHAPE[p.condition]}"/></svg>`;
+  el.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p.shape ?? SHAPE[p.condition]}"/></svg>`;
   el.addEventListener("click", onClick);
   return el;
 }
@@ -48,7 +50,7 @@ const ATTRIBUTION =
  * Places stations and venues as markers. No line is drawn between them: no routing provider is
  * connected, so any line would imply a verified route that does not exist.
  */
-export default function JourneyMap({ points, selectedId, onSelect, dark, onFail }: { points: MapPoint[]; selectedId: string | null; onSelect: (id: string) => void; dark: boolean; onFail: (reason: string) => void }) {
+export default function JourneyMap({ points, selectedId, onSelect, dark, onFail, zoomOnSelect = false, className = "", padding }: { points: MapPoint[]; selectedId: string | null; onSelect: (id: string) => void; dark: boolean; onFail: (reason: string) => void; zoomOnSelect?: boolean; className?: string; padding?: { top: number; right: number; bottom: number; left: number } }) {
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markers = useRef<Marker[]>([]);
@@ -94,18 +96,18 @@ export default function JourneyMap({ points, selectedId, onSelect, dark, onFail 
     if (!map) return;
     markers.current.forEach((m) => m.remove());
     markers.current = points.map((p) => new maplibregl.Marker({ element: markerElement(p, p.id === selectedId, () => onSelect(p.id)) }).setLngLat([p.lon, p.lat]).addTo(map));
-    if (points.length > 0) {
+    if (points.length > 0 && !(zoomOnSelect && selectedId)) {
       const b = new maplibregl.LngLatBounds();
       points.forEach((p) => b.extend([p.lon, p.lat]));
-      map.fitBounds(b, { padding: 56, maxZoom: 14, duration: 0 });
+      map.fitBounds(b, { padding: padding ?? 56, maxZoom: 14, duration: 0 });
     }
-  }, [points, selectedId, onSelect, ready]);
+  }, [points, selectedId, onSelect, ready, padding?.left, padding?.bottom]);
 
   useEffect(() => {
     const map = mapRef.current;
     const p = points.find((x) => x.id === selectedId);
-    if (map && p) map.easeTo({ center: [p.lon, p.lat], duration: 0 });
-  }, [selectedId, points]);
+    if (map && p) map.easeTo({ center: [p.lon, p.lat], ...(zoomOnSelect ? { zoom: Math.max(map.getZoom(), 15.5) } : {}), duration: 0 });
+  }, [selectedId, points, zoomOnSelect]);
 
-  return <div ref={container} className="map-canvas" role="region" aria-label="Map of stations and venue. The same information is in the list." />;
+  return <div ref={container} className={`map-canvas ${className}`.trim()} role="region" aria-label="Map of stations and venue. The same information is in the list." />;
 }

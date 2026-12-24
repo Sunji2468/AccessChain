@@ -28,3 +28,7 @@ export const CONDITION_ICON: Record<Condition, (p: P) => JSX.Element> = {
   outdated: IconOutdated,
   unavailable: IconUnavailable,
 };
+
+export const IconCaution = (p: P) => (<svg {...base} {...p}><path d="M12 4L3 20h18z" /><path d="M12 10v4.5M12 17.6h.01" /></svg>);
+export const IconSearch = (p: P) => (<svg {...base} {...p}><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>);
+export const IconList = (p: P) => (<svg {...base} {...p}><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" /></svg>);
