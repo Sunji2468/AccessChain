@@ -13,6 +13,7 @@ export function requirementsFromDraft(draft: Draft, withEntrance = false): Requi
       kind: r.kind,
       level: r.level,
       ...(r.kind === "max_walk" ? { params: { maxMeters: Math.max(1, Number(r.maxMeters) || 0) } } : {}),
+      ...(r.kind === "door_width" ? { params: { minMillimeters: Math.max(1, Number(r.minMillimeters) || 815) } } : {}),
     }));
   return withEntrance ? [...list, { id: "open_at_arrival", kind: "open_at_arrival", level: "essential" }] : list;
 }

@@ -127,6 +127,7 @@ export function EntranceExplorer() {
                       <StatusBadge condition={r.condition} />
                     </span>
                     <span className="tag">{KIND_LABEL[e.kind]}{r.entranceId === choice.recommendedId ? " · best documented option" : ""}</span>
+                    {r.excluded && <span className="tag">Not recommended: you chose to avoid this kind of entrance</span>}
                     <span className="aspects">
                       {aspects(r).map((x) => (
                         <span key={x.label} className="aspect"><span className="aspect-label">{x.label}</span>{x.condition ? <StatusBadge condition={x.condition} /> : <span className="small muted">{x.text}</span>}</span>

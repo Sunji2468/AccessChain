@@ -97,38 +97,76 @@
     {
       "kind": "step_free",
       "label": "Step-free access",
-      "help": "No stairs. Elevators or ramps wherever the level changes."
+      "help": "No stairs. Elevators or ramps wherever the level changes.",
+      "group": "Getting around"
+    },
+    {
+      "kind": "elevator_access",
+      "label": "An elevator where levels change",
+      "help": "A ramp alone is not enough for you.",
+      "group": "Getting around"
     },
     {
       "kind": "wheelchair_vehicle",
       "label": "Wheelchair-compatible transportation",
-      "help": "Vehicles with level boarding, a ramp or a lift."
+      "help": "Vehicles with level boarding, a ramp or a lift.",
+      "group": "Getting around"
+    },
+    {
+      "kind": "avoid_stairs",
+      "label": "Avoid stairs",
+      "help": "Stairs are a dealbreaker even if an elevator is listed.",
+      "group": "Getting around"
     },
     {
       "kind": "max_walk",
       "label": "Limit continuous walking",
       "help": "Longest distance you can walk at one time.",
+      "group": "Getting around",
       "unit": "meters"
-    },
-    {
-      "kind": "accessible_restroom",
-      "label": "Accessible restroom",
-      "help": "At the destination."
     },
     {
       "kind": "rest_opportunity",
       "label": "Places to rest",
-      "help": "Seating or somewhere to pause on longer walks."
-    },
-    {
-      "kind": "avoid_stairs",
-      "label": "Avoid stairs",
-      "help": "Stairs are a dealbreaker even if an elevator is listed."
+      "help": "Seating or somewhere to pause on longer walks.",
+      "group": "Getting around"
     },
     {
       "kind": "independent_entry",
       "label": "Enter without staff help",
-      "help": "No intercom or calling for assistance at the entrance."
+      "help": "No intercom or calling for assistance at the entrance.",
+      "group": "Entrances and doors"
+    },
+    {
+      "kind": "automatic_door",
+      "label": "Automatic door",
+      "help": "The entrance door opens by itself.",
+      "group": "Entrances and doors"
+    },
+    {
+      "kind": "door_width",
+      "label": "Minimum door width",
+      "help": "Documented clear width of the entrance door.",
+      "group": "Entrances and doors",
+      "unit": "millimeters"
+    },
+    {
+      "kind": "smooth_surface",
+      "label": "Smooth, firm surfaces",
+      "help": "On the path to the entrance and at the door.",
+      "group": "Surfaces, parking and facilities"
+    },
+    {
+      "kind": "accessible_parking",
+      "label": "Accessible parking",
+      "help": "Parking with a connection to the entrance.",
+      "group": "Surfaces, parking and facilities"
+    },
+    {
+      "kind": "accessible_restroom",
+      "label": "Accessible restroom",
+      "help": "At the destination.",
+      "group": "Surfaces, parking and facilities"
     }
   ],
   "journeys": [
@@ -149,6 +187,28 @@
       "originId": "inwood-manhattan",
       "destinationId": "amnh",
       "label": "Inwood to American Museum of Natural History"
+    }
+  ],
+  "entranceKinds": [
+    {
+      "kind": "main",
+      "label": "Main entrances"
+    },
+    {
+      "kind": "secondary",
+      "label": "Other public entrances"
+    },
+    {
+      "kind": "transit",
+      "label": "Transit connections"
+    },
+    {
+      "kind": "service",
+      "label": "Service entrances"
+    },
+    {
+      "kind": "other",
+      "label": "Other access points"
     }
   ]
 }

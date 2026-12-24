@@ -28,6 +28,11 @@ export const REQUIREMENT_LABEL: Record<string, string> = {
   avoid_stairs: "Avoiding stairs",
   open_at_arrival: "Open when you arrive",
   independent_entry: "Entering without staff help",
+  elevator_access: "An elevator",
+  smooth_surface: "Smooth surfaces",
+  accessible_parking: "Accessible parking",
+  door_width: "Door width",
+  automatic_door: "Automatic door",
 };
 
 export function formatTime(iso: string): string {

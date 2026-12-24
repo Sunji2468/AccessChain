@@ -1,13 +1,14 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { RequirementKind } from "@accesschain/core";
 import { setProposeHandler, type Proposal } from "../agent/bridge";
-import type { Coverage } from "../data/types";
+import type { Coverage, EntranceKind } from "../data/types";
 
 export interface RequirementDraft {
   kind: RequirementKind;
   included: boolean;
   level: "essential" | "preference";
   maxMeters: string;
+  minMillimeters: string;
 }
 
 export interface Draft {
@@ -18,10 +19,13 @@ export interface Draft {
   departAt: string;
   returnAt: string;
   requirements: RequirementDraft[];
+  /** Entrance kinds the traveler would rather not use. They are shown but never recommended. */
+  avoidEntranceKinds: EntranceKind[];
 }
 
 export const OTHER = "__other__";
-const KINDS: RequirementKind[] = ["step_free", "wheelchair_vehicle", "max_walk", "accessible_restroom", "rest_opportunity", "avoid_stairs", "independent_entry"];
+export const REQUIREMENT_ORDER: RequirementKind[] = ["step_free", "elevator_access", "wheelchair_vehicle", "avoid_stairs", "max_walk", "rest_opportunity", "independent_entry", "automatic_door", "door_width", "smooth_surface", "accessible_parking", "accessible_restroom"];
+const KINDS = REQUIREMENT_ORDER;
 
 function pad(n: number): string {
   return String(n).padStart(2, "0");
@@ -41,7 +45,8 @@ export function emptyDraft(): Draft {
     destinationText: "",
     departAt: "",
     returnAt: "",
-    requirements: KINDS.map((kind) => ({ kind, included: false, level: "essential", maxMeters: kind === "max_walk" ? "400" : "" })),
+    requirements: KINDS.map((kind) => ({ kind, included: false, level: "essential" as const, maxMeters: kind === "max_walk" ? "400" : "", minMillimeters: kind === "door_width" ? "815" : "" })),
+    avoidEntranceKinds: [],
   };
 }
 
@@ -56,6 +61,8 @@ interface Ctx {
   setRequirement: (kind: RequirementKind, patch: Partial<RequirementDraft>) => void;
   reset: () => void;
   applySample: (id: string, coverage: Coverage) => void;
+  /** Replaces only the requirement choices. Places and times are left alone. */
+  applyRequirements: (requirements: RequirementDraft[], avoidEntranceKinds: EntranceKind[]) => void;
   proposal: Proposal | null;
   applyProposal: () => void;
   dismissProposal: () => void;
@@ -101,6 +108,14 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
     setProposal(null);
   }, []);
 
+  const applyRequirements = useCallback((requirements: RequirementDraft[], avoidEntranceKinds: EntranceKind[]) => {
+    setDraftState((d) => ({
+      ...d,
+      requirements: emptyDraft().requirements.map((blank) => ({ ...blank, ...(requirements.find((r) => r.kind === blank.kind) ?? {}) })),
+      avoidEntranceKinds: [...avoidEntranceKinds],
+    }));
+  }, []);
+
   const applyProposal = useCallback(() => {
     if (!proposal) return;
     setDraftState((d) => {
@@ -122,8 +137,8 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
   }, [proposal]);
 
   const value = useMemo<Ctx>(
-    () => ({ draft, setDraft, setRequirement, reset, applySample, proposal, applyProposal, dismissProposal: () => setProposal(null) }),
-    [draft, setDraft, setRequirement, reset, applySample, proposal, applyProposal],
+    () => ({ draft, setDraft, setRequirement, reset, applySample, applyRequirements, proposal, applyProposal, dismissProposal: () => setProposal(null) }),
+    [draft, setDraft, setRequirement, reset, applySample, applyRequirements, proposal, applyProposal],
   );
   return <PlannerContext.Provider value={value}>{children}</PlannerContext.Provider>;
 }

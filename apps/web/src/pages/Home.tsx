@@ -26,9 +26,9 @@ export default function Home() {
       <DestinationSearch compact />
 
       <section className="home-block" aria-labelledby="prefs-title">
-        <div className="block-head"><h2 id="prefs-title">Your accessibility needs</h2><Link to="/plan">Change</Link></div>
+        <div className="block-head"><h2 id="prefs-title">Your accessibility needs</h2><Link to="/preferences">Change</Link></div>
         {needs.length === 0 ? (
-          <p className="muted">None chosen yet. <Link to="/plan">Choose what you need</Link> and AccessChain will check each trip against it.</p>
+          <p className="muted">None chosen yet. <Link to="/preferences">Choose what you need</Link> and AccessChain will check each trip against it.</p>
         ) : (
           <ul className="chips" aria-label="Chosen needs">
             {needs.map((r) => <li key={r.kind} className="chip" data-level={r.level}>{REQUIREMENT_LABEL[r.kind]}<span className="chip-level">{r.level === "essential" ? "Essential" : "Preference"}</span></li>)}

@@ -1,11 +1,27 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AriCompanion } from "../components/AriCompanion";
+import { RequirementsEditor } from "../components/RequirementsEditor";
+import { useProfiles } from "../state/profiles";
 import { useCoverage } from "../state/coverage";
 import { OTHER, usePlanner } from "../state/planner";
 import { useAri } from "../state/ari";
 
-const FEET_PER_METER = 3.28084;
+function ProfilePicker() {
+  const { profiles } = useProfiles();
+  const { applyRequirements } = usePlanner();
+  if (profiles.length === 0) return <p className="small muted">Want to reuse your choices? <Link to="/preferences">Save them as a profile</Link>.</p>;
+  return (
+    <div className="field">
+      <label htmlFor="use-profile">Use a saved profile</label>
+      <select id="use-profile" defaultValue="" onChange={(e) => { const p = profiles.find((x) => x.id === e.target.value); if (p) applyRequirements(p.requirements, p.avoidEntranceKinds); }}>
+        <option value="">Choose a profile (or set needs below)</option>
+        {profiles.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+      </select>
+      <p className="hint">Changes you make below apply to this trip only. <Link to="/preferences">Manage profiles</Link></p>
+    </div>
+  );
+}
 
 export default function Plan() {
   const coverage = useCoverage();
@@ -153,48 +169,8 @@ export default function Plan() {
               </div>
             </fieldset>
 
-            <fieldset aria-describedby="req-hint">
-              <legend id="req-legend">What you need</legend>
-              <p className="hint" id="req-hint">Essential needs block a journey when a barrier is found. Preferences are reported but never block. No medical information is needed.</p>
-              <ul className="req-list">
-                {cov.requirements.map((info) => {
-                  const r = draft.requirements.find((x) => x.kind === info.kind)!;
-                  const id = `req-${info.kind}`;
-                  return (
-                    <li key={info.kind} className="req">
-                      <div className="req-main">
-                        <input id={id} type="checkbox" checked={r.included} onChange={(e) => setRequirement(info.kind, { included: e.target.checked })} aria-describedby={`${id}-help`} />
-                        <div>
-                          <label htmlFor={id} className="req-label">{info.label}</label>
-                          <p className="hint" id={`${id}-help`}>{info.help}</p>
-                        </div>
-                      </div>
-                      {r.included && (
-                        <div className="req-detail">
-                          <div role="radiogroup" aria-label={`${info.label}: how important`} className="seg">
-                            {(["essential", "preference"] as const).map((lvl) => (
-                              <label key={lvl} className="seg-opt">
-                                <input type="radio" name={`${id}-level`} checked={r.level === lvl} onChange={() => setRequirement(info.kind, { level: lvl })} />
-                                <span>{lvl === "essential" ? "Essential" : "Preference"}</span>
-                              </label>
-                            ))}
-                          </div>
-                          {info.kind === "max_walk" && (
-                            <div className="field inline">
-                              <label htmlFor="maxMeters">Longest walk (meters)</label>
-                              <input id="maxMeters" type="number" inputMode="numeric" min={50} max={5000} step={10} value={r.maxMeters} onChange={(e) => setRequirement("max_walk", { maxMeters: e.target.value })} aria-invalid={!!errors["maxMeters"]} />
-                              <span className="small muted">{Number(r.maxMeters) > 0 ? `about ${Math.round(Number(r.maxMeters) * FEET_PER_METER).toLocaleString()} feet` : ""}</span>
-                              {errors["maxMeters"] && <p className="field-error">{errors["maxMeters"]}</p>}
-                            </div>
-                          )}
-                        </div>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-              {errors["requirements"] && <p className="field-error">{errors["requirements"]}</p>}
-            </fieldset>
+            <ProfilePicker />
+            <RequirementsEditor errors={errors} />
 
             {needsCurated && (draft.originText.trim() || draft.destinationText.trim()) && (
               <p className="notice small" role="note">Typed places are kept as you wrote them. This version can only assess the curated places in the lists, so a typed place will not get an assessment.</p>

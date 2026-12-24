@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { installPageObject } from "./agent/bridge";
 import { Layout } from "./components/Layout";
@@ -9,6 +9,7 @@ import Journeys from "./pages/Journeys";
 import Saved from "./pages/Saved";
 import Landing from "./pages/Landing";
 import Plan from "./pages/Plan";
+import Preferences from "./pages/Preferences";
 import Journey from "./pages/Journey";
 import Evidence from "./pages/Evidence";
 import SettingsPage from "./pages/Settings";
@@ -16,7 +17,8 @@ import { AriProvider } from "./state/ari";
 import { AssessmentProvider } from "./state/assessment";
 import { FixturesProvider } from "./state/fixtures";
 import { CoverageProvider, useCoverage } from "./state/coverage";
-import { PlannerProvider } from "./state/planner";
+import { PlannerProvider, usePlanner } from "./state/planner";
+import { ProfilesProvider, useProfiles } from "./state/profiles";
 import { SettingsProvider } from "./state/settings";
 
 function PageObjectInstaller() {
@@ -27,11 +29,28 @@ function PageObjectInstaller() {
   return null;
 }
 
+/** Starts a visit with the traveler's chosen default profile, once, and only if they have not chosen needs yet. */
+function DefaultProfileApplier() {
+  const { profiles, defaultId } = useProfiles();
+  const { draft, applyRequirements } = usePlanner();
+  const [done, setDone] = useState(false);
+  useEffect(() => {
+    if (done) return;
+    setDone(true);
+    const p = profiles.find((x) => x.id === defaultId);
+    if (p && !draft.requirements.some((r) => r.included)) applyRequirements(p.requirements, p.avoidEntranceKinds);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return null;
+}
+
 export default function App() {
   return (
     <SettingsProvider>
       <CoverageProvider>
         <PlannerProvider>
+          <ProfilesProvider>
+          <DefaultProfileApplier />
           <FixturesProvider>
           <AssessmentProvider>
           <AriProvider>
@@ -43,6 +62,7 @@ export default function App() {
                   <Route path="home" element={<Home />} />
                   <Route path="saved" element={<Saved />} />
                   <Route path="plan" element={<Plan />} />
+                  <Route path="preferences" element={<Preferences />} />
                   <Route path="journey/current" element={<Journey />} />
                   <Route path="journey/current/evidence" element={<Evidence />} />
                   <Route path="journeys" element={<Journeys />} />
@@ -56,6 +76,7 @@ export default function App() {
           </AriProvider>
           </AssessmentProvider>
           </FixturesProvider>
+          </ProfilesProvider>
         </PlannerProvider>
       </CoverageProvider>
     </SettingsProvider>

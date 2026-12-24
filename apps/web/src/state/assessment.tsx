@@ -91,7 +91,7 @@ export function AssessmentProvider({ children }: { children: ReactNode }) {
       if (venue) {
         const arrival = arrivalFrom(draft, arrivalClock);
         const extra = closure ? [syntheticClosure(venue, closure, opts.now)] : [];
-        const choice = entranceChoice(venue, [...bundle.sources, travelerSource()], requirementsFromDraft(draft), arrival, opts.now, extra);
+        const choice = entranceChoice(venue, [...bundle.sources, travelerSource()], requirementsFromDraft(draft), arrival, opts.now, extra, draft.avoidEntranceKinds);
         entries = entries.map((e) => composeWithEntrance(e, venue, choice, arrival, opts.now, extra));
         entrance = { venue, choice, arrival, entrances: fixtures.entrances };
       }
@@ -116,7 +116,7 @@ export function AssessmentProvider({ children }: { children: ReactNode }) {
     setEntranceProvider((venueId) => {
       const data = entrance.entrances.venues[venueId ?? entrance.venue.venueId];
       if (!data) return null;
-      const choice = data.venueId === entrance.venue.venueId ? entrance.choice : entranceChoice(data, [...view.bundle.sources, travelerSource()], requirementsFromDraft(draft), entrance.arrival, view.asOf, []);
+      const choice = data.venueId === entrance.venue.venueId ? entrance.choice : entranceChoice(data, [...view.bundle.sources, travelerSource()], requirementsFromDraft(draft), entrance.arrival, view.asOf, [], draft.avoidEntranceKinds);
       return { data, choice, arrival: entrance.arrival, asOf: view.asOf, sources: view.bundle.sources };
     });
     return () => setEntranceProvider(null);

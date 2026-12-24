@@ -31,8 +31,8 @@ export function syntheticClosure(venue: VenueEntranceData, entranceId: string, n
 
 export const SYNTHETIC_SOURCE: Source = { id: "synthetic-scenario", name: "Illustrative scenario (not a real notice)", url: "https://github.com/Sunji2468/AccessChain", authority: "derived" };
 
-export function entranceChoice(venue: VenueEntranceData, sources: Source[], requirements: Requirement[], arrival: Arrival, now: string, extra: Observation[]): EntranceChoice {
-  return assessEntrances({ entrances: venue.entrances, observations: [...venue.observations, ...extra], sources: [...sources, SYNTHETIC_SOURCE], requirements, arrival, now });
+export function entranceChoice(venue: VenueEntranceData, sources: Source[], requirements: Requirement[], arrival: Arrival, now: string, extra: Observation[], excludeKinds: Entrance["kind"][] = []): EntranceChoice {
+  return assessEntrances({ entrances: venue.entrances, observations: [...venue.observations, ...extra], sources: [...sources, SYNTHETIC_SOURCE], requirements, arrival, now, excludeKinds });
 }
 
 /**

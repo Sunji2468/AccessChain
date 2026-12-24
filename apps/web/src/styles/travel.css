@@ -186,3 +186,15 @@ input[type="text"], input[type="datetime-local"], input[type="date"], input[type
   .ari-companion.compact, .lp-ari .ari-companion, .home-head .ari-companion { flex-direction: row; }
 }
 .lm-cta { margin-top: var(--space-5); }
+
+/* Preferences */
+.req-group { border: 2px solid var(--c-line); border-radius: 20px; padding: var(--space-3) var(--space-4); margin-bottom: var(--space-4); background: var(--c-surface); }
+.req-group > summary { font-family: var(--font-head); font-weight: 600; font-size: var(--step-1); min-height: var(--tap); display: flex; align-items: center; }
+.avoid-kinds .check-line { display: flex; gap: var(--space-3); align-items: center; font-weight: 400; margin-bottom: var(--space-2); }
+.avoid-kinds label { margin: 0; font-weight: 400; }
+.prefs-block { margin-top: var(--space-6); }
+.save-profile { margin: var(--space-5) 0 var(--space-2); max-width: 36rem; }
+.profile-list { list-style: none; padding: 0; display: grid; gap: var(--space-4); }
+.profile { border: 2px solid var(--c-ink); border-radius: 22px; padding: var(--space-4); background: var(--c-surface); box-shadow: 0 4px 0 var(--c-ink); display: grid; gap: var(--space-3); }
+.profile-head { display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; }
+.profile-head input { max-width: 20rem; font-weight: 700; }

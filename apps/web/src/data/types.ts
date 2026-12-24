@@ -1,4 +1,6 @@
-import type { RequirementKind } from "@accesschain/core";
+import type { Entrance, RequirementKind } from "@accesschain/core";
+
+export type EntranceKind = Entrance["kind"];
 
 export interface LocationEntry {
   id: string;
@@ -21,6 +23,7 @@ export interface RequirementInfo {
   label: string;
   help: string;
   unit?: string;
+  group: string;
 }
 export interface Coverage {
   schema: string;
@@ -30,6 +33,7 @@ export interface Coverage {
   note: string;
   locations: LocationEntry[];
   samples: SampleEntry[];
+  entranceKinds: Array<{ kind: EntranceKind; label: string }>;
   journeys: Array<{ id: string; originId: string; destinationId: string; label: string }>;
   requirements: RequirementInfo[];
 }

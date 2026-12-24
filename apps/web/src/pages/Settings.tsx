@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { SETTINGS_KEY, useSettings, type Settings } from "../state/settings";
+import { PROFILES_KEY, useProfiles } from "../state/profiles";
 
 function Choice<K extends keyof Settings>({ name, legend, value, options, onChange, hint }: {
   name: K; legend: string; value: Settings[K]; options: Array<[Settings[K], string]>; onChange: (v: Settings[K]) => void; hint?: string;
@@ -22,6 +23,7 @@ function Choice<K extends keyof Settings>({ name, legend, value, options, onChan
 
 export default function SettingsPage() {
   const { settings, update, reset } = useSettings();
+  const profiles = useProfiles();
   const [cleared, setCleared] = useState("");
   function clearAll() {
     const removed: string[] = [];
@@ -32,6 +34,7 @@ export default function SettingsPage() {
       }
     }
     reset();
+    profiles.clear();
     setCleared(`Cleared ${removed.length} saved item${removed.length === 1 ? "" : "s"} and restored default settings.`);
   }
   return (
@@ -50,6 +53,7 @@ export default function SettingsPage() {
         <h2 id="privacy-title">What is stored on this device</h2>
         <ul>
           <li>Your display settings, in this browser only, under <code>{SETTINGS_KEY}</code>.</li>
+          <li>Accessibility profiles you save, under <code>{PROFILES_KEY}</code>. A profile holds only the needs you chose and the name you gave it.</li>
           <li>The journey form is kept in memory while the page is open and is not written to storage. A page reload clears it.</li>
           <li>Ari sends only the text you type to the agent network running in this browser. In demonstration mode nothing leaves your device. If you later add a model key, the key stays in this browser and goes only to the router you choose.</li>
           <li>No account, cookies for tracking, or analytics are used.</li>
