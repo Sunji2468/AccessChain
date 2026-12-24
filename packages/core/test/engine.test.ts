@@ -145,6 +145,16 @@ describe("traveler's own confirmation", () => {
   });
 });
 
+describe("required evidence that is only an absence of report", () => {
+  it("cites the reading that was checked, as insufficient evidence", () => {
+    const absence = obs({ segmentId: "entry", requirement: "step_free", finding: "unknown", basis: "absence_of_report", sourceId: "equip", evidenceKind: "equipment_status", claim: "No outage listed" });
+    const a = run([...fullSupport().filter((o) => o.evidenceKind !== "equipment_status"), absence]);
+    const r = seg(a, "entry").requirements[0]!;
+    expect(r.reasonCode).toBe("REQUIRED_EVIDENCE_MISSING");
+    expect(r.evidence).toContainEqual({ observationId: absence.id, role: "insufficient" });
+  });
+});
+
 describe("a failed read", () => {
   it("does not erase an earlier fresh barrier from the same source", () => {
     const outage = obs({ segmentId: "entry", requirement: "step_free", finding: "barrier", sourceId: "equip", evidenceKind: "equipment_status", claim: "Elevator out of service", retrievedAt: minutesAgo(10) });

@@ -33,7 +33,7 @@ test("the planner is fully usable with Ari turned off", async ({ page }) => {
   await page.getByRole("button", { name: "Jackson Heights to Queens Museum" }).click();
   await expect(page.getByLabel("Destination")).toHaveValue("queens-museum");
   await page.getByRole("button", { name: "Assess this journey" }).click();
-  await expect(page.getByRole("heading", { name: "Request received" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Jackson Heights");
 });
 
 test("the form reports errors in a summary and keeps essential needs separate from preferences", async ({ page }) => {

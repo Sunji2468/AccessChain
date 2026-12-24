@@ -316,7 +316,9 @@ function evaluateRequirementCore(
     if (missing) {
       const kind = missing.kind;
       const kindText = kind.replace(/_/g, " ");
-      const evidence = [...refs(adequate, "supports"), ...refs(missing.stale, "stale"), ...refs(missing.failed, "unavailable")];
+      // Cite what was checked as well, so a "no listing" reading is visible and not just implied.
+      const checked = relevant.filter((o) => o.evidenceKind === kind && o.finding === "unknown" && !missing.stale.includes(o) && !missing.failed.includes(o));
+      const evidence = [...refs(adequate, "supports"), ...refs(missing.stale, "stale"), ...refs(missing.failed, "unavailable"), ...refs(checked, "insufficient")];
       if (missing.stale.length > 0) {
         return { ...base, ...decide("outdated", "REQUIRED_EVIDENCE_STALE", `${label} at "${segment.label}" is stated, but the ${kindText} evidence it depends on is out of date (${ageText(ctx, missing.stale[0]!)}).`), evidence };
       }

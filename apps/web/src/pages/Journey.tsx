@@ -126,7 +126,7 @@ export default function Journey() {
   const returns = assessment.segments.filter((s) => s.direction === "return");
   const needLabels = draft.requirements.filter((r) => r.included && r.level === "essential").map((r) => REQUIREMENT_LABEL[r.kind]).join(", ");
   const recheckFor = (id: string) => assessment.recheck.filter((r) => r.segmentId === id).map((r) => r.action).filter((v, i, arr) => arr.indexOf(v) === i);
-  const mapOn = settings.map === "on" && !mapFailed;
+  const mapOn = settings.map === "on";
 
   const renderSegment = (s: (typeof assessment.segments)[number]) => {
     const selected = a.selectedId === s.segmentId;
@@ -222,15 +222,18 @@ export default function Journey() {
         {mapOn && (
           <section className="map-pane" aria-labelledby="map-title">
             <h2 id="map-title" className="visually-hidden">Map</h2>
-            <MapBoundary fallback={<MapFallback reason="The map could not be drawn on this device." />}>
-              <Suspense fallback={<p role="status" className="map-loading">Loading map…</p>}>
-                <JourneyMap points={points} selectedId={a.selectedId} onSelect={select} dark={dark} onFail={setMapFailed} />
-              </Suspense>
-            </MapBoundary>
+            {mapFailed ? (
+              <MapFallback reason={`The map could not load (${mapFailed}).`} />
+            ) : (
+              <MapBoundary fallback={<MapFallback reason="The map could not be drawn on this device." />}>
+                <Suspense fallback={<p role="status" className="map-loading">Loading map…</p>}>
+                  <JourneyMap points={points} selectedId={a.selectedId} onSelect={select} dark={dark} onFail={setMapFailed} />
+                </Suspense>
+              </MapBoundary>
+            )}
             <p className="small muted">Markers show station and venue locations from the MTA station data and OpenStreetMap. No route line is drawn because no routing provider is connected. Tiles: <a href="https://openfreemap.org">OpenFreeMap</a>, data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
           </section>
         )}
-        {settings.map === "on" && mapFailed && <MapFallback reason={`The map could not load (${mapFailed}).`} />}
       </div>
 
       <section id="alternatives" className="section-tight" aria-labelledby="alt-title">
@@ -280,7 +283,7 @@ export default function Journey() {
                   {alt.notes.map((n) => <p key={n} className="small">{n}</p>)}
                   <ul className="plain">
                     {result.assessment.segments.map((s) => (
-                      <li key={s.segmentId}><StatusBadge condition={s.condition} /> <strong>{s.label}.</strong> <span className="small muted">{s.explanation}</span></li>
+                      <li key={s.segmentId}>{s.reasonCode === "NO_ESSENTIAL_REQUIREMENT_APPLIES" ? <span className="tag">Not needed for your requirements</span> : <StatusBadge condition={s.condition} />} <strong>{s.label}.</strong> <span className="small muted">{s.reasonCode === "NO_ESSENTIAL_REQUIREMENT_APPLIES" ? "None of your requirements apply here." : s.explanation}</span></li>
                     ))}
                   </ul>
                 </details>

@@ -241,7 +241,8 @@ code { overflow-wrap: anywhere; }
 .view-switch button { font: inherit; font-weight: 700; padding: 0.5rem 1.1rem; min-height: var(--tap); background: transparent; color: var(--c-ink); border: 0; cursor: pointer; }
 .view-switch button + button { border-inline-start: 2px solid var(--c-line-strong); }
 .view-switch button[aria-pressed="true"] { background: var(--c-primary); color: var(--c-on-primary); }
-.results-grid { display: grid; gap: var(--space-5); }
+.results-grid { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); }
+.timeline-pane, .map-pane { min-width: 0; }
 .map-pane { display: none; }
 .results-grid[data-view="map"] .map-pane { display: block; }
 .results-grid[data-view="map"] .timeline-pane { display: none; }
@@ -295,3 +296,5 @@ thead th { background: var(--c-bg-sunk); }
 .ev-segment { margin-block: var(--space-5); }
 .ev-segment h2 { font-size: var(--step-2); }
 .results-head .ari-companion { margin: var(--space-3) 0 var(--space-6); }
+.view-switch { max-width: 100%; flex-wrap: wrap; }
+.view-switch button { flex: 1 1 auto; }

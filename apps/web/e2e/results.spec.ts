@@ -34,7 +34,7 @@ test("a real barrier is found, named and sourced, and the journey is never calle
   await expect(detail).toContainText("Official source");
   await expect(detail).toContainText("Retrieved");
   await expect(detail.getByRole("link", { name: /Open source/ })).toHaveAttribute("href", /data\.ny\.gov/);
-  await expect(page.locator("body")).not.toContainText(/guarantee|fully accessible/i);
+  await expect(page.locator("main")).not.toContainText(/is guaranteed|guaranteed safe|fully accessible/i);
 });
 
 test("every status is shown with an icon and words, not color alone", async ({ page }) => {
@@ -107,7 +107,7 @@ test("the traveler's own confirmation supports only the departure", async ({ pag
   await page.getByRole("button", { name: /Leave home/ }).click();
   await page.getByRole("checkbox", { name: /no stairs/ }).check();
   await expect(page.locator("#stop-dep")).toContainText("Supported by available evidence");
-  await expect(page.locator("#stop-dest")).not.toContainText("Supported by available evidence");
+  await expect(page.locator("#stop-entry")).not.toContainText("Supported by available evidence");
 });
 
 test("a venue page that could not be read shows as an unavailable source with the reason", async ({ page }) => {

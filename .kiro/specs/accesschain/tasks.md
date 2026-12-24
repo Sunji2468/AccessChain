@@ -23,7 +23,9 @@ A task is marked complete only after its verification step passed. Each complete
   - [x] 4.5 Journey planner form with requirements (essential vs preference) and sample journey
   - Verified: Playwright at 320/375/390/768/1024/1440 (no horizontal scroll on six pages), axe-core WCAG 2.2 AA tags on six pages in light and dark plus the demo and Ari panel (0 violations), Ari natural-language flow through the real runtime, Ari off, reduced-motion setting. 26 e2e, 10 unit, 8 runtime tests.
   - Owner asked to continue through all tasks, so the visual-approval stop was waived. Screenshots are in docs/screenshots.
-- [ ] 5. Interactive results, map, evidence explorer, alternatives (R9, R10, R12)
+- [x] 5. Interactive results, map, evidence explorer, alternatives (R9, R10, R12)
+  - Verified: 41 Playwright tests (results flow with real MTA fixtures, live recheck success/failure/outage, return trip, self-attestation, map unavailable, map off, phone List/Map switch, axe in both themes on results and evidence pages, 320px no overflow), 24 app unit tests, 61 core tests.
+  - Data verified before adapters were written: see DATA_SOURCES.md. Findings: subway GTFS has no wheelchair fields; outage feed lists outages only; station `ada` flag from data.ny.gov.
 - [ ] 6. Real data sources and browser-executed agent networks (R1, R2, R4, R5)
   - [ ] 6.1 Verify MTA feeds, GTFS accessibility fields, licenses; write DATA_SOURCES.md
   - [ ] 6.2 Adapters and timestamped fixtures
