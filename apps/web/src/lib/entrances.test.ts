@@ -1,14 +1,15 @@
 // @vitest-environment node
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import type { EntrancesBundle, FixtureBundle } from "../data/fixtureTypes";
+import type { FixtureBundle, RawEntrancesBundle } from "../data/fixtureTypes";
+import { loadEntrances } from "./entranceData";
 import { emptyDraft, type Draft } from "../state/planner";
 import { evaluateEntry, findEntry, requirementsFromDraft, travelerSource } from "./assess";
 import { composeWithEntrance, entranceChoice, syntheticClosure } from "./entrances";
 
 const dir = new URL("../../public/data/fixtures/2026-12-24/", import.meta.url);
 const bundle = JSON.parse(readFileSync(new URL("bundle.json", dir), "utf8")) as FixtureBundle;
-const entrances = JSON.parse(readFileSync(new URL("entrances.json", dir), "utf8")) as EntrancesBundle;
+const entrances = loadEntrances(JSON.parse(readFileSync(new URL("entrances.json", dir), "utf8")) as RawEntrancesBundle);
 const now = bundle.capturedAt;
 
 function draft(o: string, d: string, patch: Partial<Draft> = {}): Draft {
@@ -113,5 +114,20 @@ describe("entrance data hygiene", () => {
         expect(Date.parse(o.retrievedAt)).toBeLessThanOrEqual(Date.parse(entrances.capturedAt));
       }
     }
+  });
+});
+
+describe("published entrance records", () => {
+  it("validate with the public validator and match what the app loads", async () => {
+    const { validateEntranceRecord } = await import("@accesschain/core");
+    for (const venue of Object.keys(entrances.venues)) {
+      const published = JSON.parse(readFileSync(new URL(`../../public/data/entrances/${venue}.entrance-record.json`, import.meta.url), "utf8"));
+      const result = validateEntranceRecord(published);
+      expect(result.issues.filter((i) => i.severity === "error"), venue).toEqual([]);
+      expect(published).toEqual(JSON.parse(JSON.stringify(entrances.venues[venue]!.record)));
+    }
+  });
+  it("every published record says fixtures are saved snapshots, never live", () => {
+    for (const v of Object.values(entrances.venues)) for (const f of v.record.facts) expect(f.provenance).toBe("saved");
   });
 });

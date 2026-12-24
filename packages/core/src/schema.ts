@@ -28,6 +28,16 @@ export const REQUIREMENT_KINDS = [
   "open_at_arrival",
   /** The traveler can enter without calling for staff help or using an intercom. */
   "independent_entry",
+  /** An elevator, not only a ramp or escalator, is available where levels change. */
+  "elevator_access",
+  /** Smooth, firm surfaces on the path and at the entrance. */
+  "smooth_surface",
+  /** Accessible parking, and a connection from it to the entrance. */
+  "accessible_parking",
+  /** A documented door clear width of at least `params.minMillimeters`. */
+  "door_width",
+  /** The entrance door opens automatically. */
+  "automatic_door",
 ] as const;
 export const RequirementKindSchema = z.enum(REQUIREMENT_KINDS);
 export type RequirementKind = z.infer<typeof RequirementKindSchema>;
@@ -38,8 +48,11 @@ export type Level = z.infer<typeof LevelSchema>;
 export const ProvenanceSchema = z.enum(["live", "saved", "synthetic", "unavailable"]);
 export type Provenance = z.infer<typeof ProvenanceSchema>;
 
-/** `self_attested`: the traveler confirms something about their own start. Adequate only for the departure segment. */
-export const AuthoritySchema = z.enum(["official", "user_reported", "derived", "self_attested"]);
+/**
+ * `self_attested`: the traveler confirms something about their own start. Adequate only for the departure segment.
+ * `venue_reported`: a venue operator states it through a portal. Counts like a venue's own page, and is shown as not independently verified.
+ */
+export const AuthoritySchema = z.enum(["official", "user_reported", "derived", "self_attested", "venue_reported"]);
 export type Authority = z.infer<typeof AuthoritySchema>;
 
 export const EVIDENCE_KINDS = [
@@ -81,11 +94,15 @@ export const RequirementSchema = z
     id: z.string().min(1),
     kind: RequirementKindSchema,
     level: LevelSchema,
-    params: z.object({ maxMeters: z.number().positive().finite().optional() }).optional(),
+    params: z.object({ maxMeters: z.number().positive().finite().optional(), minMillimeters: z.number().positive().finite().optional() }).optional(),
   })
   .refine((r) => r.kind !== "max_walk" || (r.params?.maxMeters ?? 0) > 0, {
     message: "max_walk requires params.maxMeters",
     path: ["params", "maxMeters"],
+  })
+  .refine((r) => r.kind !== "door_width" || (r.params?.minMillimeters ?? 0) > 0, {
+    message: "door_width requires params.minMillimeters",
+    path: ["params", "minMillimeters"],
   });
 export type Requirement = z.infer<typeof RequirementSchema>;
 
@@ -155,13 +172,15 @@ export const ObservationSchema = z
     retrievedAt: isoTime,
     observedAt: isoTime.optional(),
     failureReason: z.string().optional(),
+    /** A documented measurement, for example a door clear width. Compared with the requirement's parameter. */
+    measurement: z.object({ value: z.number().positive().finite(), unit: z.literal("mm") }).optional(),
     /**
      * `building`: the source describes the whole venue and names no entrance. It never counts as support for a
      * specific entrance. `entrance`: the source names the entrance it describes.
      */
     scope: z.enum(["entrance", "building"]).optional(),
     /** What kind of physical fact this is, for display only. The engine decides from `requirement` and `finding`. */
-    feature: z.enum(["step_free", "ramp", "elevator", "door", "automatic_door", "intercom", "staff_assistance", "opening_hours", "closure", "connection", "location"]).optional(),
+    feature: z.enum(["step_free", "ramp", "elevator", "door", "automatic_door", "intercom", "staff_assistance", "opening_hours", "closure", "connection", "location", "door_width", "surface", "parking"]).optional(),
   })
   .refine((o) => (o.finding === "source_unavailable") === (o.basis === "failure"), {
     message: "finding source_unavailable must pair with basis failure",

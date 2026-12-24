@@ -48,15 +48,15 @@ export interface AssessInput {
 /** Which requirement kinds are meaningful for each segment kind. A segment's `applies` overrides this. */
 export const DEFAULT_APPLIES: Record<SegmentKind, RequirementKind[]> = {
   departure: ["step_free", "avoid_stairs"],
-  station_entry: ["step_free", "avoid_stairs"],
+  station_entry: ["step_free", "avoid_stairs", "elevator_access"],
   boarding: ["step_free", "wheelchair_vehicle"],
   ride: ["wheelchair_vehicle"],
-  transfer: ["step_free", "avoid_stairs", "max_walk", "rest_opportunity"],
-  station_exit: ["step_free", "avoid_stairs"],
-  walk: ["step_free", "avoid_stairs", "max_walk", "rest_opportunity"],
-  destination_entrance: ["step_free", "avoid_stairs", "open_at_arrival", "independent_entry"],
-  destination_facilities: ["accessible_restroom", "rest_opportunity"],
-  final_approach: ["step_free", "avoid_stairs", "max_walk", "rest_opportunity"],
+  transfer: ["step_free", "avoid_stairs", "elevator_access", "max_walk", "rest_opportunity"],
+  station_exit: ["step_free", "avoid_stairs", "elevator_access"],
+  walk: ["step_free", "avoid_stairs", "max_walk", "rest_opportunity", "smooth_surface"],
+  destination_entrance: ["step_free", "avoid_stairs", "elevator_access", "open_at_arrival", "independent_entry", "door_width", "automatic_door", "smooth_surface"],
+  destination_facilities: ["accessible_restroom", "rest_opportunity", "accessible_parking"],
+  final_approach: ["step_free", "avoid_stairs", "max_walk", "rest_opportunity", "smooth_surface", "accessible_parking"],
 };
 
 /** Observation kinds that also inform a requirement. Stairs and step-free access describe the same fact. */
@@ -74,9 +74,14 @@ const REQUIREMENT_LABEL: Record<RequirementKind, string> = {
   avoid_stairs: "avoiding stairs",
   open_at_arrival: "the entrance being open when you arrive",
   independent_entry: "entering without staff help",
+  elevator_access: "an elevator",
+  smooth_surface: "a smooth surface",
+  accessible_parking: "accessible parking",
+  door_width: "a wide enough door",
+  automatic_door: "an automatic door",
 };
 
-const STEP_FREE_STYLE: RequirementKind[] = ["step_free", "avoid_stairs"];
+const STEP_FREE_STYLE: RequirementKind[] = ["step_free", "avoid_stairs", "elevator_access"];
 
 /** Evidence about what is currently operating, as opposed to how a place is designed or documented. */
 const CURRENT_STATUS: EvidenceKind[] = ["equipment_status", "service_alert", "closure_notice"];
@@ -238,7 +243,17 @@ function evaluateRequirementCore(
     return { ...base, ...decision, evidence };
   }
 
-  const relevant = preselected ?? relevantObservations(ctx, observations, segment, req.kind);
+  let relevant = preselected ?? relevantObservations(ctx, observations, segment, req.kind);
+  if (req.kind === "door_width") {
+    // A documented width is compared with the requirement. A statement without a number cannot satisfy it.
+    const min = req.params?.minMillimeters ?? 0;
+    relevant = relevant.map((o) => {
+      if (o.finding === "source_unavailable") return o;
+      if (!o.measurement) return { ...o, finding: "unknown" as const, basis: "absence_of_report" as const, claim: `${o.claim} (no width is stated, so ${label} cannot be checked)` };
+      const ok = o.measurement.value >= min;
+      return { ...o, finding: ok ? ("supported" as const) : ("barrier" as const), basis: "positive_statement" as const, claim: `${o.claim} Documented clear width ${o.measurement.value} mm, ${ok ? "at or above" : "below"} your minimum of ${min} mm.` };
+    });
+  }
   const fresh: Observation[] = [];
   const stale: Observation[] = [];
   for (const o of relevant) {

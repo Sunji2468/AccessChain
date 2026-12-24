@@ -410,3 +410,39 @@ describe("provenance accounting", () => {
     expect(a.provenance.live).toBe(0);
   });
 });
+
+describe("new requirement kinds stay unknown without evidence", () => {
+  const kinds: Requirement[] = [
+    { id: "elev", kind: "elevator_access", level: "essential" },
+    { id: "surf", kind: "smooth_surface", level: "essential" },
+    { id: "park", kind: "accessible_parking", level: "essential" },
+    { id: "auto", kind: "automatic_door", level: "essential" },
+    { id: "door", kind: "door_width", level: "essential", params: { minMillimeters: 815 } },
+  ];
+  it("never pass by default", () => {
+    const j = journey({ segments: [...journey().segments, { id: "fac", kind: "destination_facilities", label: "Facilities", essential: true }, { id: "app", kind: "final_approach", label: "Path", essential: true }] });
+    const a = assessJourney({ journey: j, requirements: kinds, observations: fullSupport(), sources: SOURCES, now: NOW });
+    for (const s of a.segments) for (const r of s.requirements) expect(r.condition, `${s.segmentId}/${r.kind}`).not.toBe("supported");
+    expect(a.condition).not.toBe("supported");
+  });
+  it("requires a minimum width for door_width", () => {
+    expect(() => assessJourney({ journey: journey(), requirements: [{ id: "d", kind: "door_width", level: "essential" }], observations: [], sources: SOURCES, now: NOW })).toThrow(ZodError);
+  });
+  it("compares a documented door width with the requirement", () => {
+    const door: Requirement = { id: "door", kind: "door_width", level: "essential", params: { minMillimeters: 815 } };
+    const wide = obs({ segmentId: "dest", requirement: "door_width", claim: "Entrance door", measurement: { value: 910, unit: "mm" } });
+    const narrow = obs({ segmentId: "dest", requirement: "door_width", claim: "Entrance door", measurement: { value: 760, unit: "mm" } });
+    const bare = obs({ segmentId: "dest", requirement: "door_width", claim: "Entrance door is wide" });
+    const at = (o: Observation) => assessJourney({ journey: journey(), requirements: [door], observations: [o], sources: SOURCES, now: NOW }).segments.find((s) => s.segmentId === "dest")!;
+    expect(at(wide).condition).toBe("supported");
+    expect(at(narrow).condition).toBe("barrier");
+    expect(at(narrow).explanation).toMatch(/760 mm/);
+    expect(at(bare).condition).toBe("unverified");
+  });
+  it("lets a documented elevator and a fresh status support elevator_access", () => {
+    const e = obs({ segmentId: "entry", requirement: "elevator_access", sourceId: "equip", evidenceKind: "equipment_status", claim: "Elevator in service" });
+    const inv = obs({ segmentId: "entry", requirement: "elevator_access", sourceId: "gtfs", evidenceKind: "static_facility", claim: "Elevator from street to mezzanine" });
+    const a = assessJourney({ journey: journey(), requirements: [{ id: "elev", kind: "elevator_access", level: "essential" }], observations: [e, inv], sources: SOURCES, now: NOW });
+    expect(a.segments.find((s) => s.segmentId === "entry")?.condition).toBe("supported");
+  });
+});

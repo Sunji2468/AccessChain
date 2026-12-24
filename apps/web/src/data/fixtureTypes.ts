@@ -38,7 +38,7 @@ export interface FixtureBundle {
   journeys: FixtureJourney[];
 }
 
-import type { Entrance } from "@accesschain/core";
+import type { Entrance, EntranceRecord } from "@accesschain/core";
 
 export interface OsmCandidate {
   id: number;
@@ -50,7 +50,10 @@ export interface VenueEntranceData {
   venueId: string;
   label: string;
   entrances: Entrance[];
+  /** Engine observations converted from the record's facts. */
   observations: Observation[];
+  /** The record as published, in the AccessChain Entrance Record format. */
+  record: EntranceRecord;
   /** OpenStreetMap entrance nodes that no source ties to a documented entrance. Shown as unknown. */
   osmCandidates: OsmCandidate[];
   notes: string[];
@@ -59,4 +62,11 @@ export interface EntrancesBundle {
   schema: string;
   capturedAt: string;
   venues: Record<string, VenueEntranceData>;
+}
+
+/** The entrances file as stored: one published record per venue plus unmatched map nodes. */
+export interface RawEntrancesBundle {
+  schema: string;
+  capturedAt: string;
+  venues: Record<string, { record: unknown; osmCandidates: OsmCandidate[] }>;
 }

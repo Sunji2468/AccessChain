@@ -5,3 +5,4 @@ export { assessJourney, validateEvidence, worstCondition, DEFAULT_APPLIES, type 
 export { compareCandidates, type Candidate, type CandidateMetrics, type CandidateResult, type CompareInput } from "./alternatives.js";
 export { diffAssessments, type AssessmentDiff, type SegmentChange } from "./diff.js";
 export * from "./entrances.js";
+export * from "./entranceRecord.js";

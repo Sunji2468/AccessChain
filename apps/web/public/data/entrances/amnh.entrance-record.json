@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "0.1",
+  "id": "accesschain.nyc.amnh",
+  "venue": {
+    "id": "amnh",
+    "label": "American Museum of Natural History",
+    "city": "New York City",
+    "center": {
+      "lat": 40.781101,
+      "lon": -73.974236,
+      "sourceId": "osm"
+    }
+  },
+  "entrances": [
+    {
+      "id": "cpw",
+      "venueId": "amnh",
+      "name": "Central Park West entrance (Floor 2)",
+      "kind": "main",
+      "levelOrFloor": "Floor 2",
+      "description": "The grand entrance on the Central Park West side. OpenStreetMap tags the located node as the main entrance.",
+      "location": {
+        "lat": 40.7808808,
+        "lon": -73.9729263,
+        "basis": "osm",
+        "sourceId": "osm-entrances"
+      },
+      "openingWindows": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "from": "00:00",
+          "to": "10:00"
+        },
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "from": "17:00",
+          "to": "24:00"
+        }
+      ],
+      "hoursCoverage": "partial",
+      "hoursSourceId": "amnh-plan",
+      "hoursRetrievedAt": "2026-12-24T18:05:00.000Z"
+    },
+    {
+      "id": "rose",
+      "venueId": "amnh",
+      "name": "81st Street / Rose Center entrance",
+      "kind": "secondary",
+      "description": "The museum names this entrance for use before 10 am and after 5 pm. No source gives its coordinates.",
+      "openingWindows": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "from": "00:00",
+          "to": "10:00"
+        },
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "from": "17:00",
+          "to": "24:00"
+        }
+      ],
+      "hoursCoverage": "partial",
+      "hoursSourceId": "amnh-plan",
+      "hoursRetrievedAt": "2026-12-24T18:05:00.000Z"
+    },
+    {
+      "id": "subway",
+      "venueId": "amnh",
+      "name": "Subway entrance (Lower Level)",
+      "kind": "transit",
+      "levelOrFloor": "Lower Level",
+      "description": "The museum's connection to the 81 St-Museum of Natural History subway station.",
+      "connections": {
+        "transit": [
+          "81 St-Museum of Natural History (B, C)"
+        ]
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "e.amnh.cpw.1",
+      "entranceId": "cpw",
+      "feature": "step_free",
+      "scope": "entrance",
+      "origin": "documented",
+      "provenance": "saved",
+      "retrievedAt": "2026-12-24T18:05:00.000Z",
+      "finding": "barrier",
+      "sourceId": "amnh-map",
+      "claim": "The museum's map lists the Central Park West (Floor 2) entrance as an exception to its wheelchair-accessible entrances.",
+      "excerpt": "All Museum entrances and exits are wheelchair accessible, except the Central Park West (Floor 2) and Subway (Lower Level) entrances and exits."
+    },
+    {
+      "id": "e.amnh.subway.2",
+      "entranceId": "subway",
+      "feature": "step_free",
+      "scope": "entrance",
+      "origin": "documented",
+      "provenance": "saved",
+      "retrievedAt": "2026-12-24T18:05:00.000Z",
+      "finding": "barrier",
+      "sourceId": "amnh-map",
+      "claim": "The museum's map lists the Subway (Lower Level) entrance as an exception to its wheelchair-accessible entrances.",
+      "excerpt": "All Museum entrances and exits are wheelchair accessible, except the Central Park West (Floor 2) and Subway (Lower Level) entrances and exits."
+    },
+    {
+      "id": "e.amnh.rose.3",
+      "entranceId": "rose",
+      "feature": "step_free",
+      "scope": "entrance",
+      "origin": "documented",
+      "provenance": "saved",
+      "retrievedAt": "2026-12-24T18:05:00.000Z",
+      "finding": "supported",
+      "sourceId": "amnh-map",
+      "claim": "The museum's map says all entrances are wheelchair accessible except two. The 81st Street / Rose Center entrance is not one of the two. The map does not describe this entrance itself.",
+      "excerpt": "All Museum entrances and exits are wheelchair accessible, except the Central Park West (Floor 2) and Subway (Lower Level) entrances and exits."
+    }
+  ],
+  "sources": [
+    {
+      "id": "amnh-map",
+      "name": "AMNH museum map (PDF)",
+      "url": "https://www.amnh.org/content/download/385996/5752508/file/english-map.pdf",
+      "authority": "official"
+    },
+    {
+      "id": "amnh-plan",
+      "name": "AMNH: Plan your visit",
+      "url": "https://www.amnh.org/plan-your-visit",
+      "authority": "official"
+    },
+    {
+      "id": "osm-entrances",
+      "name": "OpenStreetMap entrance nodes (Overpass API)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "authority": "derived",
+      "license": "ODbL 1.0",
+      "attribution": "© OpenStreetMap contributors"
+    },
+    {
+      "id": "osm",
+      "name": "OpenStreetMap contributors (Nominatim)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "authority": "derived",
+      "license": "ODbL 1.0",
+      "attribution": "© OpenStreetMap contributors"
+    }
+  ],
+  "generatedAt": "2026-12-24T18:13:14.763Z",
+  "notes": [
+    "Source files were read as search-result excerpts of the official AMNH PDFs. The museum's accessibility page itself returned HTTP 403.",
+    "The museum documents the 81st Street / Rose Center entrance for use before 10 am and after 5 pm. Hours at other times are not documented in the sources read."
+  ]
+}

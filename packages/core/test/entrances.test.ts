@@ -110,6 +110,23 @@ describe("opening hours", () => {
   });
 });
 
+describe("entrance types the traveler excludes", () => {
+  it("are listed and judged but never recommended", () => {
+    const service = E("svc", "service");
+    const side = E("side", "secondary");
+    const obsList = [o("svc", "entrance", {}), o("svc", "approach", {}), o("side", "entrance", {})];
+    const r = assessEntrances({ entrances: [service, side], observations: obsList, sources, requirements: [step], arrival, now: NOW, excludeKinds: ["service"] });
+    expect(r.recommendedId).toBe("side");
+    expect(r.ranked.find((x) => x.entranceId === "svc")?.excluded).toBe(true);
+    expect(r.ranked[r.ranked.length - 1]?.entranceId).toBe("svc");
+  });
+  it("leave no recommendation when only an excluded entrance remains", () => {
+    const r = assessEntrances({ entrances: [E("svc", "service")], observations: [o("svc", "entrance", {})], sources, requirements: [step], arrival, now: NOW, excludeKinds: ["service"] });
+    expect(r.recommendedId).toBeNull();
+    expect(r.status).toBe("none");
+  });
+});
+
 describe("staff assistance", () => {
   it("an entrance that needs unavailable staff help fails an independent-entry requirement", () => {
     const ramp = o("north", "entrance", {});

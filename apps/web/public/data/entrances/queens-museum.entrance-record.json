@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "0.1",
+  "id": "accesschain.nyc.queens-museum",
+  "venue": {
+    "id": "queens-museum",
+    "label": "Queens Museum",
+    "city": "New York City",
+    "center": {
+      "lat": 40.745869,
+      "lon": -73.846741,
+      "sourceId": "osm"
+    }
+  },
+  "entrances": [
+    {
+      "id": "unspecified",
+      "venueId": "queens-museum",
+      "name": "Museum entrance (not described by the museum)",
+      "kind": "main",
+      "description": "The museum's accessibility page describes the building as a whole and names no entrance."
+    }
+  ],
+  "facts": [
+    {
+      "id": "e.queens-museum.unspecified.8",
+      "entranceId": "unspecified",
+      "feature": "step_free",
+      "scope": "building",
+      "origin": "documented",
+      "provenance": "saved",
+      "retrievedAt": "2026-12-24T17:58:00.000Z",
+      "finding": "supported",
+      "sourceId": "venue-queens-museum",
+      "claim": "The Queens Museum says it is accessible to wheelchair and mobility-device users. The statement names no entrance.",
+      "excerpt": "The Museum is accessible to wheelchair and mobility-device users."
+    }
+  ],
+  "sources": [
+    {
+      "id": "venue-queens-museum",
+      "name": "Queens Museum: Accessibility",
+      "url": "https://queensmuseum.org/visit/accessibility",
+      "authority": "official"
+    },
+    {
+      "id": "osm",
+      "name": "OpenStreetMap contributors (Nominatim)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "authority": "derived",
+      "license": "ODbL 1.0",
+      "attribution": "© OpenStreetMap contributors"
+    }
+  ],
+  "generatedAt": "2026-12-24T18:13:14.763Z",
+  "notes": [
+    "The page also says the museum is actively researching ways to improve its physical accessibility."
+  ]
+}

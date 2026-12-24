@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "0.1",
+  "id": "accesschain.nyc.brooklyn-botanic-garden",
+  "venue": {
+    "id": "brooklyn-botanic-garden",
+    "label": "Brooklyn Botanic Garden",
+    "city": "New York City",
+    "center": {
+      "lat": 40.667662,
+      "lon": -73.963626,
+      "sourceId": "osm"
+    }
+  },
+  "entrances": [
+    {
+      "id": "washington",
+      "venueId": "brooklyn-botanic-garden",
+      "name": "Washington Avenue entrance",
+      "kind": "main",
+      "description": "Named in OpenStreetMap with entrance=main. The garden's page lists parking at the 990 Washington Avenue entrance.",
+      "location": {
+        "lat": 40.6694629,
+        "lon": -73.9626458,
+        "basis": "osm",
+        "sourceId": "osm-entrances"
+      }
+    },
+    {
+      "id": "flatbush",
+      "venueId": "brooklyn-botanic-garden",
+      "name": "Flatbush Avenue entrance",
+      "kind": "secondary",
+      "description": "Named on the garden's page as the site of an accessible single-user restroom. No source gives its coordinates."
+    },
+    {
+      "id": "admin",
+      "venueId": "brooklyn-botanic-garden",
+      "name": "Administration Building, 1000 Washington Avenue",
+      "kind": "other",
+      "description": "The garden says wheelchair users should leave through this building after hours. It does not describe it as a public entrance."
+    }
+  ],
+  "facts": [
+    {
+      "id": "e.brooklyn-botanic-garden.washington.4",
+      "entranceId": "washington",
+      "feature": "step_free",
+      "scope": "entrance",
+      "origin": "documented",
+      "provenance": "saved",
+      "retrievedAt": "2026-12-24T17:59:00.000Z",
+      "finding": "supported",
+      "sourceId": "venue-bbg",
+      "claim": "The garden says visitors using wheelchairs can enter by any public entrance when it is open.",
+      "excerpt": "Visitors using wheelchairs can enter the Garden using any of the public entrances when the Garden is open."
+    },
+    {
+      "id": "e.brooklyn-botanic-garden.washington.5",
+      "entranceId": "washington",
+      "feature": "step_free",
+      "scope": "entrance",
+      "origin": "documented",
+      "provenance": "saved",
+      "retrievedAt": "2026-12-24T18:08:00.000Z",
+      "finding": "supported",
+      "sourceId": "osm-entrances",
+      "claim": "OpenStreetMap contributors tag this entrance wheelchair=yes.",
+      "excerpt": "wheelchair=yes"
+    },
+    {
+      "id": "e.brooklyn-botanic-garden.flatbush.6",
+      "entranceId": "flatbush",
+      "feature": "step_free",
+      "scope": "entrance",
+      "origin": "documented",
+      "provenance": "saved",
+      "retrievedAt": "2026-12-24T17:59:00.000Z",
+      "finding": "supported",
+      "sourceId": "venue-bbg",
+      "claim": "The garden says visitors using wheelchairs can enter by any public entrance when it is open. It names the Flatbush Avenue entrance only for a restroom.",
+      "excerpt": "Visitors using wheelchairs can enter the Garden using any of the public entrances when the Garden is open."
+    },
+    {
+      "id": "e.brooklyn-botanic-garden.admin.7",
+      "entranceId": "admin",
+      "feature": "approach",
+      "scope": "entrance",
+      "origin": "documented",
+      "provenance": "saved",
+      "retrievedAt": "2026-12-24T17:59:00.000Z",
+      "finding": "unknown",
+      "sourceId": "venue-bbg",
+      "claim": "The garden names this building as an after-hours exit for wheelchair users. It does not say whether visitors can enter here."
+    }
+  ],
+  "sources": [
+    {
+      "id": "venue-bbg",
+      "name": "Brooklyn Botanic Garden: Accessibility",
+      "url": "https://www.bbg.org/visit/accessibility",
+      "authority": "official"
+    },
+    {
+      "id": "osm-entrances",
+      "name": "OpenStreetMap entrance nodes (Overpass API)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "authority": "derived",
+      "license": "ODbL 1.0",
+      "attribution": "© OpenStreetMap contributors"
+    },
+    {
+      "id": "osm",
+      "name": "OpenStreetMap contributors (Nominatim)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "authority": "derived",
+      "license": "ODbL 1.0",
+      "attribution": "© OpenStreetMap contributors"
+    }
+  ],
+  "generatedAt": "2026-12-24T18:13:14.763Z",
+  "notes": [
+    "The garden's page gives no opening hours, so hours are undocumented here.",
+    "The page warns that some garden paths may be narrow, rough, uneven or steep."
+  ]
+}

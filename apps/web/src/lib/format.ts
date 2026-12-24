@@ -17,7 +17,7 @@ export const ROLE_LABEL: Record<EvidenceRole, string> = {
   superseded: "Replaced by a newer reading",
 };
 
-export const AUTHORITY_LABEL = { official: "Official source", user_reported: "User-reported", derived: "Derived by AccessChain", self_attested: "Your own confirmation" } as const;
+export const AUTHORITY_LABEL = { official: "Official source", user_reported: "User-reported", derived: "Derived by AccessChain", self_attested: "Your own confirmation", venue_reported: "Reported by the venue, not independently verified" } as const;
 
 export const REQUIREMENT_LABEL: Record<string, string> = {
   step_free: "Step-free access",

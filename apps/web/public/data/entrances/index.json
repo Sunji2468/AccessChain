@@ -1,0 +1,29 @@
+{
+  "schema": "accesschain.entrance-record-index/0",
+  "schemaVersion": "0.1",
+  "note": "AccessChain Entrance Record is an open-source proposal, not an adopted standard.",
+  "generatedAt": "2026-12-24T18:13:14.763Z",
+  "records": [
+    {
+      "venue": "amnh",
+      "label": "American Museum of Natural History",
+      "url": "amnh.entrance-record.json",
+      "entrances": 3,
+      "provenance": "saved"
+    },
+    {
+      "venue": "brooklyn-botanic-garden",
+      "label": "Brooklyn Botanic Garden",
+      "url": "brooklyn-botanic-garden.entrance-record.json",
+      "entrances": 3,
+      "provenance": "saved"
+    },
+    {
+      "venue": "queens-museum",
+      "label": "Queens Museum",
+      "url": "queens-museum.entrance-record.json",
+      "entrances": 1,
+      "provenance": "saved"
+    }
+  ]
+}

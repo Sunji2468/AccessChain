@@ -99,6 +99,8 @@ export interface EntranceInput {
   arrival: { day: number; time: string };
   /** When the evidence is assessed. */
   now: Date | string;
+  /** Entrance kinds the traveler does not want to use (for example service entrances). They are listed and judged but never recommended. */
+  excludeKinds?: Array<Entrance["kind"]>;
   freshness?: Parameters<typeof assessJourney>[0]["freshness"];
 }
 
@@ -113,6 +115,8 @@ export interface EntranceAssessment {
   opening: OpeningCheck;
   /** Items still to confirm before relying on this entrance. */
   outstanding: string[];
+  /** True when the traveler's preferences exclude this kind of entrance. */
+  excluded: boolean;
 }
 
 export interface EntranceChoice {
@@ -129,7 +133,7 @@ export interface EntranceChoice {
 const OPEN_REQ: Requirement = { id: "open_at_arrival", kind: "open_at_arrival", level: "essential" };
 
 function requirementsFor(user: Requirement[]): Requirement[] {
-  const keep = user.filter((r) => ["step_free", "avoid_stairs", "independent_entry", "max_walk", "rest_opportunity"].includes(r.kind));
+  const keep = user.filter((r) => ["step_free", "avoid_stairs", "elevator_access", "independent_entry", "max_walk", "rest_opportunity", "smooth_surface", "accessible_parking", "door_width", "automatic_door"].includes(r.kind));
   return keep.some((r) => r.kind === "open_at_arrival") ? keep : [...keep, OPEN_REQ];
 }
 
@@ -153,16 +157,16 @@ export function assessEntrances(input: EntranceInput): EntranceChoice {
       freshness: input.freshness,
     });
     const outstanding = assessment.segments.flatMap((s) => s.requirements).filter((r) => r.condition !== "supported" && r.condition !== "barrier").map((r) => `${r.kind.replace(/_/g, " ")}: ${r.explanation}`);
-    return { entranceId: entrance.id, name: entrance.name, kind: entrance.kind, condition: assessment.condition, reasonCode: assessment.reasonCode, explanation: assessment.explanation, assessment, opening, outstanding };
+    return { entranceId: entrance.id, name: entrance.name, kind: entrance.kind, condition: assessment.condition, reasonCode: assessment.reasonCode, explanation: assessment.explanation, assessment, opening, outstanding, excluded: (input.excludeKinds ?? []).includes(entrance.kind) };
   });
 
-  ranked.sort((a, b) => SEVERITY[a.condition] - SEVERITY[b.condition] || a.outstanding.length - b.outstanding.length || a.name.localeCompare(b.name));
+  ranked.sort((a, b) => Number(a.excluded) - Number(b.excluded) || SEVERITY[a.condition] - SEVERITY[b.condition] || a.outstanding.length - b.outstanding.length || a.name.localeCompare(b.name));
 
   const primary = input.entrances.find((e) => e.kind === "main") ?? input.entrances[0];
   const primaryRes = primary ? ranked.find((r) => r.entranceId === primary.id) : undefined;
   const primaryProblem = primaryRes && primaryRes.condition !== "supported" ? { entranceId: primaryRes.entranceId, explanation: primaryRes.assessment.segments.flatMap((s) => s.requirements).find((r) => r.condition === primaryRes.condition)?.explanation ?? primaryRes.explanation } : null;
 
-  const best = ranked[0];
+  const best = ranked.find((r) => !r.excluded);
   let status: EntranceChoice["status"] = "none";
   let recommendedId: string | null = null;
   let summary = "Every documented entrance has a recorded barrier for your requirements.";

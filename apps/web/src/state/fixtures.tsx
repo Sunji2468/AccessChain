@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import type { EntrancesBundle, FixtureBundle } from "../data/fixtureTypes";
+import type { EntrancesBundle, FixtureBundle, RawEntrancesBundle } from "../data/fixtureTypes";
+import { loadEntrances } from "../lib/entranceData";
 import { publicUrl } from "../lib/base";
 
 type State = { status: "loading" } | { status: "ready"; bundle: FixtureBundle; entrances: EntrancesBundle } | { status: "error"; message: string };
@@ -19,7 +20,7 @@ export function FixturesProvider({ children }: { children: ReactNode }) {
       const entrancesPath = path.replace(/bundle\.json$/, "entrances.json");
       const ent = await fetch(publicUrl(`data/fixtures/${entrancesPath}`), { credentials: "omit" });
       if (!ent.ok) throw new Error(`${entrancesPath}: HTTP ${ent.status}`);
-      return { bundle: (await response.json()) as FixtureBundle, entrances: (await ent.json()) as EntrancesBundle };
+      return { bundle: (await response.json()) as FixtureBundle, entrances: loadEntrances((await ent.json()) as RawEntrancesBundle) };
     })()
       .then(({ bundle, entrances }) => !cancelled && setState({ status: "ready", bundle, entrances }))
       .catch((e: unknown) => !cancelled && setState({ status: "error", message: e instanceof Error ? e.message : String(e) }));

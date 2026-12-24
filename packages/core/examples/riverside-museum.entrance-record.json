@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "0.1",
+  "id": "example.riverside-museum",
+  "venue": {
+    "id": "riverside-museum",
+    "label": "Riverside Museum (fictional example)",
+    "city": "nowhere"
+  },
+  "entrances": [
+    { "id": "main", "venueId": "riverside-museum", "name": "Main entrance", "kind": "main", "description": "The grand front steps on the river side." },
+    {
+      "id": "east", "venueId": "riverside-museum", "name": "East entrance", "kind": "secondary",
+      "description": "A ramped door beside the garden.",
+      "openingWindows": [{ "days": [2, 3, 4, 5, 6], "from": "09:30", "to": "17:00" }],
+      "hoursCoverage": "complete", "hoursSourceId": "venue-page", "hoursRetrievedAt": "2026-03-01T09:00:00.000Z",
+      "connections": { "transit": ["Tram stop on Garden Street (fictional)"], "walkways": "A paved path from the tram stop is described on the venue page." }
+    },
+    { "id": "north", "venueId": "riverside-museum", "name": "North entrance", "kind": "secondary", "description": "A side door by the loading bay." }
+  ],
+  "facts": [
+    { "id": "f1", "entranceId": "main", "feature": "steps", "finding": "barrier", "claim": "The main entrance has three steps and no ramp.", "excerpt": "Our grand entrance is reached by three stone steps.", "sourceId": "venue-page", "provenance": "synthetic", "retrievedAt": "2026-03-01T09:00:00.000Z" },
+    { "id": "f2", "entranceId": "east", "feature": "ramp", "finding": "supported", "claim": "The east entrance has a ramp.", "sourceId": "venue-page", "provenance": "synthetic", "retrievedAt": "2026-03-01T09:00:00.000Z" },
+    { "id": "f3", "entranceId": "east", "feature": "door_type", "finding": "supported", "value": "automatic", "claim": "The east door opens automatically.", "sourceId": "venue-page", "provenance": "synthetic", "retrievedAt": "2026-03-01T09:00:00.000Z" },
+    { "id": "f4", "entranceId": "east", "feature": "door_width", "finding": "supported", "valueMm": 920, "claim": "The east door has a documented clear width.", "sourceId": "venue-page", "provenance": "synthetic", "retrievedAt": "2026-03-01T09:00:00.000Z" },
+    { "id": "f5", "entranceId": "east", "feature": "approach", "finding": "supported", "claim": "A step-free path from the tram stop to the east door is described.", "sourceId": "venue-page", "provenance": "synthetic", "retrievedAt": "2026-03-01T09:00:00.000Z" },
+    { "id": "f6", "entranceId": "north", "feature": "intercom", "finding": "supported", "claim": "The north door can be opened by staff on request.", "instructions": "Press the button beside the door and wait for staff.", "sourceId": "venue-page", "provenance": "synthetic", "retrievedAt": "2026-03-01T09:00:00.000Z" },
+    { "id": "f7", "entranceId": "east", "feature": "closure", "finding": "barrier", "claim": "A visitor reports the east ramp is blocked by scaffolding.", "origin": "community_report", "sourceId": "community", "provenance": "synthetic", "retrievedAt": "2026-03-02T08:00:00.000Z" }
+  ],
+  "sources": [
+    { "id": "venue-page", "name": "Riverside Museum accessibility page (fictional example)", "url": "https://example.org/riverside/accessibility", "authority": "official" },
+    { "id": "community", "name": "Community report (fictional example, unverified)", "url": "https://example.org/riverside/reports/1", "authority": "user_reported" }
+  ],
+  "generatedAt": "2026-03-02T12:00:00.000Z",
+  "notes": ["Every record in this example is fictional. It exists to show the format."]
+}

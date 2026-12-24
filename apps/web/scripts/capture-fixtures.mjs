@@ -214,59 +214,74 @@ const osmLoc = (venue, id) => {
 };
 
 const ALL_DAYS = [0, 1, 2, 3, 4, 5, 6];
-let eobs = 0;
-const eo = (venue, entranceId, part, base) => ({
-  id: `e.${venue}.${entranceId}.${++eobs}`, segmentId: `ent.${entranceId}.${part}`, basis: "positive_statement", provenance: "saved", scope: "entrance",
+let efn = 0;
+/** One fact in the AccessChain Entrance Record format. Every fact carries its source and read time. */
+const ef = (venue, entranceId, feature, base) => ({
+  id: `e.${venue}.${entranceId}.${++efn}`, entranceId, feature, scope: "entrance", origin: "documented", provenance: "saved",
   retrievedAt: VENUE_READ_AT[base.sourceId] ?? capturedAt, ...base,
 });
 const MAP_EXCEPT = "All Museum entrances and exits are wheelchair accessible, except the Central Park West (Floor 2) and Subway (Lower Level) entrances and exits.";
 const USE_HOURS = "Before 10 am or after 5 pm, use entrances at Central Park West and 81st Street/Rose Center.";
+void USE_HOURS;
 const amnhWindows = [{ days: ALL_DAYS, from: "00:00", to: "10:00" }, { days: ALL_DAYS, from: "17:00", to: "24:00" }];
+const centerOf = (venue) => ({ lat: VENUES[venue].coordinates.lat, lon: VENUES[venue].coordinates.lon, sourceId: "osm" });
 
-const ENTRANCES = {
+const RECORD_DEFS = {
   amnh: {
-    venueId: "amnh", label: "American Museum of Natural History",
+    label: "American Museum of Natural History",
     entrances: [
       { id: "cpw", venueId: "amnh", name: "Central Park West entrance (Floor 2)", kind: "main", levelOrFloor: "Floor 2", description: "The grand entrance on the Central Park West side. OpenStreetMap tags the located node as the main entrance.", location: osmLoc("amnh", 3269834163), openingWindows: amnhWindows, hoursCoverage: "partial", hoursSourceId: "amnh-plan", hoursRetrievedAt: VENUE_READ_AT["amnh-plan"] },
       { id: "rose", venueId: "amnh", name: "81st Street / Rose Center entrance", kind: "secondary", description: "The museum names this entrance for use before 10 am and after 5 pm. No source gives its coordinates.", openingWindows: amnhWindows, hoursCoverage: "partial", hoursSourceId: "amnh-plan", hoursRetrievedAt: VENUE_READ_AT["amnh-plan"] },
       { id: "subway", venueId: "amnh", name: "Subway entrance (Lower Level)", kind: "transit", levelOrFloor: "Lower Level", description: "The museum's connection to the 81 St-Museum of Natural History subway station.", connections: { transit: ["81 St-Museum of Natural History (B, C)"] } },
     ],
-    observations: [
-      eo("amnh", "cpw", "entrance", { requirement: "step_free", finding: "barrier", evidenceKind: "venue_statement", feature: "step_free", sourceId: "amnh-map", claim: "The museum's map lists the Central Park West (Floor 2) entrance as an exception to its wheelchair-accessible entrances.", excerpt: MAP_EXCEPT }),
-      eo("amnh", "subway", "entrance", { requirement: "step_free", finding: "barrier", evidenceKind: "venue_statement", feature: "step_free", sourceId: "amnh-map", claim: "The museum's map lists the Subway (Lower Level) entrance as an exception to its wheelchair-accessible entrances.", excerpt: MAP_EXCEPT }),
-      eo("amnh", "rose", "entrance", { requirement: "step_free", finding: "supported", evidenceKind: "venue_statement", feature: "step_free", sourceId: "amnh-map", claim: "The museum's map says all entrances are wheelchair accessible except two. The 81st Street / Rose Center entrance is not one of the two. The map does not describe this entrance itself.", excerpt: MAP_EXCEPT }),
+    facts: [
+      ef("amnh", "cpw", "step_free", { finding: "barrier", sourceId: "amnh-map", claim: "The museum's map lists the Central Park West (Floor 2) entrance as an exception to its wheelchair-accessible entrances.", excerpt: MAP_EXCEPT }),
+      ef("amnh", "subway", "step_free", { finding: "barrier", sourceId: "amnh-map", claim: "The museum's map lists the Subway (Lower Level) entrance as an exception to its wheelchair-accessible entrances.", excerpt: MAP_EXCEPT }),
+      ef("amnh", "rose", "step_free", { finding: "supported", sourceId: "amnh-map", claim: "The museum's map says all entrances are wheelchair accessible except two. The 81st Street / Rose Center entrance is not one of the two. The map does not describe this entrance itself.", excerpt: MAP_EXCEPT }),
     ],
-    osmCandidates: osmNodes.amnh.filter((n) => n.tags?.entrance && n.id !== 3269834163).map((n) => ({ id: n.id, lat: n.lat, lon: n.lon, tags: n.tags })),
     notes: ["Source files were read as search-result excerpts of the official AMNH PDFs. The museum's accessibility page itself returned HTTP 403.", "The museum documents the 81st Street / Rose Center entrance for use before 10 am and after 5 pm. Hours at other times are not documented in the sources read."],
   },
   "brooklyn-botanic-garden": {
-    venueId: "brooklyn-botanic-garden", label: "Brooklyn Botanic Garden",
+    label: "Brooklyn Botanic Garden",
     entrances: [
       { id: "washington", venueId: "brooklyn-botanic-garden", name: "Washington Avenue entrance", kind: "main", description: "Named in OpenStreetMap with entrance=main. The garden's page lists parking at the 990 Washington Avenue entrance.", location: osmLoc("brooklyn-botanic-garden", 5648727859) },
       { id: "flatbush", venueId: "brooklyn-botanic-garden", name: "Flatbush Avenue entrance", kind: "secondary", description: "Named on the garden's page as the site of an accessible single-user restroom. No source gives its coordinates." },
       { id: "admin", venueId: "brooklyn-botanic-garden", name: "Administration Building, 1000 Washington Avenue", kind: "other", description: "The garden says wheelchair users should leave through this building after hours. It does not describe it as a public entrance." },
     ],
-    observations: [
-      eo("brooklyn-botanic-garden", "washington", "entrance", { requirement: "step_free", finding: "supported", evidenceKind: "venue_statement", feature: "step_free", sourceId: "venue-bbg", claim: "The garden says visitors using wheelchairs can enter by any public entrance when it is open.", excerpt: "Visitors using wheelchairs can enter the Garden using any of the public entrances when the Garden is open." }),
-      eo("brooklyn-botanic-garden", "washington", "entrance", { requirement: "step_free", finding: "supported", evidenceKind: "static_facility", feature: "step_free", sourceId: "osm-entrances", claim: "OpenStreetMap contributors tag this entrance wheelchair=yes.", excerpt: "wheelchair=yes", retrievedAt: VENUE_READ_AT["osm-entrances"] }),
-      eo("brooklyn-botanic-garden", "flatbush", "entrance", { requirement: "step_free", finding: "supported", evidenceKind: "venue_statement", feature: "step_free", sourceId: "venue-bbg", claim: "The garden says visitors using wheelchairs can enter by any public entrance when it is open. It names the Flatbush Avenue entrance only for a restroom.", excerpt: "Visitors using wheelchairs can enter the Garden using any of the public entrances when the Garden is open." }),
-      eo("brooklyn-botanic-garden", "admin", "entrance", { requirement: "step_free", finding: "unknown", basis: "absence_of_report", evidenceKind: "venue_statement", feature: "connection", sourceId: "venue-bbg", claim: "The garden names this building as an after-hours exit for wheelchair users. It does not say whether visitors can enter here." }),
+    facts: [
+      ef("brooklyn-botanic-garden", "washington", "step_free", { finding: "supported", sourceId: "venue-bbg", claim: "The garden says visitors using wheelchairs can enter by any public entrance when it is open.", excerpt: "Visitors using wheelchairs can enter the Garden using any of the public entrances when the Garden is open." }),
+      ef("brooklyn-botanic-garden", "washington", "step_free", { finding: "supported", sourceId: "osm-entrances", retrievedAt: VENUE_READ_AT["osm-entrances"], claim: "OpenStreetMap contributors tag this entrance wheelchair=yes.", excerpt: "wheelchair=yes" }),
+      ef("brooklyn-botanic-garden", "flatbush", "step_free", { finding: "supported", sourceId: "venue-bbg", claim: "The garden says visitors using wheelchairs can enter by any public entrance when it is open. It names the Flatbush Avenue entrance only for a restroom.", excerpt: "Visitors using wheelchairs can enter the Garden using any of the public entrances when the Garden is open." }),
+      ef("brooklyn-botanic-garden", "admin", "approach", { finding: "unknown", sourceId: "venue-bbg", claim: "The garden names this building as an after-hours exit for wheelchair users. It does not say whether visitors can enter here." }),
     ],
-    osmCandidates: osmNodes["brooklyn-botanic-garden"].filter((n) => n.tags?.entrance && n.id !== 5648727859).map((n) => ({ id: n.id, lat: n.lat, lon: n.lon, tags: n.tags })),
     notes: ["The garden's page gives no opening hours, so hours are undocumented here.", "The page warns that some garden paths may be narrow, rough, uneven or steep."],
   },
   "queens-museum": {
-    venueId: "queens-museum", label: "Queens Museum",
+    label: "Queens Museum",
     entrances: [
       { id: "unspecified", venueId: "queens-museum", name: "Museum entrance (not described by the museum)", kind: "main", description: "The museum's accessibility page describes the building as a whole and names no entrance." },
     ],
-    observations: [
-      eo("queens-museum", "unspecified", "entrance", { requirement: "step_free", finding: "supported", evidenceKind: "venue_statement", feature: "step_free", scope: "building", sourceId: "venue-queens-museum", claim: "The Queens Museum says it is accessible to wheelchair and mobility-device users. The statement names no entrance.", excerpt: "The Museum is accessible to wheelchair and mobility-device users." }),
+    facts: [
+      ef("queens-museum", "unspecified", "step_free", { finding: "supported", scope: "building", sourceId: "venue-queens-museum", claim: "The Queens Museum says it is accessible to wheelchair and mobility-device users. The statement names no entrance.", excerpt: "The Museum is accessible to wheelchair and mobility-device users." }),
     ],
-    osmCandidates: osmNodes["queens-museum"].filter((n) => n.tags?.entrance).map((n) => ({ id: n.id, lat: n.lat, lon: n.lon, tags: n.tags })),
     notes: ["The page also says the museum is actively researching ways to improve its physical accessibility."],
   },
 };
+
+const ENTRANCES = Object.fromEntries(
+  Object.entries(RECORD_DEFS).map(([venue, def]) => {
+    const used = new Set([...def.facts.map((f) => f.sourceId), ...def.entrances.flatMap((e) => [e.hoursSourceId, e.location?.sourceId].filter(Boolean)), "osm"]);
+    return [venue, {
+      record: {
+        schemaVersion: "0.1", id: `accesschain.nyc.${venue}`, venue: { id: venue, label: def.label, city: "New York City", center: centerOf(venue) },
+        entrances: def.entrances, facts: def.facts, sources: SOURCES.filter((src) => used.has(src.id)),
+        generatedAt: new Date(Math.max(Date.parse(capturedAt), ...Object.values(VENUE_READ_AT).map((t) => Date.parse(t)))).toISOString(),
+        notes: def.notes,
+      },
+      osmCandidates: osmNodes[venue].filter((n) => n.tags?.entrance && !def.entrances.some((e) => e.location && e.location.lat === n.lat && e.location.lon === n.lon)).map((n) => ({ id: n.id, lat: n.lat, lon: n.lon, tags: n.tags })),
+    }];
+  }),
+);
 
 // ---------- Journey definitions ----------
 // Each leg is checked against GTFS. Transfers and walking carry no invented distance.
@@ -454,7 +469,7 @@ function build(def) {
 }
 
 const journeys = DEFS.map(build);
-const usedSources = new Set([...journeys.flatMap((x) => x.observations.map((o) => o.sourceId)), ...Object.values(ENTRANCES).flatMap((v) => v.observations.map((o) => o.sourceId)), ...Object.values(ENTRANCES).flatMap((v) => v.entrances.flatMap((e) => [e.hoursSourceId, e.location?.sourceId].filter(Boolean)))]);
+const usedSources = new Set([...journeys.flatMap((x) => x.observations.map((o) => o.sourceId)), ...Object.values(ENTRANCES).flatMap((v) => v.record.sources.map((x) => x.id))]);
 usedSources.add("osm");
 // The snapshot is as of the last input read, so every observation is dated at or before it.
 const snapshotAt = new Date(Math.max(Date.parse(capturedAt), ...Object.values(VENUE_READ_AT).map((t) => Date.parse(t)))).toISOString();
@@ -472,6 +487,11 @@ const outDir = path.join(here, "../public/data/fixtures", day);
 await mkdir(outDir, { recursive: true });
 await writeFile(path.join(outDir, "bundle.json"), `${JSON.stringify(bundle, null, 1)}\n`);
 const entrancesBundle = { schema: "accesschain.entrances/0", capturedAt: snapshotAt, venues: ENTRANCES };
+// Each venue's record is also published on its own, in the open entrance record format, for other agents and sites.
+const recordsDir = path.join(here, "../public/data/entrances");
+await mkdir(recordsDir, { recursive: true });
+for (const [venue, v] of Object.entries(ENTRANCES)) await writeFile(path.join(recordsDir, `${venue}.entrance-record.json`), `${JSON.stringify(v.record, null, 2)}\n`);
+await writeFile(path.join(recordsDir, "index.json"), `${JSON.stringify({ schema: "accesschain.entrance-record-index/0", schemaVersion: "0.1", note: "AccessChain Entrance Record is an open-source proposal, not an adopted standard.", generatedAt: snapshotAt, records: Object.entries(ENTRANCES).map(([venue, v]) => ({ venue, label: v.record.venue.label, url: `${venue}.entrance-record.json`, entrances: v.record.entrances.length, provenance: "saved" })) }, null, 2)}\n`);
 await writeFile(path.join(outDir, "entrances.json"), `${JSON.stringify(entrancesBundle, null, 1)}\n`);
 await writeFile(path.join(outDir, "capture.json"), `${JSON.stringify({
   schema: "accesschain.capture/0", capturedAt: snapshotAt, feedsCapturedAt: capturedAt, script: "apps/web/scripts/capture-fixtures.mjs",
