@@ -6,14 +6,15 @@ A task is marked complete only after its verification step passed. Each complete
   - Verified: `npm test -w @accesschain/web` (5 Node tests on the real runtime), `npx playwright test` (Chromium, runtime UI), official `conformance/check_site.mjs` PASS locally with `--local-site`.
 - [x] 2. Specification documents in `.kiro/specs/accesschain/` (all)
   - Verified: files exist and every later task references requirement IDs.
-- [ ] 3. Shared models and deterministic engine in `@accesschain/core` (R3, R18.2)
-  - [ ] 3.1 Zod schemas for requirement, segment, source, observation, journey, assessment
-  - [ ] 3.2 Freshness policy and evidence validation
-  - [ ] 3.3 Conflict detection and requirement evaluation
-  - [ ] 3.4 Segment and journey aggregation, preferences, recheck list, disclaimer
-  - [ ] 3.5 Alternative comparison and assessment diff
-  - [ ] 3.6 Wording lint test (no guarantee language) and determinism tests
-  - Verify: `npm test -w @accesschain/core` passes, `npm run typecheck`.
+- [x] 3. Shared models and deterministic engine in `@accesschain/core` (R3, R18.2)
+  - [x] 3.1 Zod schemas for requirement, segment, source, observation, journey, assessment
+  - [x] 3.2 Freshness policy and evidence validation
+  - [x] 3.3 Conflict detection and requirement evaluation
+  - [x] 3.4 Segment and journey aggregation, preferences, recheck list, disclaimer
+  - [x] 3.5 Alternative comparison and assessment diff
+  - [x] 3.6 Wording lint test (no guarantee language) and determinism tests
+  - Verified: 57 Vitest tests (rules, randomized invariants over 400 seeds, order independence, wording lint, diff, alternatives) and `tsc --noEmit` pass.
+  - Design change recorded: a current-status barrier (equipment_status, service_alert) supersedes design-level support instead of conflicting with it, and a newer reading from the same source and kind supersedes an older one.
 - [ ] 4. Design system, landing page, Ari and planner layout (R6, R7, R8, R15, R16, R17)
   - [ ] 4.1 Tokens, themes (light, dark, high contrast), typography, large-text setting
   - [ ] 4.2 App shell, header, mobile bottom navigation

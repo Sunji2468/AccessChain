@@ -73,12 +73,14 @@ For each segment `s` and each requirement `r` with `r.level = essential` where `
 2. Remove nothing silently. Classify each observation: `fresh` if `now - (observedAt ?? retrievedAt) <= maxAge(evidenceKind)`, else `stale`. `absence_of_report` observations never support. `user_report` authority never supports alone.
 3. Decide, in order:
    1. `walk` requirement `max_walk`: distance missing → `unverified/WALK_DISTANCE_UNKNOWN`; above limit → `barrier/WALK_EXCEEDS_LIMIT`; else supported by derived observation id `walk:<segment>`.
-   2. Fresh `barrier` and fresh `supported` (official or derived) from different sources → `conflicting/SOURCE_CONFLICT`.
-   3. Fresh `barrier` → `barrier/BARRIER_CONFIRMED`.
-   4. Fresh `supported` from official or derived source → `supported/SUPPORTED_BY_EVIDENCE`. Only user-reported → `unverified/USER_REPORT_ONLY`.
-   5. Any stale observation (no fresh usable) → `outdated/EVIDENCE_STALE` (age and limit in explanation).
-   6. Any `source_unavailable` → `unavailable/SOURCE_UNAVAILABLE`.
-   7. Only `absence_of_report` or `unknown` → `unverified/ABSENCE_NOT_PROOF` or `NO_EVIDENCE`.
+   2. Observations from the same source and evidence kind: only the newest reading counts, older ones are kept as `superseded` evidence.
+   3. Fresh `barrier` and fresh `supported` → `conflicting/SOURCE_CONFLICT`, except that a current-status barrier (`equipment_status`, `service_alert`) supersedes design-level support (`static_facility`, `schedule_attribute`, `venue_statement`): that is a `barrier`, because the access exists by design but is not available now.
+   4. Fresh `barrier` → `barrier/BARRIER_CONFIRMED`.
+   5. Fresh `supported` from official or derived source → `supported/SUPPORTED_BY_EVIDENCE`. Only user-reported → `unverified/USER_REPORT_ONLY`.
+   6. A stale barrier newer than all fresh support → `outdated/STALE_BARRIER_NEWER_THAN_SUPPORT`. Segment `requiredEvidence` kinds (for example `equipment_status`) must each have fresh positive evidence, else `unverified`, `outdated` or `unavailable`.
+   7. Any stale observation (no fresh usable) → `outdated/EVIDENCE_STALE` (age and limit in explanation).
+   8. Any `source_unavailable` → `unavailable/SOURCE_UNAVAILABLE`.
+   9. Only `absence_of_report` or `unknown` → `unverified/ABSENCE_NOT_PROOF` or `NO_EVIDENCE`.
 4. Segment condition = worst requirement condition by severity order `barrier > conflicting > outdated > unavailable > unverified > supported`. A segment with no applicable essential requirement is `supported` with reason `NO_ESSENTIAL_REQUIREMENT_APPLIES`.
 5. Journey condition = worst condition across essential segments by the same order. Non-essential segments are reported, not counted.
 6. Preferences use the same per-requirement logic but are collected in `preferences` and never change `status`.
