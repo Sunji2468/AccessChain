@@ -35,16 +35,17 @@ confirm, not carried over from memory. Unchecked items name exactly what is miss
 
 - [x] `.github/workflows/deploy.yml`: test, build, then deploy to GitHub Pages, with a secret scan gating the job
 - [x] Deployment guide — `docs/DEPLOYMENT.md`
-- [ ] **GitHub Pages enabled.** Requires repository Settings → Pages → Source → GitHub Actions. Needs repository
-      admin access this agent does not have. `https://sunji2468.github.io/AccessChain/` currently returns 404.
+- [x] GitHub Pages enabled and deployed: `https://sunji2468.github.io/AccessChain/` (commit `85aabdd`, all three workflow jobs green)
+- [x] Public route check: 53/53 — `docs/evidence/conformance/public-routes.txt`
 
 ## Official conformance
 
 - [x] Local run, production build at the repository root: PASS — `docs/evidence/conformance/local-production-build-root.txt`
 - [x] Local run, production build under a Pages-style sub-path (emulated): PASS — `docs/evidence/conformance/local-pages-emulation-subpath.txt`
 - [x] Custom 53-route deployment check (direct load + refresh for every route, under the sub-path) — `docs/evidence/conformance/local-pages-emulation-routes.txt`
-- [ ] **Public run with a real Otari key (P2) and over HTTPS (S2).** Blocked on GitHub Pages being enabled. Once
-      live: `CONFORMANCE_OTARI_API_KEY=<key> node conformance/check_site.mjs https://sunji2468.github.io/AccessChain/`
+- [x] Public run of the official check: PASS, including S2 (HTTPS) — `docs/evidence/conformance/public-check-site.txt`
+- [ ] **P2 with a real Otari key.** The public run had no key, so P2 is INFO. Run:
+      `CONFORMANCE_OTARI_API_KEY=<key> node conformance/check_site.mjs https://sunji2468.github.io/AccessChain/`
 
 ## Peer interoperability
 
@@ -65,9 +66,8 @@ confirm, not carried over from memory. Unchecked items name exactly what is miss
 
 ## Owner actions still required to close out the remaining items
 
-1. Enable GitHub Pages (Settings → Pages → Source → GitHub Actions), then push or re-run the `deploy` workflow.
-2. Once the site is live, run the public conformance check with a real `CONFORMANCE_OTARI_API_KEY` and record the
-   output in `docs/evidence/conformance/`.
-3. Host `peer-site/` on a second public HTTPS origin, run `check_partner.mjs` publicly in both directions, and
+1. Run the public conformance check with a real `CONFORMANCE_OTARI_API_KEY` and record the output in
+   `docs/evidence/conformance/`.
+2. Host `peer-site/` on a second public HTTPS origin, run `check_partner.mjs` publicly in both directions, and
    record the output in `docs/evidence/interoperability/`.
-4. Optional: a human manual screen-reader pass, to complement the automated axe/keyboard evidence.
+3. Optional: a human manual screen-reader pass, to complement the automated axe/keyboard evidence.

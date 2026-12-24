@@ -1,0 +1,327 @@
+{
+  "site": "https://sunji2468.github.io/AccessChain/",
+  "checkedAt": "2026-12-24T23:34:15.542Z",
+  "total": 53,
+  "passed": 53,
+  "failed": 0,
+  "results": [
+    {
+      "area": "files",
+      "name": "agent-manifest.json",
+      "ok": true,
+      "detail": "200 application/json ACAO=*"
+    },
+    {
+      "area": "files",
+      "name": "links.json",
+      "ok": true,
+      "detail": "200 application/json ACAO=*"
+    },
+    {
+      "area": "files",
+      "name": "accesschain_journey.network.json",
+      "ok": true,
+      "detail": "200 application/json ACAO=*"
+    },
+    {
+      "area": "files",
+      "name": "accesschain_journey.hocon",
+      "ok": true,
+      "detail": "200 application/octet-stream"
+    },
+    {
+      "area": "files",
+      "name": "agent-mcp.json",
+      "ok": true,
+      "detail": "200 application/json ACAO=*"
+    },
+    {
+      "area": "files",
+      "name": ".well-known/nsdeploy.json",
+      "ok": true,
+      "detail": "200 application/json ACAO=*"
+    },
+    {
+      "area": "files",
+      "name": ".well-known/nsdeploy-agent.json",
+      "ok": true,
+      "detail": "200 application/json ACAO=*"
+    },
+    {
+      "area": "files",
+      "name": "bridge/action-bridge.html",
+      "ok": true,
+      "detail": "200 text/html"
+    },
+    {
+      "area": "files",
+      "name": "bridge/agent-manifest.json",
+      "ok": true,
+      "detail": "200 application/json"
+    },
+    {
+      "area": "files",
+      "name": "runtime/index.js",
+      "ok": true,
+      "detail": "200 application/javascript"
+    },
+    {
+      "area": "files",
+      "name": "runtime/engine.js",
+      "ok": true,
+      "detail": "200 application/javascript"
+    },
+    {
+      "area": "files",
+      "name": "site-actions.js",
+      "ok": true,
+      "detail": "200 application/javascript"
+    },
+    {
+      "area": "files",
+      "name": "data/coverage.json",
+      "ok": true,
+      "detail": "200 application/json"
+    },
+    {
+      "area": "files",
+      "name": "data/fixtures/latest.json",
+      "ok": true,
+      "detail": "200 application/json"
+    },
+    {
+      "area": "files",
+      "name": "accessbench.json",
+      "ok": true,
+      "detail": "200 application/json"
+    },
+    {
+      "area": "files",
+      "name": "photos/hero.jpg",
+      "ok": true,
+      "detail": "200 image/jpeg"
+    },
+    {
+      "area": "files",
+      "name": "site is served over https",
+      "ok": true,
+      "detail": "https"
+    },
+    {
+      "area": "files",
+      "name": "manifest points at a network file that loads",
+      "ok": true,
+      "detail": "accesschain_journey -> ./accesschain_journey.network.json"
+    },
+    {
+      "area": "routes",
+      "name": "direct /",
+      "ok": true,
+      "detail": "HTTP 200, h1 \"A better way to get there.\""
+    },
+    {
+      "area": "routes",
+      "name": "refresh /",
+      "ok": true,
+      "detail": "HTTP 200, h1 \"A better way to get there.\""
+    },
+    {
+      "area": "routes",
+      "name": "direct /explore",
+      "ok": true,
+      "detail": "HTTP 404, h1 \"Explore places\""
+    },
+    {
+      "area": "routes",
+      "name": "refresh /explore",
+      "ok": true,
+      "detail": "HTTP 404, h1 \"Explore places\""
+    },
+    {
+      "area": "routes",
+      "name": "direct /explore?venue=amnh",
+      "ok": true,
+      "detail": "HTTP 404, h1 \"Explore places\""
+    },
+    {
+      "area": "routes",
+      "name": "refresh /explore?venue=amnh",
+      "ok": true,
+      "detail": "HTTP 404, h1 \"Explore places\""
+    },
+    {
+      "area": "routes",
+      "name": "direct /plan",
+      "ok": true,
+      "detail": "HTTP 404, h1 \"Plan your journey\""
+    },
+    {
+      "area": "routes",
+      "name": "refresh /plan",
+      "ok": true,
+      "detail": "HTTP 404, h1 \"Plan your journey\""
+    },
+    {
+      "area": "routes",
+      "name": "direct /preferences",
+      "ok": true,
+      "detail": "HTTP 404, h1 \"Accessibility needs\""
+    },
+    {
+      "area": "routes",
+      "name": "refresh /preferences",
+      "ok": true,
+      "detail": "HTTP 404, h1 \"Accessibility needs\""
+    },
+    {
+      "area": "routes",
+      "name": "direct /journeys",
+      "ok": true,
+      "detail": "HTTP 404, h1 \"My journeys\""
+    },
+    {
+      "area": "routes",
+      "name": "refresh /journeys",
+      "ok": true,
+      "detail": "HTTP 404, h1 \"My journeys\""
+    },
+    {
+      "area": "routes",
+      "name": "direct /saved",
+      "ok": true,
+      "detail": "HTTP 404, h1 \"Saved destinations\""
+    },
+    {
+      "area": "routes",
+      "name": "refresh /saved",
+      "ok": true,
+      "detail": "HTTP 404, h1 \"Saved destinations\""
+    },
+    {
+      "area": "routes",
+      "name": "direct /settings",
+      "ok": true,
+      "detail": "HTTP 404, h1 \"Display, motion and Ari\""
+    },
+    {
+      "area": "routes",
+      "name": "refresh /settings",
+      "ok": true,
+      "detail": "HTTP 404, h1 \"Display, motion and Ari\""
+    },
+    {
+      "area": "routes",
+      "name": "direct /developers",
+      "ok": true,
+      "detail": "HTTP 404, h1 \"Agent network and developer tools\""
+    },
+    {
+      "area": "routes",
+      "name": "refresh /developers",
+      "ok": true,
+      "detail": "HTTP 404, h1 \"Agent network and developer tools\""
+    },
+    {
+      "area": "routes",
+      "name": "direct /home",
+      "ok": true,
+      "detail": "HTTP 404, h1 \"Where to next?\""
+    },
+    {
+      "area": "routes",
+      "name": "refresh /home",
+      "ok": true,
+      "detail": "HTTP 404, h1 \"Where to next?\""
+    },
+    {
+      "area": "routes",
+      "name": "direct /entrances/amnh/rose",
+      "ok": true,
+      "detail": "HTTP 404, h1 \"81st Street / Rose Center entrance\""
+    },
+    {
+      "area": "routes",
+      "name": "refresh /entrances/amnh/rose",
+      "ok": true,
+      "detail": "HTTP 404, h1 \"81st Street / Rose Center entrance\""
+    },
+    {
+      "area": "routes",
+      "name": "direct /entrances/brooklyn-botanic-garden/unspecified",
+      "ok": true,
+      "detail": "HTTP 404, h1 \"Entrance not found\""
+    },
+    {
+      "area": "routes",
+      "name": "refresh /entrances/brooklyn-botanic-garden/unspecified",
+      "ok": true,
+      "detail": "HTTP 404, h1 \"Entrance not found\""
+    },
+    {
+      "area": "routes",
+      "name": "direct /journey/current",
+      "ok": true,
+      "detail": "HTTP 404, h1 \"This journey cannot be assessed yet\""
+    },
+    {
+      "area": "routes",
+      "name": "refresh /journey/current",
+      "ok": true,
+      "detail": "HTTP 404, h1 \"This journey cannot be assessed yet\""
+    },
+    {
+      "area": "routes",
+      "name": "direct /journey/current/evidence",
+      "ok": true,
+      "detail": "HTTP 404, h1 \"Evidence Explorer\""
+    },
+    {
+      "area": "routes",
+      "name": "refresh /journey/current/evidence",
+      "ok": true,
+      "detail": "HTTP 404, h1 \"Evidence Explorer\""
+    },
+    {
+      "area": "routes",
+      "name": "direct /this-page-does-not-exist",
+      "ok": true,
+      "detail": "HTTP 404, h1 \"Page not found\""
+    },
+    {
+      "area": "routes",
+      "name": "refresh /this-page-does-not-exist",
+      "ok": true,
+      "detail": "HTTP 404, h1 \"Page not found\""
+    },
+    {
+      "area": "navigation",
+      "name": "header link Explore",
+      "ok": true,
+      "detail": "/AccessChain/explore"
+    },
+    {
+      "area": "navigation",
+      "name": "header link My journeys",
+      "ok": true,
+      "detail": "/AccessChain/journeys"
+    },
+    {
+      "area": "navigation",
+      "name": "header link Saved",
+      "ok": true,
+      "detail": "/AccessChain/saved"
+    },
+    {
+      "area": "navigation",
+      "name": "browser Back returns to the previous page",
+      "ok": true,
+      "detail": "/AccessChain/journeys"
+    },
+    {
+      "area": "runtime",
+      "name": "the official runtime loads from the site's path and the agent network answers (demonstration mode, no key)",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
