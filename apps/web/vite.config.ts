@@ -8,6 +8,8 @@ const coreSource = fileURLToPath(new URL("../../packages/core/src/index.ts", imp
 const corsPaths = /^\/(agent-manifest\.json|links\.json|agent-mcp\.json|[a-z0-9_]+\.network\.json|\.well-known\/.*)$/;
 
 export default defineConfig({
+  // Set VITE_BASE=/repo-name/ when the site is served from a sub-path, such as GitHub Pages.
+  base: process.env["VITE_BASE"] ?? "/",
   plugins: [
     react(),
     {
