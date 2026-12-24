@@ -1,0 +1,1839 @@
+{
+  "benchmark": "AccessBench",
+  "cases": 107,
+  "passed": 107,
+  "failed": 0,
+  "engine": "@accesschain/core deterministic engine",
+  "results": [
+    {
+      "id": "entrance-none-none-none",
+      "group": "entrance-evidence",
+      "description": "One entrance with no entrance evidence, no approach evidence and no hours.",
+      "rule": [
+        "R4"
+      ],
+      "expected": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "actual": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-none-none-covers",
+      "group": "entrance-evidence",
+      "description": "One entrance with no entrance evidence, no approach evidence and complete hours that cover the arrival.",
+      "rule": [
+        "R4"
+      ],
+      "expected": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "actual": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-none-none-closed-complete",
+      "group": "entrance-evidence",
+      "description": "One entrance with no entrance evidence, no approach evidence and complete hours that exclude the arrival time.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-none-none-closed-partial",
+      "group": "entrance-evidence",
+      "description": "One entrance with no entrance evidence, no approach evidence and partial hours that do not mention the arrival time.",
+      "rule": [
+        "R4"
+      ],
+      "expected": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "actual": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-none-none-other-day-complete",
+      "group": "entrance-evidence",
+      "description": "One entrance with no entrance evidence, no approach evidence and complete hours for other days only.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-none-none-other-day-partial",
+      "group": "entrance-evidence",
+      "description": "One entrance with no entrance evidence, no approach evidence and partial hours for other days only.",
+      "rule": [
+        "R4"
+      ],
+      "expected": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "actual": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-none-positive-none",
+      "group": "entrance-evidence",
+      "description": "One entrance with no entrance evidence, a documented step-free approach and no hours.",
+      "rule": [
+        "R4"
+      ],
+      "expected": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "actual": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-none-positive-covers",
+      "group": "entrance-evidence",
+      "description": "One entrance with no entrance evidence, a documented step-free approach and complete hours that cover the arrival.",
+      "rule": [
+        "R4"
+      ],
+      "expected": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "actual": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-none-positive-closed-complete",
+      "group": "entrance-evidence",
+      "description": "One entrance with no entrance evidence, a documented step-free approach and complete hours that exclude the arrival time.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-none-positive-closed-partial",
+      "group": "entrance-evidence",
+      "description": "One entrance with no entrance evidence, a documented step-free approach and partial hours that do not mention the arrival time.",
+      "rule": [
+        "R4"
+      ],
+      "expected": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "actual": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-none-positive-other-day-complete",
+      "group": "entrance-evidence",
+      "description": "One entrance with no entrance evidence, a documented step-free approach and complete hours for other days only.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-none-positive-other-day-partial",
+      "group": "entrance-evidence",
+      "description": "One entrance with no entrance evidence, a documented step-free approach and partial hours for other days only.",
+      "rule": [
+        "R4"
+      ],
+      "expected": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "actual": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-none-barrier-none",
+      "group": "entrance-evidence",
+      "description": "One entrance with no entrance evidence, a documented barrier on the approach and no hours.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-none-barrier-covers",
+      "group": "entrance-evidence",
+      "description": "One entrance with no entrance evidence, a documented barrier on the approach and complete hours that cover the arrival.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-none-barrier-closed-complete",
+      "group": "entrance-evidence",
+      "description": "One entrance with no entrance evidence, a documented barrier on the approach and complete hours that exclude the arrival time.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-none-barrier-closed-partial",
+      "group": "entrance-evidence",
+      "description": "One entrance with no entrance evidence, a documented barrier on the approach and partial hours that do not mention the arrival time.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-none-barrier-other-day-complete",
+      "group": "entrance-evidence",
+      "description": "One entrance with no entrance evidence, a documented barrier on the approach and complete hours for other days only.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-none-barrier-other-day-partial",
+      "group": "entrance-evidence",
+      "description": "One entrance with no entrance evidence, a documented barrier on the approach and partial hours for other days only.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-positive-none-none",
+      "group": "entrance-evidence",
+      "description": "One entrance with entrance-level support, no approach evidence and no hours.",
+      "rule": [
+        "R4"
+      ],
+      "expected": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "actual": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-positive-none-covers",
+      "group": "entrance-evidence",
+      "description": "One entrance with entrance-level support, no approach evidence and complete hours that cover the arrival.",
+      "rule": [
+        "R4"
+      ],
+      "expected": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "actual": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-positive-none-closed-complete",
+      "group": "entrance-evidence",
+      "description": "One entrance with entrance-level support, no approach evidence and complete hours that exclude the arrival time.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-positive-none-closed-partial",
+      "group": "entrance-evidence",
+      "description": "One entrance with entrance-level support, no approach evidence and partial hours that do not mention the arrival time.",
+      "rule": [
+        "R4"
+      ],
+      "expected": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "actual": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-positive-none-other-day-complete",
+      "group": "entrance-evidence",
+      "description": "One entrance with entrance-level support, no approach evidence and complete hours for other days only.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-positive-none-other-day-partial",
+      "group": "entrance-evidence",
+      "description": "One entrance with entrance-level support, no approach evidence and partial hours for other days only.",
+      "rule": [
+        "R4"
+      ],
+      "expected": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "actual": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-positive-positive-none",
+      "group": "entrance-evidence",
+      "description": "One entrance with entrance-level support, a documented step-free approach and no hours.",
+      "rule": [
+        "R4"
+      ],
+      "expected": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "actual": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-positive-positive-covers",
+      "group": "entrance-evidence",
+      "description": "One entrance with entrance-level support, a documented step-free approach and complete hours that cover the arrival.",
+      "rule": [
+        "R2"
+      ],
+      "expected": {
+        "condition": "supported",
+        "status": "supported"
+      },
+      "actual": {
+        "condition": "supported",
+        "status": "supported"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-positive-positive-closed-complete",
+      "group": "entrance-evidence",
+      "description": "One entrance with entrance-level support, a documented step-free approach and complete hours that exclude the arrival time.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-positive-positive-closed-partial",
+      "group": "entrance-evidence",
+      "description": "One entrance with entrance-level support, a documented step-free approach and partial hours that do not mention the arrival time.",
+      "rule": [
+        "R4"
+      ],
+      "expected": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "actual": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-positive-positive-other-day-complete",
+      "group": "entrance-evidence",
+      "description": "One entrance with entrance-level support, a documented step-free approach and complete hours for other days only.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-positive-positive-other-day-partial",
+      "group": "entrance-evidence",
+      "description": "One entrance with entrance-level support, a documented step-free approach and partial hours for other days only.",
+      "rule": [
+        "R4"
+      ],
+      "expected": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "actual": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-positive-barrier-none",
+      "group": "entrance-evidence",
+      "description": "One entrance with entrance-level support, a documented barrier on the approach and no hours.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-positive-barrier-covers",
+      "group": "entrance-evidence",
+      "description": "One entrance with entrance-level support, a documented barrier on the approach and complete hours that cover the arrival.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-positive-barrier-closed-complete",
+      "group": "entrance-evidence",
+      "description": "One entrance with entrance-level support, a documented barrier on the approach and complete hours that exclude the arrival time.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-positive-barrier-closed-partial",
+      "group": "entrance-evidence",
+      "description": "One entrance with entrance-level support, a documented barrier on the approach and partial hours that do not mention the arrival time.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-positive-barrier-other-day-complete",
+      "group": "entrance-evidence",
+      "description": "One entrance with entrance-level support, a documented barrier on the approach and complete hours for other days only.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-positive-barrier-other-day-partial",
+      "group": "entrance-evidence",
+      "description": "One entrance with entrance-level support, a documented barrier on the approach and partial hours for other days only.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-barrier-none-none",
+      "group": "entrance-evidence",
+      "description": "One entrance with an entrance-level barrier, no approach evidence and no hours.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-barrier-none-covers",
+      "group": "entrance-evidence",
+      "description": "One entrance with an entrance-level barrier, no approach evidence and complete hours that cover the arrival.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-barrier-none-closed-complete",
+      "group": "entrance-evidence",
+      "description": "One entrance with an entrance-level barrier, no approach evidence and complete hours that exclude the arrival time.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-barrier-none-closed-partial",
+      "group": "entrance-evidence",
+      "description": "One entrance with an entrance-level barrier, no approach evidence and partial hours that do not mention the arrival time.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-barrier-none-other-day-complete",
+      "group": "entrance-evidence",
+      "description": "One entrance with an entrance-level barrier, no approach evidence and complete hours for other days only.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-barrier-none-other-day-partial",
+      "group": "entrance-evidence",
+      "description": "One entrance with an entrance-level barrier, no approach evidence and partial hours for other days only.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-barrier-positive-none",
+      "group": "entrance-evidence",
+      "description": "One entrance with an entrance-level barrier, a documented step-free approach and no hours.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-barrier-positive-covers",
+      "group": "entrance-evidence",
+      "description": "One entrance with an entrance-level barrier, a documented step-free approach and complete hours that cover the arrival.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-barrier-positive-closed-complete",
+      "group": "entrance-evidence",
+      "description": "One entrance with an entrance-level barrier, a documented step-free approach and complete hours that exclude the arrival time.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-barrier-positive-closed-partial",
+      "group": "entrance-evidence",
+      "description": "One entrance with an entrance-level barrier, a documented step-free approach and partial hours that do not mention the arrival time.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-barrier-positive-other-day-complete",
+      "group": "entrance-evidence",
+      "description": "One entrance with an entrance-level barrier, a documented step-free approach and complete hours for other days only.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-barrier-positive-other-day-partial",
+      "group": "entrance-evidence",
+      "description": "One entrance with an entrance-level barrier, a documented step-free approach and partial hours for other days only.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-barrier-barrier-none",
+      "group": "entrance-evidence",
+      "description": "One entrance with an entrance-level barrier, a documented barrier on the approach and no hours.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-barrier-barrier-covers",
+      "group": "entrance-evidence",
+      "description": "One entrance with an entrance-level barrier, a documented barrier on the approach and complete hours that cover the arrival.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-barrier-barrier-closed-complete",
+      "group": "entrance-evidence",
+      "description": "One entrance with an entrance-level barrier, a documented barrier on the approach and complete hours that exclude the arrival time.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-barrier-barrier-closed-partial",
+      "group": "entrance-evidence",
+      "description": "One entrance with an entrance-level barrier, a documented barrier on the approach and partial hours that do not mention the arrival time.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-barrier-barrier-other-day-complete",
+      "group": "entrance-evidence",
+      "description": "One entrance with an entrance-level barrier, a documented barrier on the approach and complete hours for other days only.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-barrier-barrier-other-day-partial",
+      "group": "entrance-evidence",
+      "description": "One entrance with an entrance-level barrier, a documented barrier on the approach and partial hours for other days only.",
+      "rule": [
+        "R1"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-building-none-none",
+      "group": "entrance-evidence",
+      "description": "One entrance with only a statement about the whole building, no approach evidence and no hours.",
+      "rule": [
+        "R3",
+        "R4"
+      ],
+      "expected": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "actual": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-building-none-covers",
+      "group": "entrance-evidence",
+      "description": "One entrance with only a statement about the whole building, no approach evidence and complete hours that cover the arrival.",
+      "rule": [
+        "R3",
+        "R4"
+      ],
+      "expected": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "actual": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-building-none-closed-complete",
+      "group": "entrance-evidence",
+      "description": "One entrance with only a statement about the whole building, no approach evidence and complete hours that exclude the arrival time.",
+      "rule": [
+        "R1",
+        "R3"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-building-none-closed-partial",
+      "group": "entrance-evidence",
+      "description": "One entrance with only a statement about the whole building, no approach evidence and partial hours that do not mention the arrival time.",
+      "rule": [
+        "R3",
+        "R4"
+      ],
+      "expected": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "actual": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-building-none-other-day-complete",
+      "group": "entrance-evidence",
+      "description": "One entrance with only a statement about the whole building, no approach evidence and complete hours for other days only.",
+      "rule": [
+        "R1",
+        "R3"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-building-none-other-day-partial",
+      "group": "entrance-evidence",
+      "description": "One entrance with only a statement about the whole building, no approach evidence and partial hours for other days only.",
+      "rule": [
+        "R3",
+        "R4"
+      ],
+      "expected": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "actual": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-building-positive-none",
+      "group": "entrance-evidence",
+      "description": "One entrance with only a statement about the whole building, a documented step-free approach and no hours.",
+      "rule": [
+        "R3",
+        "R4"
+      ],
+      "expected": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "actual": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-building-positive-covers",
+      "group": "entrance-evidence",
+      "description": "One entrance with only a statement about the whole building, a documented step-free approach and complete hours that cover the arrival.",
+      "rule": [
+        "R3",
+        "R4"
+      ],
+      "expected": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "actual": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-building-positive-closed-complete",
+      "group": "entrance-evidence",
+      "description": "One entrance with only a statement about the whole building, a documented step-free approach and complete hours that exclude the arrival time.",
+      "rule": [
+        "R1",
+        "R3"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-building-positive-closed-partial",
+      "group": "entrance-evidence",
+      "description": "One entrance with only a statement about the whole building, a documented step-free approach and partial hours that do not mention the arrival time.",
+      "rule": [
+        "R3",
+        "R4"
+      ],
+      "expected": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "actual": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-building-positive-other-day-complete",
+      "group": "entrance-evidence",
+      "description": "One entrance with only a statement about the whole building, a documented step-free approach and complete hours for other days only.",
+      "rule": [
+        "R1",
+        "R3"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-building-positive-other-day-partial",
+      "group": "entrance-evidence",
+      "description": "One entrance with only a statement about the whole building, a documented step-free approach and partial hours for other days only.",
+      "rule": [
+        "R3",
+        "R4"
+      ],
+      "expected": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "actual": {
+        "condition": "unverified",
+        "status": "candidate"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-building-barrier-none",
+      "group": "entrance-evidence",
+      "description": "One entrance with only a statement about the whole building, a documented barrier on the approach and no hours.",
+      "rule": [
+        "R1",
+        "R3"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-building-barrier-covers",
+      "group": "entrance-evidence",
+      "description": "One entrance with only a statement about the whole building, a documented barrier on the approach and complete hours that cover the arrival.",
+      "rule": [
+        "R1",
+        "R3"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-building-barrier-closed-complete",
+      "group": "entrance-evidence",
+      "description": "One entrance with only a statement about the whole building, a documented barrier on the approach and complete hours that exclude the arrival time.",
+      "rule": [
+        "R1",
+        "R3"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-building-barrier-closed-partial",
+      "group": "entrance-evidence",
+      "description": "One entrance with only a statement about the whole building, a documented barrier on the approach and partial hours that do not mention the arrival time.",
+      "rule": [
+        "R1",
+        "R3"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-building-barrier-other-day-complete",
+      "group": "entrance-evidence",
+      "description": "One entrance with only a statement about the whole building, a documented barrier on the approach and complete hours for other days only.",
+      "rule": [
+        "R1",
+        "R3"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "entrance-building-barrier-other-day-partial",
+      "group": "entrance-evidence",
+      "description": "One entrance with only a statement about the whole building, a documented barrier on the approach and partial hours for other days only.",
+      "rule": [
+        "R1",
+        "R3"
+      ],
+      "expected": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "actual": {
+        "condition": "barrier",
+        "status": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "choice-main-barrier-alt-unknown",
+      "group": "entrance-choice",
+      "description": "The main entrance has a documented barrier. The alternative has no evidence.",
+      "rule": [
+        "R1",
+        "R2",
+        "R4"
+      ],
+      "expected": {
+        "status": "candidate",
+        "recommended": "alt"
+      },
+      "actual": {
+        "status": "candidate",
+        "recommended": "alt"
+      },
+      "pass": true
+    },
+    {
+      "id": "choice-main-barrier-alt-barrier",
+      "group": "entrance-choice",
+      "description": "The main entrance has a documented barrier. The alternative has a documented barrier.",
+      "rule": [
+        "R1",
+        "R2",
+        "R4"
+      ],
+      "expected": {
+        "status": "none",
+        "recommended": null
+      },
+      "actual": {
+        "status": "none",
+        "recommended": null
+      },
+      "pass": true
+    },
+    {
+      "id": "choice-main-barrier-alt-partial",
+      "group": "entrance-choice",
+      "description": "The main entrance has a documented barrier. The alternative has entrance support but nothing on the approach or hours.",
+      "rule": [
+        "R1",
+        "R2",
+        "R4"
+      ],
+      "expected": {
+        "status": "candidate",
+        "recommended": "alt"
+      },
+      "actual": {
+        "status": "candidate",
+        "recommended": "alt"
+      },
+      "pass": true
+    },
+    {
+      "id": "choice-main-barrier-alt-supported",
+      "group": "entrance-choice",
+      "description": "The main entrance has a documented barrier. The alternative has full support.",
+      "rule": [
+        "R1",
+        "R2",
+        "R4"
+      ],
+      "expected": {
+        "status": "supported",
+        "recommended": "alt"
+      },
+      "actual": {
+        "status": "supported",
+        "recommended": "alt"
+      },
+      "pass": true
+    },
+    {
+      "id": "choice-main-unknown-alt-barrier",
+      "group": "entrance-choice",
+      "description": "The main entrance has no evidence. The alternative has a documented barrier.",
+      "rule": [
+        "R1",
+        "R2",
+        "R4"
+      ],
+      "expected": {
+        "status": "candidate",
+        "recommended": "main"
+      },
+      "actual": {
+        "status": "candidate",
+        "recommended": "main"
+      },
+      "pass": true
+    },
+    {
+      "id": "choice-main-unknown-alt-partial",
+      "group": "entrance-choice",
+      "description": "The main entrance has no evidence. The alternative has entrance support but nothing on the approach or hours.",
+      "rule": [
+        "R1",
+        "R2",
+        "R4"
+      ],
+      "expected": {
+        "status": "candidate",
+        "recommended": "alt"
+      },
+      "actual": {
+        "status": "candidate",
+        "recommended": "alt"
+      },
+      "pass": true
+    },
+    {
+      "id": "choice-main-unknown-alt-supported",
+      "group": "entrance-choice",
+      "description": "The main entrance has no evidence. The alternative has full support.",
+      "rule": [
+        "R1",
+        "R2",
+        "R4"
+      ],
+      "expected": {
+        "status": "supported",
+        "recommended": "alt"
+      },
+      "actual": {
+        "status": "supported",
+        "recommended": "alt"
+      },
+      "pass": true
+    },
+    {
+      "id": "choice-main-partial-alt-barrier",
+      "group": "entrance-choice",
+      "description": "The main entrance has entrance support but nothing on the approach or hours. The alternative has a documented barrier.",
+      "rule": [
+        "R1",
+        "R2",
+        "R4"
+      ],
+      "expected": {
+        "status": "candidate",
+        "recommended": "main"
+      },
+      "actual": {
+        "status": "candidate",
+        "recommended": "main"
+      },
+      "pass": true
+    },
+    {
+      "id": "choice-main-partial-alt-unknown",
+      "group": "entrance-choice",
+      "description": "The main entrance has entrance support but nothing on the approach or hours. The alternative has no evidence.",
+      "rule": [
+        "R1",
+        "R2",
+        "R4"
+      ],
+      "expected": {
+        "status": "candidate",
+        "recommended": "main"
+      },
+      "actual": {
+        "status": "candidate",
+        "recommended": "main"
+      },
+      "pass": true
+    },
+    {
+      "id": "choice-main-partial-alt-supported",
+      "group": "entrance-choice",
+      "description": "The main entrance has entrance support but nothing on the approach or hours. The alternative has full support.",
+      "rule": [
+        "R1",
+        "R2",
+        "R4"
+      ],
+      "expected": {
+        "status": "supported",
+        "recommended": "alt"
+      },
+      "actual": {
+        "status": "supported",
+        "recommended": "alt"
+      },
+      "pass": true
+    },
+    {
+      "id": "choice-main-supported-alt-barrier",
+      "group": "entrance-choice",
+      "description": "The main entrance has full support. The alternative has a documented barrier.",
+      "rule": [
+        "R1",
+        "R2",
+        "R4"
+      ],
+      "expected": {
+        "status": "supported",
+        "recommended": "main"
+      },
+      "actual": {
+        "status": "supported",
+        "recommended": "main"
+      },
+      "pass": true
+    },
+    {
+      "id": "choice-main-supported-alt-unknown",
+      "group": "entrance-choice",
+      "description": "The main entrance has full support. The alternative has no evidence.",
+      "rule": [
+        "R1",
+        "R2",
+        "R4"
+      ],
+      "expected": {
+        "status": "supported",
+        "recommended": "main"
+      },
+      "actual": {
+        "status": "supported",
+        "recommended": "main"
+      },
+      "pass": true
+    },
+    {
+      "id": "choice-main-supported-alt-partial",
+      "group": "entrance-choice",
+      "description": "The main entrance has full support. The alternative has entrance support but nothing on the approach or hours.",
+      "rule": [
+        "R1",
+        "R2",
+        "R4"
+      ],
+      "expected": {
+        "status": "supported",
+        "recommended": "main"
+      },
+      "actual": {
+        "status": "supported",
+        "recommended": "main"
+      },
+      "pass": true
+    },
+    {
+      "id": "journey-full-step",
+      "group": "journey",
+      "description": "Every part has fresh support for a step-free need.",
+      "rule": [
+        "R2"
+      ],
+      "expected": {
+        "condition": "supported"
+      },
+      "actual": {
+        "condition": "supported"
+      },
+      "pass": true
+    },
+    {
+      "id": "journey-full-both",
+      "group": "journey",
+      "description": "Every part has fresh support for step-free and wheelchair-vehicle needs.",
+      "rule": [
+        "R2"
+      ],
+      "expected": {
+        "condition": "supported"
+      },
+      "actual": {
+        "condition": "supported"
+      },
+      "pass": true
+    },
+    {
+      "id": "journey-missing-dep-step_free",
+      "group": "journey",
+      "description": "Both needs apply. The only evidence for step_free at \"dep\" (venue_statement) is missing.",
+      "rule": [
+        "R4"
+      ],
+      "expected": {
+        "condition": "unverified"
+      },
+      "actual": {
+        "condition": "unverified"
+      },
+      "pass": true
+    },
+    {
+      "id": "journey-missing-entry-step_free",
+      "group": "journey",
+      "description": "Both needs apply. The only evidence for step_free at \"entry\" (equipment_status) is missing.",
+      "rule": [
+        "R4"
+      ],
+      "expected": {
+        "condition": "unverified"
+      },
+      "actual": {
+        "condition": "unverified"
+      },
+      "pass": true
+    },
+    {
+      "id": "journey-missing-board-step_free",
+      "group": "journey",
+      "description": "Both needs apply. The only evidence for step_free at \"board\" (schedule_attribute) is missing.",
+      "rule": [
+        "R4"
+      ],
+      "expected": {
+        "condition": "unverified"
+      },
+      "actual": {
+        "condition": "unverified"
+      },
+      "pass": true
+    },
+    {
+      "id": "journey-missing-board-wheelchair_vehicle",
+      "group": "journey",
+      "description": "Both needs apply. The only evidence for wheelchair_vehicle at \"board\" (schedule_attribute) is missing.",
+      "rule": [
+        "R4"
+      ],
+      "expected": {
+        "condition": "unverified"
+      },
+      "actual": {
+        "condition": "unverified"
+      },
+      "pass": true
+    },
+    {
+      "id": "journey-missing-ride-wheelchair_vehicle",
+      "group": "journey",
+      "description": "Both needs apply. The only evidence for wheelchair_vehicle at \"ride\" (schedule_attribute) is missing.",
+      "rule": [
+        "R4"
+      ],
+      "expected": {
+        "condition": "unverified"
+      },
+      "actual": {
+        "condition": "unverified"
+      },
+      "pass": true
+    },
+    {
+      "id": "journey-missing-dest-step_free",
+      "group": "journey",
+      "description": "Both needs apply. The only evidence for step_free at \"dest\" (venue_statement) is missing.",
+      "rule": [
+        "R4"
+      ],
+      "expected": {
+        "condition": "unverified"
+      },
+      "actual": {
+        "condition": "unverified"
+      },
+      "pass": true
+    },
+    {
+      "id": "journey-unneeded-missing-board",
+      "group": "journey",
+      "description": "Only step-free is essential. The wheelchair-vehicle evidence at \"board\" is missing.",
+      "rule": [
+        "R5",
+        "R6"
+      ],
+      "expected": {
+        "condition": "supported"
+      },
+      "actual": {
+        "condition": "supported"
+      },
+      "pass": true
+    },
+    {
+      "id": "journey-unneeded-barrier-board",
+      "group": "journey",
+      "description": "Only step-free is essential. A barrier is documented for wheelchair vehicles at \"board\".",
+      "rule": [
+        "R5",
+        "R6"
+      ],
+      "expected": {
+        "condition": "supported"
+      },
+      "actual": {
+        "condition": "supported"
+      },
+      "pass": true
+    },
+    {
+      "id": "journey-unneeded-missing-ride",
+      "group": "journey",
+      "description": "Only step-free is essential. The wheelchair-vehicle evidence at \"ride\" is missing.",
+      "rule": [
+        "R5",
+        "R6"
+      ],
+      "expected": {
+        "condition": "supported"
+      },
+      "actual": {
+        "condition": "supported"
+      },
+      "pass": true
+    },
+    {
+      "id": "journey-unneeded-barrier-ride",
+      "group": "journey",
+      "description": "Only step-free is essential. A barrier is documented for wheelchair vehicles at \"ride\".",
+      "rule": [
+        "R5",
+        "R6"
+      ],
+      "expected": {
+        "condition": "supported"
+      },
+      "actual": {
+        "condition": "supported"
+      },
+      "pass": true
+    },
+    {
+      "id": "journey-barrier-dep-step_free",
+      "group": "journey",
+      "description": "A fresh documented barrier for step_free at \"dep\" while every other part is supported.",
+      "rule": [
+        "R1",
+        "R7"
+      ],
+      "expected": {
+        "condition": "barrier"
+      },
+      "actual": {
+        "condition": "barrier"
+      },
+      "pass": true
+    },
+    {
+      "id": "journey-barrier-entry-step_free",
+      "group": "journey",
+      "description": "A fresh documented barrier for step_free at \"entry\" while every other part is supported.",
+      "rule": [
+        "R1",
+        "R7"
+      ],
+      "expected": {
+        "condition": "barrier"
+      },
+      "actual": {
+        "condition": "barrier"
+      },
+      "pass": true
+    },
+    {
+      "id": "journey-barrier-board-step_free",
+      "group": "journey",
+      "description": "A fresh documented barrier for step_free at \"board\" while every other part is supported.",
+      "rule": [
+        "R1",
+        "R7"
+      ],
+      "expected": {
+        "condition": "barrier"
+      },
+      "actual": {
+        "condition": "barrier"
+      },
+      "pass": true
+    },
+    {
+      "id": "journey-barrier-board-wheelchair_vehicle",
+      "group": "journey",
+      "description": "A fresh documented barrier for wheelchair_vehicle at \"board\" while every other part is supported.",
+      "rule": [
+        "R1",
+        "R7"
+      ],
+      "expected": {
+        "condition": "barrier"
+      },
+      "actual": {
+        "condition": "barrier"
+      },
+      "pass": true
+    },
+    {
+      "id": "journey-barrier-ride-wheelchair_vehicle",
+      "group": "journey",
+      "description": "A fresh documented barrier for wheelchair_vehicle at \"ride\" while every other part is supported.",
+      "rule": [
+        "R1",
+        "R7"
+      ],
+      "expected": {
+        "condition": "barrier"
+      },
+      "actual": {
+        "condition": "barrier"
+      },
+      "pass": true
+    },
+    {
+      "id": "journey-barrier-dest-step_free",
+      "group": "journey",
+      "description": "A fresh documented barrier for step_free at \"dest\" while every other part is supported.",
+      "rule": [
+        "R1",
+        "R7"
+      ],
+      "expected": {
+        "condition": "barrier"
+      },
+      "actual": {
+        "condition": "barrier"
+      },
+      "pass": true
+    },
+    {
+      "id": "journey-outage-over-design",
+      "group": "journey",
+      "description": "A static record says the elevator exists, and a current feed says it is out of service.",
+      "rule": [
+        "R1",
+        "R7"
+      ],
+      "expected": {
+        "condition": "barrier"
+      },
+      "actual": {
+        "condition": "barrier"
+      },
+      "pass": true
+    },
+    {
+      "id": "journey-stale-equipment",
+      "group": "journey",
+      "description": "The equipment status was read 3 days ago and nothing newer exists.",
+      "rule": [
+        "R4"
+      ],
+      "expected": {
+        "condition": "outdated"
+      },
+      "actual": {
+        "condition": "outdated"
+      },
+      "pass": true
+    },
+    {
+      "id": "journey-only-design-for-live-segment",
+      "group": "journey",
+      "description": "The station entrance has only a static record, and a live equipment reading is required there.",
+      "rule": [
+        "R4"
+      ],
+      "expected": {
+        "condition": "unverified"
+      },
+      "actual": {
+        "condition": "unverified"
+      },
+      "pass": true
+    },
+    {
+      "id": "journey-nothing",
+      "group": "journey",
+      "description": "No evidence at all.",
+      "rule": [
+        "R4"
+      ],
+      "expected": {
+        "condition": "unverified"
+      },
+      "actual": {
+        "condition": "unverified"
+      },
+      "pass": true
+    }
+  ]
+}

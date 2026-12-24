@@ -6,6 +6,10 @@ interface Agent { name: string; function?: { description?: string }; tools?: unk
 export default function Developers() {
   const [agents, setAgents] = useState<Agent[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [bench, setBench] = useState<{ cases: number; passed: number; failed: number } | null>(null);
+  useEffect(() => {
+    fetch(publicUrl("accessbench.json"), { credentials: "omit" }).then((r) => (r.ok ? r.json() : null)).then((b) => b && setBench({ cases: b.cases, passed: b.passed, failed: b.failed })).catch(() => setBench(null));
+  }, []);
   useEffect(() => {
     fetch(publicUrl("accesschain_journey.network.json"), { credentials: "omit" })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
@@ -45,8 +49,9 @@ export default function Developers() {
         </section>
         <section className="dev-card" aria-labelledby="dev-bench">
           <h2 id="dev-bench">Benchmark</h2>
-          <p className="small">AccessBench, a public set of 100 or more journey and entrance cases, is planned. Results will be published here.</p>
-          <p className="small muted">Status: not built yet. No benchmark results exist.</p>
+          <p className="small">AccessBench is a public set of journey and entrance cases. Each case states the rule it checks and the answer it should get. {bench ? <>The deterministic engine currently passes <strong>{bench.passed} of {bench.cases}</strong> cases.</> : "Results could not be loaded."}</p>
+          <p className="small muted">The cases were written by the same team as the engine, so they check that the stated rules hold. They do not measure accuracy in the real world, and no language-model results exist yet.</p>
+          <p className="small"><a href={publicUrl("accessbench.json")}>Results (JSON)</a> · <a href={`${REPO}/blob/main/packages/core/bench/accessbench.ts`}>Cases</a> · run <code>npm run bench -w @accesschain/core</code></p>
         </section>
         <section className="dev-card" aria-labelledby="dev-schema">
           <h2 id="dev-schema">Entrance record schema</h2>

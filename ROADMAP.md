@@ -16,7 +16,8 @@ Last updated with the repository state at the time of the commit that introduced
 | Results experience | Timeline, Map/List switch, segment evidence, Evidence Explorer, alternatives, Behind your journey | 54 Playwright tests, axe in both themes |
 | The Last 100 Meters (first version) | Entrance records, opening hours against arrival time, labeled synthetic closure, Entrance Explorer, Entrance Agent and two site actions | unit and e2e tests |
 | Agent network | Six-role network design with coordinator, entrance and evidence agents running on the official runtime; labeled demonstration planner; official conformance check passed locally on the proof of concept | `apps/web/tests/`, `e2e/agent-runtime.spec.ts` |
-| Design system | Approved warm travel-journal identity, Ari the otter, light, dark and high contrast themes, curved bottom navigation | screenshots, axe on all pages |
+| Design system | Approved light-first identity (ivory, forest, sage, peach; Plus Jakarta Sans), the original Ari otter, charcoal dark theme, high contrast, flat mobile bar. Landing, Explore, planner, results, entrances, saved journeys, preferences and developer pages restyled | screenshots in `docs/screenshots/`, axe on all pages |
+| AccessBench | 107 cases with stated rules, a runner and published results. Written by the engine's authors, so it checks the rules, not real-world accuracy | `packages/core/bench/`, `docs/accessbench/results.json` |
 
 ### Known gaps in what exists
 
@@ -77,7 +78,7 @@ Everything here runs in the browser with local storage, so it can ship as static
 5. **Entrance information pages** (Phase 3): one page per entrance, comparison of entrances, sources, dates, conflicts, unresolved items.
 6. **Data provider architecture** (Phase 7): provenance classes (live, snapshot, static, synthetic, community), caching, retry limits, stale handling.
 7. **Peer networks, bring-your-own-key, consent dialog** (Phase 8): the hackathon requirements still missing.
-8. **AccessBench** (Phase 9): at least 100 planned cases, a runner, frozen expectations, actual results.
+8. **AccessBench** (Phase 9): done for the deterministic engine (107 cases, `npm run bench`). Still to do: cases for the agent layer and real-model runs.
 9. **Venue portal demo and community report prototype** (Phases 5 and 6, client-side only, fictional venue): useful for demonstration, explicitly not a production service.
 10. **Documentation, conformance check, deployment** (Phase 11).
 

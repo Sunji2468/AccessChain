@@ -21,7 +21,8 @@
     "build": "tsc -p tsconfig.build.json",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "schema": "npm run build && node scripts/gen-schema.mjs"
+    "schema": "npm run build && node scripts/gen-schema.mjs",
+    "bench": "BENCH_WRITE=1 vitest run test/accessbench.test.ts"
   },
   "dependencies": {
     "zod": "^3.24.0",
