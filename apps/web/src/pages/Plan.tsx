@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { AriCompanion } from "../components/AriCompanion";
+import { useAssessment } from "../state/assessment";
 import { RequirementsEditor } from "../components/RequirementsEditor";
 import { useProfiles } from "../state/profiles";
 import { useCoverage } from "../state/coverage";
@@ -25,6 +25,7 @@ function ProfilePicker() {
 
 export default function Plan() {
   const coverage = useCoverage();
+  const assessment = useAssessment();
   const { draft, setDraft, setRequirement, reset, applySample, proposal, applyProposal, dismissProposal } = usePlanner();
   const { openPanel } = useAri();
   const navigate = useNavigate();
@@ -87,8 +88,8 @@ export default function Plan() {
     <div className="wrap plan">
       <header className="page-head">
         <p className="eyebrow">Plan a journey</p>
-        <h1>Where are you going, and what do you need on the way?</h1>
-        <p className="lead">Fill in the form, or describe the trip to Ari and review what Ari proposes. Both give the same result.</p>
+        <h1>Plan your journey</h1>
+        <p className="lead">Choose where you are starting and going, and what you need. You can also describe the trip to Ari and review what Ari proposes.</p>
       </header>
 
       <div className="plan-grid">
@@ -166,6 +167,11 @@ export default function Plan() {
                   <input id="return" type="datetime-local" value={draft.returnAt} onChange={(e) => setDraft({ returnAt: e.target.value })} aria-invalid={!!errors["return"]} aria-describedby={errors["return"] ? "return-err" : undefined} />
                   {errors["return"] && <p id="return-err" className="field-error">{errors["return"]}</p>}
                 </div>
+                <div className="field">
+                  <label htmlFor="arrive">Planned arrival at the venue</label>
+                  <input id="arrive" type="time" value={assessment.arrivalTime} onChange={(e) => e.target.value && assessment.setArrivalTime(e.target.value)} aria-describedby="arrive-hint" />
+                  <p id="arrive-hint" className="hint">Entrance opening hours are checked against this. Until you change it, your departure time is used.</p>
+                </div>
               </div>
             </fieldset>
 
@@ -184,7 +190,6 @@ export default function Plan() {
         </div>
 
         <aside className="plan-aside" aria-label="Help with planning">
-          <AriCompanion context="planning a journey" message={proposal ? "I filled in a proposal. Please review it before applying." : "You can describe the trip to me, or just use the form. Either works."} size={110} />
           <section className="aside-block" aria-labelledby="coverage-title">
             <h2 id="coverage-title">What this covers</h2>
             <p className="small">{cov.coverage}</p>

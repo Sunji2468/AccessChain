@@ -96,7 +96,7 @@ export default function Explore() {
 
   const points: MapPoint[] = shown
     .filter((v) => v.center)
-    .map((v) => ({ id: v.venueId, label: `${v.label}: ${VENUE_STATUS_LABEL[v.status]}`, condition: VENUE_STATUS_CONDITION[v.status], lat: v.center!.lat, lon: v.center!.lon, ...(v.status === "check" ? { shape: CAUTION } : {}) }));
+    .map((v) => ({ id: v.venueId, label: `${v.label}: ${VENUE_STATUS_LABEL[v.status]}`, condition: VENUE_STATUS_CONDITION[v.status], lat: v.center!.lat, lon: v.center!.lon, caption: v.label, ...(v.status === "check" ? { shape: CAUTION } : {}) }));
   if (selected && fixtures.status === "ready") {
     const data = fixtures.entrances.venues[selected.venueId]!;
     // When entrances can be placed, they stand in for the venue marker so the two never overlap.

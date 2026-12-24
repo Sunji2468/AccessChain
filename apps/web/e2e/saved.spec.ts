@@ -60,7 +60,7 @@ test("a recheck that finds an outage names the part, the old and new condition, 
   await saveBrooklyn(page);
   await page.route(FEED, (route) => route.fulfill(json(OUTAGE)));
   await inApp(page, "/journeys");
-  await page.getByRole("button", { name: "Recheck now" }).click();
+  await page.getByRole("button", { name: "Reassess" }).click();
   const card = page.getByRole("listitem").filter({ hasText: "Garden day" });
   await expect(card).toContainText("Rechecked live", { timeout: 15000 });
   await expect(card.locator(".diff")).toContainText("went from");
@@ -75,7 +75,7 @@ test("a recheck that changes only the wording of the evidence says the condition
   await saveBrooklyn(page);
   await page.route(FEED, (route) => route.fulfill(json([])));
   await inApp(page, "/journeys");
-  await page.getByRole("button", { name: "Recheck now" }).click();
+  await page.getByRole("button", { name: "Reassess" }).click();
   const card = page.getByRole("listitem").filter({ hasText: "Garden day" });
   await expect(card.locator(".diff")).toContainText("The overall result did not change", { timeout: 15000 });
   await expect(card.locator(".diff")).toContainText("evidence changed");
@@ -85,7 +85,7 @@ test("a failed recheck is recorded as a failed read and never as a pass", async 
   await saveBrooklyn(page);
   await page.route(FEED, (route) => route.abort());
   await inApp(page, "/journeys");
-  await page.getByRole("button", { name: "Recheck now" }).click();
+  await page.getByRole("button", { name: "Reassess" }).click();
   const card = page.getByRole("listitem").filter({ hasText: "Garden day" });
   await expect(card).toContainText("The last live read failed", { timeout: 15000 });
   await expect(card).not.toContainText("Every essential segment is supported");
@@ -102,7 +102,6 @@ test("a journey can be renamed, grouped, pinned and deleted with a confirmation"
   await saveBrooklyn(page);
   await inApp(page, "/journeys");
   const card = page.getByRole("listitem").filter({ hasText: "Garden day" });
-  await card.getByText("History and settings").click();
   await card.getByRole("button", { name: "Rename or group" }).click();
   await card.getByLabel("Name", { exact: true }).fill("Brooklyn garden");
   await card.getByLabel("Trip or group").fill("Spring trips");
@@ -148,9 +147,9 @@ for (const scheme of ["light", "dark"] as const) {
     await saveBrooklyn(page);
     await page.route(FEED, (route) => route.fulfill(json(OUTAGE)));
     await inApp(page, "/journeys");
-    await page.getByRole("button", { name: "Recheck now" }).click();
+    await page.getByRole("button", { name: "Reassess" }).click();
     await expect(page.locator(".diff")).toBeVisible({ timeout: 15000 });
-    await page.getByText("History and settings").click();
+    await page.getByText(/^History \(/).click();
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
     expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`)).toEqual([]);
   });

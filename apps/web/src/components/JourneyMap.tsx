@@ -14,6 +14,8 @@ export interface MapPoint {
   muted?: boolean;
   /** Overrides the icon, for statuses that are not one of the six conditions. */
   shape?: string;
+  /** A short visible name beside the marker, for places that would otherwise look identical. */
+  caption?: string;
 }
 
 maplibregl.setWorkerUrl(workerUrl);
@@ -39,6 +41,12 @@ function markerElement(p: MapPoint, selected: boolean, onClick: () => void): HTM
   el.setAttribute("aria-label", `${p.label}: ${CONDITION_LABEL[p.condition]}`);
   el.style.setProperty("--mk", COLOR[p.condition]);
   el.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p.shape ?? SHAPE[p.condition]}"/></svg>`;
+  if (p.caption) {
+    const cap = document.createElement("span");
+    cap.className = "map-marker-cap";
+    cap.textContent = p.caption;
+    el.appendChild(cap);
+  }
   el.addEventListener("click", onClick);
   return el;
 }

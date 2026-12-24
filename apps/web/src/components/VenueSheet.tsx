@@ -22,8 +22,11 @@ export function VenueSheet({ venue, starts, onPlan, onPlanFrom, capturedAt, sele
   return (
     <div className="venue-sheet-body">
       <VenueStatusBadge status={venue.status} />
-      <p className="sheet-summary">{choice.summary}</p>
-      {choice.primaryProblem && <p className="small"><strong>The main entrance:</strong> {choice.primaryProblem.explanation}</p>}
+      <details className="sheet-why">
+        <summary>Why this result</summary>
+        <p className="sheet-summary">{choice.summary}</p>
+        {choice.primaryProblem && <p className="small"><strong>The main entrance:</strong> {choice.primaryProblem.explanation}</p>}
+      </details>
 
       <h3 className="sheet-h">Entrances</h3>
       <ul className="sheet-entrances">

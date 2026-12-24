@@ -45,53 +45,58 @@ function Card({ j, label, open, onToggle }: { j: SavedJourney; label: (id: strin
   const busy = saved.rechecking === j.id;
   const a = latest.assessment;
 
+  const planned = j.request.departAt ? new Date(j.request.departAt).toLocaleDateString(undefined, { dateStyle: "medium" }) : "No date set";
   return (
     <li className="saved-card" data-condition={a.condition}>
       <div className="saved-head">
         <h3>{j.pinned ? "Pinned: " : ""}{j.name}</h3>
         <StatusBadge condition={a.condition} label={JOURNEY_LABEL[a.condition]} />
       </div>
-      <p className="small muted">{label(j.request.originId)} to {label(j.request.destinationId)}. Saved {formatTime(j.createdAt)}.</p>
-      <p className="small">
+      <dl className="saved-meta">
+        <div><dt>Destination</dt><dd>{label(j.request.destinationId)}</dd></div>
+        <div><dt>From</dt><dd>{label(j.request.originId)}</dd></div>
+        <div><dt>Planned</dt><dd>{planned}</dd></div>
+        <div><dt>Last checked</dt><dd>{formatTime(latest.takenAt)}</dd></div>
+      </dl>
+      <p className="small muted">
         <span className="tag">{latest.mode === "rechecked" ? "Rechecked live" : "Saved snapshot"}</span>{" "}
-        Evidence as of {formatTime(latest.evidenceAsOf)}. Last checked {formatTime(latest.takenAt)}. {latest.mode === "saved" ? "That is not live data." : ""}
+        Evidence as of {formatTime(latest.evidenceAsOf)}.{latest.mode === "saved" ? " That is not live data." : ""}
       </p>
       {latest.liveRead && !latest.liveRead.ok && <p className="small" role="note">The last live read failed: {latest.liveRead.detail}</p>}
       {j.lastDiff && <DiffView diff={j.lastDiff} />}
       <p role="status" className="small">{busy ? "Reading the MTA outage feed…" : msg}</p>
-      <div className="btn-row">
-        <button type="button" className="btn small" onClick={() => { loadRequest(draftFromRequest(j.request)); navigate("/journey/current"); }}>Open</button>
-        <button type="button" className="btn secondary small" disabled={busy} onClick={async () => {
-          const d = await saved.recheck(j.id);
-          setMsg(d ? (d.unchanged ? "Rechecked. Nothing changed." : `Rechecked. ${d.segments.length} part${d.segments.length === 1 ? "" : "s"} changed.`) : "The recheck could not run.");
-        }}>{busy ? "Rechecking…" : "Recheck now"}</button>
-        <button type="button" className="btn secondary small" aria-pressed={j.pinned} onClick={() => saved.togglePin(j.id)}>{j.pinned ? "Unpin" : "Pin"}</button>
-        <button type="button" className="btn quiet small" onClick={() => openPanel(`the saved journey "${j.name}"`)}>Ask Ari</button>
-      </div>
+      {editing && (
+        <form className="save-form" onSubmit={(e) => { e.preventDefault(); saved.rename(j.id, name); saved.setGroup(j.id, group); setEditing(false); }}>
+          <div className="field"><label htmlFor={`n-${j.id}`}>Name</label><input id={`n-${j.id}`} type="text" maxLength={80} value={name} onChange={(e) => setName(e.target.value)} /></div>
+          <div className="field"><label htmlFor={`g-${j.id}`}>Trip or group</label><input id={`g-${j.id}`} type="text" maxLength={40} value={group} onChange={(e) => setGroup(e.target.value)} /></div>
+          <div className="btn-row"><button type="submit" className="btn small">Save changes</button><button type="button" className="btn quiet small" onClick={() => setEditing(false)}>Cancel</button></div>
+        </form>
+      )}
+      {confirm ? (
+        <div className="saved-actions" role="group" aria-label={`Delete ${j.name}?`}>
+          <span className="small">Delete "{j.name}" and its history?</span>
+          <button type="button" className="btn small" onClick={() => saved.remove(j.id)}>Yes, delete it</button>
+          <button type="button" className="btn quiet small" onClick={() => setConfirm(false)}>Keep it</button>
+        </div>
+      ) : (
+        <div className="saved-actions">
+          <button type="button" className="btn small" onClick={() => { loadRequest(draftFromRequest(j.request)); navigate("/journey/current"); }}>Open</button>
+          <button type="button" className="btn secondary small" disabled={busy} onClick={async () => {
+            const d = await saved.recheck(j.id);
+            setMsg(d ? (d.unchanged ? "Reassessed. Nothing changed." : `Reassessed. ${d.segments.length} part${d.segments.length === 1 ? "" : "s"} changed.`) : "The reassessment could not run.");
+          }}>{busy ? "Reassessing…" : "Reassess"}</button>
+          <span className="grow" />
+          <button type="button" className="btn quiet small" aria-pressed={j.pinned} onClick={() => saved.togglePin(j.id)}>{j.pinned ? "Unpin" : "Pin"}</button>
+          <button type="button" className="btn quiet small" onClick={() => setEditing(true)}>Rename or group</button>
+          <button type="button" className="btn quiet small" onClick={() => openPanel(`the saved journey "${j.name}"`)}>Ask Ari</button>
+          <button type="button" className="btn quiet small" onClick={() => setConfirm(true)}>Delete</button>
+        </div>
+      )}
       <details open={open} onToggle={(e) => onToggle(e.currentTarget.open)}>
-        <summary>History and settings</summary>
-        <h4 className="sheet-h">Checks ({j.snapshots.length})</h4>
+        <summary>History ({j.snapshots.length} {j.snapshots.length === 1 ? "check" : "checks"})</summary>
         <ol className="small">
           {j.snapshots.map((s) => <li key={s.takenAt}>{formatTime(s.takenAt)}: {s.mode === "rechecked" ? "live recheck" : "saved snapshot"}, {CONDITION_LABEL[s.assessment.condition].toLowerCase()}. Evidence as of {formatTime(s.evidenceAsOf)}.</li>)}
         </ol>
-        {editing ? (
-          <form className="save-form" onSubmit={(e) => { e.preventDefault(); saved.rename(j.id, name); saved.setGroup(j.id, group); setEditing(false); }}>
-            <div className="field"><label htmlFor={`n-${j.id}`}>Name</label><input id={`n-${j.id}`} type="text" maxLength={80} value={name} onChange={(e) => setName(e.target.value)} /></div>
-            <div className="field"><label htmlFor={`g-${j.id}`}>Trip or group</label><input id={`g-${j.id}`} type="text" maxLength={40} value={group} onChange={(e) => setGroup(e.target.value)} /></div>
-            <div className="btn-row"><button type="submit" className="btn small">Save changes</button><button type="button" className="btn quiet small" onClick={() => setEditing(false)}>Cancel</button></div>
-          </form>
-        ) : (
-          <div className="btn-row"><button type="button" className="btn secondary small" onClick={() => setEditing(true)}>Rename or group</button></div>
-        )}
-        {confirm ? (
-          <div className="btn-row" role="group" aria-label={`Delete ${j.name}?`}>
-            <span className="small">Delete "{j.name}" and its history?</span>
-            <button type="button" className="btn small" onClick={() => saved.remove(j.id)}>Yes, delete it</button>
-            <button type="button" className="btn quiet small" onClick={() => setConfirm(false)}>Keep it</button>
-          </div>
-        ) : (
-          <button type="button" className="btn quiet small" onClick={() => setConfirm(true)}>Delete</button>
-        )}
       </details>
     </li>
   );
@@ -110,10 +115,7 @@ export default function Journeys() {
   return (
     <div className="wrap section">
       <h1>My journeys</h1>
-      <p className="notice small" role="note">
-        Journeys are rechecked when you press <strong>Recheck now</strong>, while this page is open. AccessChain does not watch journeys in the background and cannot notify you when something changes.
-        Each journey keeps the evidence it was assessed with, so you can see what changed. Everything stays in this browser.
-      </p>
+      <p className="muted lead-sm">Journeys are reassessed when you press <strong>Reassess</strong>, while this page is open. AccessChain does not watch journeys in the background and cannot notify you when something changes. Everything stays in this browser.</p>
       {saved.error && <p role="alert" className="field-error">{saved.error}</p>}
       {sorted.length === 0 ? (
         <div className="empty">
