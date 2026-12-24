@@ -8,6 +8,7 @@ import { useSettings } from "../state/settings";
 import { Ari, ARI_DESCRIPTION } from "./Ari";
 import { useAriState } from "./AriCompanion";
 import { IconClose, IconSend } from "./icons";
+import { ModelSettings } from "./ModelSettings";
 
 const ENTRANCE_SUGGESTIONS = [
   "Which entrance can I use at this venue?",
@@ -146,13 +147,14 @@ export function AriPanel() {
         <form onSubmit={onSubmit} className="ari-form">
           <label htmlFor="ari-input">Describe your trip</label>
           <p className="hint" id="ari-input-hint">Places, times and needs. Please leave out your home address.</p>
-          <textarea id="ari-input" value={text} onChange={(e) => setText(e.target.value)} aria-describedby="ari-input-hint" rows={3} />
+          <textarea id="ari-input" data-agent-check="input" value={text} onChange={(e) => setText(e.target.value)} aria-describedby="ari-input-hint" rows={3} />
           <div className="btn-row">
-            <button type="submit" className="btn" disabled={busy || !text.trim()}><IconSend width={18} height={18} /> Send</button>
+            <button type="submit" className="btn" data-agent-check="send" disabled={busy || !text.trim()}><IconSend width={18} height={18} /> Send</button>
             {log.length > 0 && <button type="button" className="btn secondary" onClick={clearLog}>Clear conversation</button>}
           </div>
         </form>
 
+        <ModelSettings />
         <footer className="ari-panel-foot">
           <button type="button" className="btn quiet small" onClick={() => { update({ ari: "minimized" }); closePanel(); }}>Minimize Ari</button>
           <button type="button" className="btn quiet small" onClick={() => { update({ ari: "off" }); closePanel(); }}>Turn Ari off</button>

@@ -17,7 +17,10 @@
     "test": "npm run test -w @accesschain/core && npm run test -w @accesschain/web",
     "typecheck": "npm run typecheck -w @accesschain/core && npm run typecheck -w @accesschain/web",
     "agent:build": "npm run agent:build -w @accesschain/web",
-    "agent:check": "npm run agent:check -w @accesschain/web"
+    "agent:check": "npm run agent:check -w @accesschain/web",
+    "peer:build": "node vendor/agentify-website/scripts/build_network.mjs peer-site/visitor_desk.hocon --manifest peer-site/agent-manifest.json --runtime vendor/agentify-website/runtime",
+    "peer:serve": "node vendor/agentify-website/scripts/serve_site.mjs peer-site --host 127.0.0.1 --port 5180",
+    "peer:check": "node vendor/agentify-website/scripts/check_partner.mjs http://127.0.0.1:5180/visitor_desk --origin http://127.0.0.1:5173"
   },
   "license": "Apache-2.0"
 }

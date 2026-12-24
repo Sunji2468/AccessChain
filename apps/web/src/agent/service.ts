@@ -2,6 +2,8 @@ import { publicUrl } from "../lib/base";
 import type { Coverage } from "../data/types";
 import { demoPlan, type ChatMessage } from "./demoPlanner";
 import type { ParsedLocation } from "./parseRequest";
+import { getModelSettings, resolvedProvider } from "./modelSettings";
+import { hostOf } from "./providers";
 
 /** One recorded runtime event, reduced to what a reader needs. Nothing here is invented: each row is a trace span. */
 export interface TraceRow {
@@ -42,6 +44,17 @@ interface RuntimeEngine {
   trace: { events: RuntimeTraceEvent[] };
 }
 
+/** What the runtime tells the visitor before it contacts another site. */
+export interface ConsentRequest {
+  kind: string;
+  peerLabel: string;
+  peerOrigin: string;
+  requestText: string;
+  est?: { totalTokens?: number; costText?: string | null };
+  phase?: string;
+}
+export type ConsentDecision = "allow" | "always" | "decline";
+type ConsentHandler = (request: ConsentRequest) => Promise<ConsentDecision>;
 export const DEMO_LABEL = "Demonstration mode. Fixed rules stand in for a language model, so no model was used.";
 
 function rowOf(e: RuntimeTraceEvent): TraceRow | null {
@@ -50,8 +63,12 @@ function rowOf(e: RuntimeTraceEvent): TraceRow | null {
   switch (e.kind) {
     case "agent":
       return { ...base, kind: "agent", label: `Agent ${e.agent ?? "?"}`, detail: e.error };
-    case "tool":
-      return { ...base, kind: "tool", label: e.tool?.startsWith("website_") ? `Site action ${e.tool}` : `Delegated to ${e.tool ?? "?"}`, detail: e.error ?? e.resultPreview?.slice(0, 160) };
+    case "tool": {
+      // A hand-off to another site's network names that site in its result. Say so, so a visitor can tell it from an internal agent.
+      const peer = /"source":\{"origin":"([^"]+)"/.exec(e.resultPreview ?? "")?.[1];
+      const label = e.tool?.startsWith("website_") ? `Site action ${e.tool}` : peer && peer !== location.host ? `Peer network ${peer} (${e.tool ?? "?"})` : `Delegated to ${e.tool ?? "?"}`;
+      return { ...base, kind: peer && peer !== location.host ? "peer" : "tool", label, detail: e.error ?? e.resultPreview?.slice(0, 160) };
+    }
     case "model_call":
       return { ...base, kind: "model", label: `Model call (${e.model ?? "?"} via ${e.routerHost ?? "?"})`, detail: e.error };
     case "remote":
@@ -68,6 +85,16 @@ function rowOf(e: RuntimeTraceEvent): TraceRow | null {
  */
 export class AgentService {
   private enginePromise: Promise<RuntimeEngine> | null = null;
+  private consentHandler: ConsentHandler | null = null;
+  private engineKey = "";
+  /** The visitor-facing consent step. With no handler attached, every contact with another site is declined. */
+  setConsentHandler(handler: ConsentHandler | null): void {
+    this.consentHandler = handler;
+  }
+  /** Call when the visitor's model settings change, so the next question starts a fresh engine with them. */
+  resetModel(): void {
+    this.enginePromise = null;
+  }
   private locations: ParsedLocation[] = [];
 
   setCoverage(coverage: Coverage): void {
@@ -107,13 +134,27 @@ export class AgentService {
     };
 
     const trace = new runtime.TraceBus();
+    const own = getModelSettings();
+    const provider = own ? resolvedProvider(own) : null;
+    this.engineKey = own ? `${own.providerId}|${own.model}|${own.key.length}` : "";
     const engine: RuntimeEngine = new runtime.Engine({
       originUrl: root,
       trace,
       sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", root).href,
+      // The visitor's key goes only to the router of the provider they chose, through the runtime's own client.
+      ...(own && provider ? { byokKey: own.key, routerOverride: provider.router, modelOverride: own.model || provider.model } : {}),
     });
-    // Fail closed: contacting another origin needs a visible consent step, which is not built yet.
-    engine.onConsent = async () => "decline";
+    // Contacting another site needs the visitor's answer. Anything other than an explicit allow is a decline.
+    engine.onConsent = async (info) => {
+      const handler = this.consentHandler;
+      if (!handler) return "decline";
+      try {
+        const answer = await handler(info as ConsentRequest);
+        return answer === "allow" || answer === "always" ? answer : "decline";
+      } catch {
+        return "decline";
+      }
+    };
     await engine.loadTop();
     return engine;
   }
@@ -135,7 +176,9 @@ export class AgentService {
     const answer = await engine.runTurn(text);
     const rows = engine.trace.events.slice(before).map(rowOf).filter((r): r is TraceRow => r !== null);
     const demo = engine.mockLLM;
-    return { text: answer.text, mode: demo ? "demo" : "model", modeLabel: demo ? DEMO_LABEL : "Language model via your configured router.", trace: rows };
+    const own = getModelSettings();
+    const label = own ? `Language model ${own.model || resolvedProvider(own).model || "(provider default)"} at ${hostOf(resolvedProvider(own).router)}, using your own key.` : "Language model via your configured router.";
+    return { text: answer.text, mode: demo ? "demo" : "model", modeLabel: demo ? DEMO_LABEL : label, trace: rows };
   }
 }
 

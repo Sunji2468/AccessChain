@@ -5,6 +5,7 @@ import { useSettings } from "../state/settings";
 import { Ari } from "./Ari";
 import { useAriState } from "./AriCompanion";
 import { AriPanel } from "./AriPanel";
+import { PeerConsent } from "./PeerConsent";
 import { IconBookmark, IconCompass, IconGear } from "./icons";
 import { Logo } from "./Logo";
 
@@ -112,6 +113,7 @@ export function Layout() {
       </nav>
 
       <AriPanel />
+      <PeerConsent />
     </>
   );
 }

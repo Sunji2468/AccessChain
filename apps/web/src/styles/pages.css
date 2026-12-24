@@ -123,3 +123,14 @@
 .ep-alt { margin-block: var(--space-5); }
 .ep-actions { margin-top: var(--space-5); }
 .sheet-entrance { text-decoration: none; }
+
+/* Model settings and consent */
+.model-box { border-top: 1px solid var(--c-line); padding-top: var(--space-2); margin-top: var(--space-3); }
+.model-box > summary { cursor: pointer; font-weight: 600; min-height: var(--tap); display: flex; align-items: center; color: var(--c-link); }
+.model-form { display: grid; gap: var(--space-2); }
+.model-form .field { margin: 0; }
+.consent-dialog { border: 1px solid var(--c-line); border-radius: var(--radius-xl); background: var(--c-surface); color: var(--c-ink); box-shadow: var(--shadow-md); padding: 0; width: min(34rem, calc(100vw - 2rem)); }
+.consent-dialog::backdrop { background: rgba(20, 28, 25, 0.5); }
+.consent-inner { padding: var(--space-5); display: grid; gap: var(--space-3); }
+.consent-inner h2 { margin: 0; font-size: var(--step-2); color: var(--c-primary); }
+.consent-inner p { margin: 0 0 var(--space-2); max-width: none; overflow-wrap: anywhere; }

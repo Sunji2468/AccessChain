@@ -1,0 +1,48 @@
+{
+  "brand": "Riverside Museum Visitor Desk (demonstration)",
+  "networks": [
+    {
+      "name": "visitor_desk",
+      "front_man": "visitor_desk",
+      "hocon": "./visitor_desk.network.json",
+      "description": "A demonstration venue desk that answers questions about invented entrances.",
+      "tags": ["demonstration", "venue", "entrances"],
+      "sample_queries": ["Which entrance at the Riverside Museum has a ramp?"]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This site calls no other sites."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "visitor_desk",
+    "front_man": "visitor_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#225944" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      { "network": "visitor_desk", "front_man": "visitor_desk", "aliases": ["visitor_desk"], "url": "visitor_desk" }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": false,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  }
+}
