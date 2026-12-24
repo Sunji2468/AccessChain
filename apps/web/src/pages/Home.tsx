@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { AriCompanion } from "../components/AriCompanion";
 import { DestinationSearch } from "../components/DestinationSearch";
 import { REQUIREMENT_LABEL } from "../lib/format";
 import { useCoverage } from "../state/coverage";
@@ -18,7 +17,6 @@ export default function Home() {
   return (
     <div className="wrap home">
       <header className="home-head">
-        <AriCompanion context="your home screen" message="Where to next? I'll check the whole way, including the door." size={96} compact />
         <div>
           <h1>Where to next?</h1>
         </div>

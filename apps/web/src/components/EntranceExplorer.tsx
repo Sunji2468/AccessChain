@@ -127,6 +127,7 @@ export function EntranceExplorer() {
                       <StatusBadge condition={r.condition} />
                     </span>
                     <span className="tag">{KIND_LABEL[e.kind]}{r.entranceId === choice.recommendedId ? " · best documented option" : ""}</span>
+                    <span className="small muted">{e.openingWindows?.length ? (e.hoursCoverage === "complete" ? "Hours documented." : "Only some hours documented.") : "No hours documented."}</span>
                     {r.excluded && <span className="tag">Not recommended: you chose to avoid this kind of entrance</span>}
                     <span className="aspects">
                       {aspects(r).map((x) => (
@@ -177,10 +178,12 @@ export function EntranceExplorer() {
             {selected.outstanding.length === 0 ? <p className="small muted">Nothing is left open for your requirements.</p> : <ul className="small">{selected.outstanding.map((o) => <li key={o}>{o.replace(/^[a-z_ ]+: /, (m) => m.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase()))}</li>)}</ul>}
           </section>
         </div>
-        <h4>Evidence</h4>
-        {entranceObs.length === 0 && <p className="small muted">No source describes this entrance, so nothing is recorded as known.</p>}
-        {[...evidenceById.values()].map((o) => <EvidenceItem key={o.id} observation={o} source={sources.get(o.sourceId)} role={roleFor(o.id)} asOf={view.asOf} />)}
-        <p className="small muted">Last read {formatTime(ent.entrances.capturedAt)}. Reasons are computed by the deterministic engine, not by a language model.</p>
+        <details className="src-details">
+          <summary>Source details ({entranceObs.length})</summary>
+          {entranceObs.length === 0 && <p className="small muted">No source describes this entrance, so nothing is recorded as known.</p>}
+          {[...evidenceById.values()].map((o) => <EvidenceItem key={o.id} observation={o} source={sources.get(o.sourceId)} role={roleFor(o.id)} asOf={view.asOf} />)}
+          <p className="small muted">Last read {formatTime(ent.entrances.capturedAt)}. Reasons are computed by the deterministic engine, not by a language model.</p>
+        </details>
         <div className="btn-row">
           <button type="button" className="btn secondary small" onClick={() => openPanel(`the ${selectedEntrance.name} (${selected.condition})`)}>Ask Ari about this entrance</button>
         </div>

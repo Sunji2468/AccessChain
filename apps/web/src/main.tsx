@@ -5,6 +5,7 @@ import "./styles/base.css";
 import "./styles/components.css";
 import "./styles/design.css";
 import "./styles/landing.css";
+import "./styles/pages.css";
 import App from "./App";
 import { applySettings, loadSettings } from "./state/settings";
 

@@ -1,7 +1,6 @@
 import { lazy, Suspense, Component, useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { CONDITION_LABEL, JOURNEY_LABEL, type Condition, type Observation, type Source } from "@accesschain/core";
-import { AriCompanion } from "../components/AriCompanion";
 import { EntranceExplorer } from "../components/EntranceExplorer";
 import { SaveJourney } from "../components/SaveJourney";
 import { SegmentDetail } from "../components/SegmentDetail";
@@ -123,7 +122,7 @@ export default function Journey() {
   const originLabel = coverage.status === "ready" ? coverage.coverage.locations.find((l) => l.id === entry.originId)?.label : entry.originId;
   const destLabel = coverage.status === "ready" ? coverage.coverage.locations.find((l) => l.id === entry.destinationId)?.label : entry.destinationId;
   const barriers = assessment.segments.filter((s) => s.essential && s.condition === "barrier");
-  const outstanding = assessment.recheck.length;
+  const relevant = assessment.segments.filter((x) => x.reasonCode !== "NO_ESSENTIAL_REQUIREMENT_APPLIES");
   const outbound = assessment.segments.filter((s) => s.direction === "outbound");
   const returns = assessment.segments.filter((s) => s.direction === "return");
   const needLabels = draft.requirements.filter((r) => r.included && r.level === "essential").map((r) => REQUIREMENT_LABEL[r.kind]).join(", ");
@@ -172,9 +171,9 @@ export default function Journey() {
             <p className="small muted">{assessment.disclaimer}</p>
           </div>
           <dl className="counts">
-            <div><dt>Known barriers</dt><dd>{barriers.length}</dd></div>
-            <div><dt>To confirm</dt><dd>{outstanding}</dd></div>
-            <div><dt>Parts assessed</dt><dd>{assessment.segments.length}</dd></div>
+            <div><dt>Barriers</dt><dd>{barriers.length}</dd></div>
+            <div><dt>Supported</dt><dd>{relevant.filter((x) => x.condition === "supported").length}</dd></div>
+            <div><dt>To confirm</dt><dd>{relevant.filter((x) => x.condition !== "supported" && x.condition !== "barrier").length}</dd></div>
           </dl>
         </div>
 
@@ -199,7 +198,6 @@ export default function Journey() {
             <ul className="small">{a.lastDiff.changes.map((c) => <li key={c.segmentId}>{c.label}: {CONDITION_LABEL[c.from]} → {CONDITION_LABEL[c.to]}. {c.explanation}</li>)}</ul>
           </div>
         )}
-        <AriCompanion context={`the assessment of ${originLabel} to ${destLabel}`} message={a.rechecking ? "Reading the outage feed now." : ARI_SAY[assessment.condition]} base={ARI_FOR[assessment.condition]} size={92} compact />
       </header>
 
       {mapOn && (

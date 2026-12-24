@@ -27,6 +27,7 @@ test("selecting an entrance shows its evidence, sources, hours and what is missi
   const section = page.locator("#last-100");
   await section.locator(".entrance-btn", { hasText: "81st Street / Rose Center" }).click();
   const detail = section.locator("#entrance-detail");
+  await detail.getByText(/Source details/).click();
   await expect(detail).toContainText("AMNH museum map (PDF)");
   await expect(detail).toContainText("Still to confirm");
   await expect(detail).toContainText("path to this entrance is not documented");
