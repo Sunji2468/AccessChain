@@ -28,7 +28,7 @@ test("a real barrier is found, named and sourced, and the journey is never calle
   await expect(page.getByText("This is not live data.")).toBeVisible();
 
   // The affected segment is selectable from the list, and its evidence names the source and the time.
-  await page.getByRole("button", { name: /Exit at Mets-Willets Point/ }).click();
+  await page.locator(".stop-btn", { hasText: "Exit at Mets-Willets Point" }).click();
   const detail = page.locator("#detail-exit");
   await expect(detail).toContainText("MTA Subway Stations (data.ny.gov)");
   await expect(detail).toContainText("Official source");
@@ -121,7 +121,7 @@ test("a source that publishes no wheelchair fields shows as unavailable, with th
 test("the page stays fully usable when the map cannot load", async ({ page }) => {
   await assess(page, "Jackson Heights to Queens Museum");
   await expect(page.getByText(/The map could not load|could not be drawn/).first()).toBeVisible({ timeout: 15000 });
-  await page.getByRole("button", { name: /Exit at Mets-Willets Point/ }).click();
+  await page.locator(".stop-btn", { hasText: "Exit at Mets-Willets Point" }).click();
   await expect(page.locator("#detail-exit")).toBeVisible();
 });
 
@@ -149,7 +149,7 @@ for (const scheme of ["light", "dark"] as const) {
   test(`axe: results and evidence pages in ${scheme} theme`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme });
     await assess(page, "Jackson Heights to Queens Museum");
-    await page.getByRole("button", { name: /Exit at Mets-Willets Point/ }).click();
+    await page.locator(".stop-btn", { hasText: "Exit at Mets-Willets Point" }).click();
     let results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
     expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`)).toEqual([]);
     await page.getByRole("link", { name: "Open the Evidence Explorer" }).click();
