@@ -2,10 +2,10 @@ import { Link } from "react-router-dom";
 import { StatusBadge } from "./StatusBadge";
 import { VenueStatusBadge } from "./VenueStatusBadge";
 import { formatTime } from "../lib/format";
-import type { VenueSummary } from "../pages/Explore";
+import type { VenueSummary } from "../lib/venueSummaries";
 
 /** What AccessChain knows about one venue, for the traveler's needs. It never claims more than the evidence. */
-export function VenueSheet({ venue, starts, onPlan, onPlanFrom, capturedAt, selectedEntranceId, onSelectEntrance, showOsm, onShowOsm }: {
+export function VenueSheet({ venue, starts, onPlan, onPlanFrom, capturedAt, selectedEntranceId, onSelectEntrance, showOsm, onShowOsm, isSaved, onToggleSaved }: {
   venue: VenueSummary;
   starts: Array<{ id: string; label: string }>;
   onPlan: () => void;
@@ -15,6 +15,8 @@ export function VenueSheet({ venue, starts, onPlan, onPlanFrom, capturedAt, sele
   onSelectEntrance: (id: string) => void;
   showOsm?: boolean;
   onShowOsm?: (on: boolean) => void;
+  isSaved?: boolean;
+  onToggleSaved?: () => void;
 }) {
   const { choice } = venue;
   return (
@@ -48,6 +50,7 @@ export function VenueSheet({ venue, starts, onPlan, onPlanFrom, capturedAt, sele
       )}
       <div className="btn-row">
         <button type="button" className="btn" onClick={onPlan}>Plan a journey here</button>
+        {onToggleSaved && <button type="button" className="btn secondary" aria-pressed={Boolean(isSaved)} onClick={onToggleSaved}>{isSaved ? "Saved. Remove" : "Save this place"}</button>}
       </div>
       {starts.length > 0 && (
         <div>

@@ -272,3 +272,18 @@ input[type="text"], input[type="datetime-local"], input[type="date"], input[type
   .map-list-switch { margin-bottom: var(--space-2); }
   .explore-panel > p.small.muted:last-child { display: none; }
 }
+
+/* Saved journeys */
+.save-box { margin: var(--space-3) 0 var(--space-4); max-width: 40rem; }
+.save-form { display: grid; gap: var(--space-2); border: 2px solid var(--c-line-strong); border-radius: 20px; padding: var(--space-4); background: var(--c-surface); }
+.save-form .field { margin: 0; }
+.group-title { font-size: var(--step-2); margin-top: var(--space-6); }
+.saved-list { list-style: none; padding: 0; display: grid; gap: var(--space-4); }
+.saved-card { border: 2px solid var(--c-ink); border-radius: 24px; padding: var(--space-4) var(--space-5); background: var(--c-surface); box-shadow: 0 4px 0 var(--st-bd, var(--c-ink)); display: grid; gap: var(--space-2); }
+.saved-card p { margin: 0; max-width: none; }
+.saved-head { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: center; justify-content: space-between; }
+.saved-head h3 { margin: 0; font-size: var(--step-1); }
+.diff { border-inline-start: 4px solid var(--c-accent); padding-inline-start: var(--space-3); display: grid; gap: var(--space-2); }
+.diff-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); }
+.diff-list ul { padding-left: 1.1rem; margin: var(--space-1) 0 0; }
+.venue-card.static { cursor: default; }

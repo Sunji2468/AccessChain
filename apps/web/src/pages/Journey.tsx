@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { CONDITION_LABEL, JOURNEY_LABEL, type Condition, type Observation, type Source } from "@accesschain/core";
 import { AriCompanion } from "../components/AriCompanion";
 import { EntranceExplorer } from "../components/EntranceExplorer";
+import { SaveJourney } from "../components/SaveJourney";
 import { SegmentDetail } from "../components/SegmentDetail";
 import { StatusBadge } from "../components/StatusBadge";
 import type { MapPoint } from "../components/JourneyMap";
@@ -190,6 +191,7 @@ export default function Journey() {
           </div>
           <p className="small muted">Rechecking reads the MTA outage feed from your browser. It works while this page is open. Nothing is monitored in the background.</p>
         </div>
+        <SaveJourney label={`${originLabel} to ${destLabel}`} observations={allObs} sources={sources} />
         <p className="visually-hidden" role="status">{a.announcement}</p>
         {a.lastDiff && a.lastDiff.changes.length > 0 && (
           <div className="notice" role="note">

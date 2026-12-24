@@ -61,6 +61,8 @@ interface Ctx {
   setRequirement: (kind: RequirementKind, patch: Partial<RequirementDraft>) => void;
   reset: () => void;
   applySample: (id: string, coverage: Coverage) => void;
+  /** Loads a whole saved request: places, times and needs. */
+  loadRequest: (request: Pick<Draft, "originId" | "destinationId" | "departAt" | "returnAt" | "requirements" | "avoidEntranceKinds">) => void;
   /** Replaces only the requirement choices. Places and times are left alone. */
   applyRequirements: (requirements: RequirementDraft[], avoidEntranceKinds: EntranceKind[]) => void;
   proposal: Proposal | null;
@@ -108,6 +110,11 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
     setProposal(null);
   }, []);
 
+  const loadRequest = useCallback<Ctx["loadRequest"]>((r) => {
+    setDraftState((d) => ({ ...d, originId: r.originId, originText: "", destinationId: r.destinationId, destinationText: "", departAt: r.departAt, returnAt: r.returnAt, avoidEntranceKinds: [...r.avoidEntranceKinds], requirements: emptyDraft().requirements.map((blank) => ({ ...blank, ...(r.requirements.find((x) => x.kind === blank.kind) ?? {}) })) }));
+    setProposal(null);
+  }, []);
+
   const applyRequirements = useCallback((requirements: RequirementDraft[], avoidEntranceKinds: EntranceKind[]) => {
     setDraftState((d) => ({
       ...d,
@@ -137,8 +144,8 @@ export function PlannerProvider({ children }: { children: ReactNode }) {
   }, [proposal]);
 
   const value = useMemo<Ctx>(
-    () => ({ draft, setDraft, setRequirement, reset, applySample, applyRequirements, proposal, applyProposal, dismissProposal: () => setProposal(null) }),
-    [draft, setDraft, setRequirement, reset, applySample, applyRequirements, proposal, applyProposal],
+    () => ({ draft, setDraft, setRequirement, reset, applySample, loadRequest, applyRequirements, proposal, applyProposal, dismissProposal: () => setProposal(null) }),
+    [draft, setDraft, setRequirement, reset, applySample, loadRequest, applyRequirements, proposal, applyProposal],
   );
   return <PlannerContext.Provider value={value}>{children}</PlannerContext.Provider>;
 }

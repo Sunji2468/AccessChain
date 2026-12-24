@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { SETTINGS_KEY, useSettings, type Settings } from "../state/settings";
 import { PROFILES_KEY, useProfiles } from "../state/profiles";
+import { JOURNEYS_KEY, useSaved } from "../state/saved";
 
 function Choice<K extends keyof Settings>({ name, legend, value, options, onChange, hint }: {
   name: K; legend: string; value: Settings[K]; options: Array<[Settings[K], string]>; onChange: (v: Settings[K]) => void; hint?: string;
@@ -24,6 +25,7 @@ function Choice<K extends keyof Settings>({ name, legend, value, options, onChan
 export default function SettingsPage() {
   const { settings, update, reset } = useSettings();
   const profiles = useProfiles();
+  const savedStore = useSaved();
   const [cleared, setCleared] = useState("");
   function clearAll() {
     const removed: string[] = [];
@@ -35,6 +37,7 @@ export default function SettingsPage() {
     }
     reset();
     profiles.clear();
+    savedStore.clear();
     setCleared(`Cleared ${removed.length} saved item${removed.length === 1 ? "" : "s"} and restored default settings.`);
   }
   return (
@@ -54,11 +57,23 @@ export default function SettingsPage() {
         <ul>
           <li>Your display settings, in this browser only, under <code>{SETTINGS_KEY}</code>.</li>
           <li>Accessibility profiles you save, under <code>{PROFILES_KEY}</code>. A profile holds only the needs you chose and the name you gave it.</li>
+          <li>Saved journeys and saved places, under <code>{JOURNEYS_KEY}</code>: place ids from the supported lists, times, your chosen needs, and the evidence each assessment used. No typed address is stored.</li>
           <li>The journey form is kept in memory while the page is open and is not written to storage. A page reload clears it.</li>
           <li>Ari sends only the text you type to the agent network running in this browser. In demonstration mode nothing leaves your device. If you later add a model key, the key stays in this browser and goes only to the router you choose.</li>
           <li>No account, cookies for tracking, or analytics are used.</li>
         </ul>
-        <button type="button" className="btn secondary" onClick={clearAll}>Clear saved data</button>
+        <div className="btn-row">
+          <button type="button" className="btn secondary" onClick={clearAll}>Clear saved data</button>
+          <button type="button" className="btn secondary" onClick={() => {
+            const data = { exportedAt: new Date().toISOString(), note: "Your AccessChain data from this browser.", profiles: profiles.profiles, journeys: savedStore.journeys, places: savedStore.places };
+            const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "accesschain-my-data.json";
+            a.click();
+            URL.revokeObjectURL(url);
+          }}>Download my data</button>
+        </div>
         <p role="status" className="small">{cleared}</p>
       </section>
     </div>

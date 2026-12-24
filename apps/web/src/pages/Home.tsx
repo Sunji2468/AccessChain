@@ -4,10 +4,12 @@ import { DestinationSearch } from "../components/DestinationSearch";
 import { REQUIREMENT_LABEL } from "../lib/format";
 import { useCoverage } from "../state/coverage";
 import { usePlanner } from "../state/planner";
+import { useSaved } from "../state/saved";
 
 export default function Home() {
   const coverage = useCoverage();
   const { draft } = usePlanner();
+  const saved = useSaved();
   const cov = coverage.status === "ready" ? coverage.coverage : null;
   const label = (id: string) => cov?.locations.find((l) => l.id === id)?.label ?? id;
   const resume = draft.originId && draft.destinationId ? { from: label(draft.originId), to: label(draft.destinationId) } : null;
@@ -52,7 +54,7 @@ export default function Home() {
 
       <section className="home-block" aria-labelledby="saved-title">
         <div className="block-head"><h2 id="saved-title">Saved destinations</h2><Link to="/saved">See all</Link></div>
-        <p className="muted">Nothing saved on this device yet.</p>
+        {saved.places.length === 0 ? <p className="muted">Nothing saved on this device yet.</p> : <ul className="chips" aria-label="Saved destinations">{saved.places.map((id) => <li key={id} className="chip"><Link to={`/explore?venue=${id}`}>{label(id)}</Link></li>)}</ul>}
       </section>
     </div>
   );

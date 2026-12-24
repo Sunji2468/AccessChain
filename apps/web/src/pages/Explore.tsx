@@ -1,29 +1,19 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import type { EntranceChoice } from "@accesschain/core";
 import { IconList, IconSearch } from "../components/icons";
 import type { MapPoint } from "../components/JourneyMap";
 import { VenueSheet } from "../components/VenueSheet";
 import { VenueStatusBadge } from "../components/VenueStatusBadge";
 import { REQUIREMENT_LABEL } from "../lib/format";
-import { requirementsFromDraft, travelerSource } from "../lib/assess";
-import { arrivalFrom, entranceChoice } from "../lib/entrances";
-import { VENUE_STATUS_CONDITION, VENUE_STATUS_LABEL, venueStatus, type VenueStatus } from "../lib/venueStatus";
+import { computeVenueSummaries, type VenueSummary } from "../lib/venueSummaries";
+import { VENUE_STATUS_CONDITION, VENUE_STATUS_LABEL, type VenueStatus } from "../lib/venueStatus";
 import { useCoverage } from "../state/coverage";
 import { useFixtures } from "../state/fixtures";
 import { usePlanner } from "../state/planner";
 import { useSettings } from "../state/settings";
+import { useSaved } from "../state/saved";
 
 const JourneyMap = lazy(() => import("../components/JourneyMap"));
-
-export interface VenueSummary {
-  venueId: string;
-  label: string;
-  status: VenueStatus;
-  choice: EntranceChoice;
-  center: { lat: number; lon: number } | null;
-  sourceCount: number;
-}
 
 const FILTERS: Array<{ key: "all" | VenueStatus; label: string }> = [
   { key: "all", label: "All places" },
@@ -39,6 +29,7 @@ export default function Explore() {
   const fixtures = useFixtures();
   const { draft, setDraft } = usePlanner();
   const { settings } = useSettings();
+  const saved = useSaved();
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const [filter, setFilter] = useState<"all" | VenueStatus>("all");
@@ -71,16 +62,7 @@ export default function Explore() {
     return () => mo.disconnect();
   }, []);
 
-  const venues = useMemo<VenueSummary[]>(() => {
-    if (fixtures.status !== "ready") return [];
-    const { bundle, entrances } = fixtures;
-    const arrival = arrivalFrom(draft, arrivalTime);
-    const reqs = requirementsFromDraft(draft);
-    return Object.values(entrances.venues).map((v) => {
-      const choice = entranceChoice(v, [...bundle.sources, travelerSource()], reqs, arrival, bundle.capturedAt, [], draft.avoidEntranceKinds);
-      return { venueId: v.venueId, label: v.label, status: venueStatus(choice), choice, center: v.record.venue.center ?? null, sourceCount: v.record.sources.length };
-    });
-  }, [fixtures, draft, arrivalTime]);
+  const venues = useMemo<VenueSummary[]>(() => (fixtures.status === "ready" ? computeVenueSummaries(fixtures.bundle, fixtures.entrances, draft, arrivalTime) : []), [fixtures, draft, arrivalTime]);
 
   if (coverage.status === "loading" || fixtures.status === "loading") return <div className="wrap section"><p role="status">Loading places…</p></div>;
   if (coverage.status === "error" || fixtures.status === "error") {
@@ -220,7 +202,7 @@ export default function Explore() {
                 </button>
                 {view === "list" && selected?.venueId === v.venueId && fixtures.status === "ready" && (
                   <div className="venue-inline">
-                    <VenueSheet venue={v} starts={startsFor(v.venueId)} onPlan={() => planHere()} onPlanFrom={(id) => planHere(id)} capturedAt={fixtures.bundle.capturedAt} selectedEntranceId={entranceId} onSelectEntrance={setEntranceId} />
+                    <VenueSheet venue={v} starts={startsFor(v.venueId)} onPlan={() => planHere()} onPlanFrom={(id) => planHere(id)} capturedAt={fixtures.bundle.capturedAt} selectedEntranceId={entranceId} onSelectEntrance={setEntranceId} isSaved={saved.places.includes(v.venueId)} onToggleSaved={() => saved.togglePlace(v.venueId)} />
                   </div>
                 )}
               </li>
@@ -254,7 +236,7 @@ export default function Explore() {
                 </button>
               </div>
             </div>
-            {sheet !== "peek" && <VenueSheet venue={selected} starts={startsFor(selected.venueId)} onPlan={() => planHere()} onPlanFrom={(id) => planHere(id)} capturedAt={fixtures.bundle.capturedAt} selectedEntranceId={entranceId} onSelectEntrance={setEntranceId} showOsm={showOsm} onShowOsm={setShowOsm} />}
+            {sheet !== "peek" && <VenueSheet venue={selected} starts={startsFor(selected.venueId)} onPlan={() => planHere()} onPlanFrom={(id) => planHere(id)} capturedAt={fixtures.bundle.capturedAt} selectedEntranceId={entranceId} onSelectEntrance={setEntranceId} showOsm={showOsm} onShowOsm={setShowOsm} isSaved={saved.places.includes(selected.venueId)} onToggleSaved={() => saved.togglePlace(selected.venueId)} />}
             {sheet === "peek" && <div className="peek"><VenueStatusBadge status={selected.status} /></div>}
           </aside>
         )}

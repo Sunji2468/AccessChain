@@ -18,6 +18,7 @@ import { AssessmentProvider } from "./state/assessment";
 import { FixturesProvider } from "./state/fixtures";
 import { CoverageProvider, useCoverage } from "./state/coverage";
 import { PlannerProvider, usePlanner } from "./state/planner";
+import { SavedProvider } from "./state/saved";
 import { ProfilesProvider, useProfiles } from "./state/profiles";
 import { SettingsProvider } from "./state/settings";
 
@@ -52,6 +53,7 @@ export default function App() {
           <ProfilesProvider>
           <DefaultProfileApplier />
           <FixturesProvider>
+          <SavedProvider>
           <AssessmentProvider>
           <AriProvider>
             <PageObjectInstaller />
@@ -75,6 +77,7 @@ export default function App() {
             </BrowserRouter>
           </AriProvider>
           </AssessmentProvider>
+          </SavedProvider>
           </FixturesProvider>
           </ProfilesProvider>
         </PlannerProvider>

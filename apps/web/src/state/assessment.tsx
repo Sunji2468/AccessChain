@@ -3,8 +3,9 @@ import { diffAssessments, type Assessment, type AssessmentDiff, type CandidateRe
 import type { EntranceChoice } from "@accesschain/core";
 import type { EntrancesBundle, FixtureBundle, FixtureJourney, VenueEntranceData } from "../data/fixtureTypes";
 import { setEntranceProvider } from "../agent/bridge";
-import { arrivalFrom, composeWithEntrance, defaultArrivalTime, entranceChoice, syntheticClosure, type Arrival } from "../lib/entrances";
-import { alternativesOf, compareEntries, evaluateEntry, findEntry, requirementsFromDraft, travelerSource } from "../lib/assess";
+import { defaultArrivalTime, entranceChoice, type Arrival } from "../lib/entrances";
+import { requirementsFromDraft, travelerSource } from "../lib/assess";
+import { computeView, type LiveState } from "../lib/computeView";
 import { readLiveEquipment, type LiveEvent } from "../lib/live";
 import { useFixtures } from "./fixtures";
 import { usePlanner } from "./planner";
@@ -76,30 +77,11 @@ export function AssessmentProvider({ children }: { children: ReactNode }) {
   }, [route]);
 
   const compute = useCallback(
-    (liveState: { observations: Observation[]; at: string } | null, attested: boolean, arrivalClock: string = arrivalTime, closure: string | null = closureFor): AssessmentView => {
+    (liveState: LiveState | null, attested: boolean, arrivalClock: string = arrivalTime, closure: string | null = closureFor): AssessmentView => {
       if (fixtures.status === "loading") return { status: "loading" };
       if (fixtures.status === "error") return { status: "error", message: fixtures.message };
-      const bundle = fixtures.bundle;
-      const entry = findEntry(bundle, draft.originId, draft.destinationId);
-      if (!entry) {
-        return { status: "unsupported", reason: draft.originId && draft.destinationId ? "No saved evidence exists for this pair of places yet." : "Typed places cannot be assessed. Choose places from the lists." };
-      }
-      const opts = { now: liveState?.at ?? bundle.capturedAt, extraObservations: liveState?.observations ?? [], selfAttested: attested };
-      const venue = fixtures.entrances.venues[entry.destinationId];
-      let entries = [entry, ...alternativesOf(bundle, entry.id)];
-      let entrance: Extract<AssessmentView, { status: "ready" }>["entrance"] = null;
-      if (venue) {
-        const arrival = arrivalFrom(draft, arrivalClock);
-        const extra = closure ? [syntheticClosure(venue, closure, opts.now)] : [];
-        const choice = entranceChoice(venue, [...bundle.sources, travelerSource()], requirementsFromDraft(draft), arrival, opts.now, extra, draft.avoidEntranceKinds);
-        entries = entries.map((e) => composeWithEntrance(e, venue, choice, arrival, opts.now, extra));
-        entrance = { venue, choice, arrival, entrances: fixtures.entrances };
-      }
-      const [composed, ...composedAlts] = entries as [FixtureJourney, ...FixtureJourney[]];
-      const withEnt = Boolean(venue);
-      const assessment = evaluateEntry(bundle, composed, draft, opts, withEnt);
-      const comparison = compareEntries(bundle, [composed, ...composedAlts], composed.id, draft, opts, withEnt);
-      return { status: "ready", bundle, entry: composed, alternatives: composedAlts, assessment, comparison, mode: liveState ? "rechecked" : "saved", asOf: opts.now, entrance };
+      const result = computeView({ bundle: fixtures.bundle, entrances: fixtures.entrances, draft, live: liveState, selfAttested: attested, arrivalTime: arrivalClock, closureFor: closure });
+      return result.status === "unsupported" ? { status: "unsupported", reason: result.reason } : { status: "ready", ...result.view };
     },
     [fixtures, draft, arrivalTime, closureFor],
   );
