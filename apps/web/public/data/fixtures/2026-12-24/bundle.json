@@ -1,8 +1,8 @@
 {
  "schema": "accesschain.fixtures/0",
  "city": "nyc",
- "capturedAt": "2026-12-24T17:59:00.000Z",
- "feedsCapturedAt": "2026-12-24T17:55:39.087Z",
+ "capturedAt": "2026-12-24T18:13:14.763Z",
+ "feedsCapturedAt": "2026-12-24T18:13:14.763Z",
  "provenance": "saved",
  "sources": [
   {
@@ -50,6 +50,32 @@
    "name": "Brooklyn Botanic Garden: Accessibility",
    "url": "https://www.bbg.org/visit/accessibility",
    "authority": "official"
+  },
+  {
+   "id": "amnh-map",
+   "name": "AMNH museum map (PDF)",
+   "url": "https://www.amnh.org/content/download/385996/5752508/file/english-map.pdf",
+   "authority": "official"
+  },
+  {
+   "id": "amnh-visit",
+   "name": "AMNH Visitor Information (PDF)",
+   "url": "https://www.amnh.org/content/download/431834/6241965/file/visitor-information-english.pdf",
+   "authority": "official"
+  },
+  {
+   "id": "amnh-plan",
+   "name": "AMNH: Plan your visit",
+   "url": "https://www.amnh.org/plan-your-visit",
+   "authority": "official"
+  },
+  {
+   "id": "osm-entrances",
+   "name": "OpenStreetMap entrance nodes (Overpass API)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "authority": "derived",
+   "license": "ODbL 1.0",
+   "attribution": "© OpenStreetMap contributors"
   },
   {
    "id": "osm",
@@ -214,7 +240,7 @@
     {
      "id": "jh-queens-museum.entry.1",
      "segmentId": "entry",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "static_facility",
@@ -227,7 +253,7 @@
     {
      "id": "jh-queens-museum.entry.2",
      "segmentId": "entry",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "equipment_status",
@@ -235,12 +261,12 @@
      "finding": "unknown",
      "basis": "absence_of_report",
      "claim": "No current outage was listed for EL420 at capture. The feed lists outages only, so this is not confirmation that the equipment works. EL420 has an outage scheduled to begin 01/07/2027 10:00:00 PM.",
-     "excerpt": "Checked 107 listed outages."
+     "excerpt": "Checked 108 listed outages."
     },
     {
      "id": "jh-queens-museum.board0.3",
      "segmentId": "board0",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "step_free",
      "finding": "source_unavailable",
@@ -253,7 +279,7 @@
     {
      "id": "jh-queens-museum.ride0.4",
      "segmentId": "ride0",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "wheelchair_vehicle",
      "finding": "source_unavailable",
@@ -266,7 +292,7 @@
     {
      "id": "jh-queens-museum.exit.5",
      "segmentId": "exit",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "static_facility",
@@ -287,12 +313,13 @@
      "evidenceKind": "venue_statement",
      "sourceId": "venue-queens-museum",
      "claim": "The Queens Museum says it is accessible to wheelchair and mobility-device users.",
-     "excerpt": "The Museum is accessible to wheelchair and mobility-device users."
+     "excerpt": "The Museum is accessible to wheelchair and mobility-device users.",
+     "scope": "building"
     },
     {
      "id": "jh-queens-museum.exit.5r",
      "segmentId": "r-entry",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "static_facility",
@@ -305,7 +332,7 @@
     {
      "id": "jh-queens-museum.board0.3r",
      "segmentId": "r-board0",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "step_free",
      "finding": "source_unavailable",
@@ -318,7 +345,7 @@
     {
      "id": "jh-queens-museum.ride0.4r",
      "segmentId": "r-ride0",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "wheelchair_vehicle",
      "finding": "source_unavailable",
@@ -331,7 +358,7 @@
     {
      "id": "jh-queens-museum.entry.1r",
      "segmentId": "r-exit",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "static_facility",
@@ -344,7 +371,7 @@
     {
      "id": "jh-queens-museum.entry.2r",
      "segmentId": "r-exit",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "equipment_status",
@@ -352,7 +379,7 @@
      "finding": "unknown",
      "basis": "absence_of_report",
      "claim": "No current outage was listed for EL420 at capture. The feed lists outages only, so this is not confirmation that the equipment works. EL420 has an outage scheduled to begin 01/07/2027 10:00:00 PM.",
-     "excerpt": "Checked 107 listed outages."
+     "excerpt": "Checked 108 listed outages."
     }
    ],
    "segmentMeta": {
@@ -586,7 +613,7 @@
     {
      "id": "jh-queens-museum-via-flushing.entry.1",
      "segmentId": "entry",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "static_facility",
@@ -599,7 +626,7 @@
     {
      "id": "jh-queens-museum-via-flushing.entry.2",
      "segmentId": "entry",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "equipment_status",
@@ -607,12 +634,12 @@
      "finding": "unknown",
      "basis": "absence_of_report",
      "claim": "No current outage was listed for EL420 at capture. The feed lists outages only, so this is not confirmation that the equipment works. EL420 has an outage scheduled to begin 01/07/2027 10:00:00 PM.",
-     "excerpt": "Checked 107 listed outages."
+     "excerpt": "Checked 108 listed outages."
     },
     {
      "id": "jh-queens-museum-via-flushing.board0.3",
      "segmentId": "board0",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "step_free",
      "finding": "source_unavailable",
@@ -625,7 +652,7 @@
     {
      "id": "jh-queens-museum-via-flushing.ride0.4",
      "segmentId": "ride0",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "wheelchair_vehicle",
      "finding": "source_unavailable",
@@ -638,7 +665,7 @@
     {
      "id": "jh-queens-museum-via-flushing.exit.5",
      "segmentId": "exit",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "static_facility",
@@ -651,7 +678,7 @@
     {
      "id": "jh-queens-museum-via-flushing.exit.6",
      "segmentId": "exit",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "equipment_status",
@@ -659,7 +686,7 @@
      "finding": "unknown",
      "basis": "absence_of_report",
      "claim": "No current outage was listed for EL414 at capture. The feed lists outages only, so this is not confirmation that the equipment works.",
-     "excerpt": "Checked 107 listed outages."
+     "excerpt": "Checked 108 listed outages."
     },
     {
      "id": "jh-queens-museum-via-flushing.dest.7",
@@ -672,12 +699,13 @@
      "evidenceKind": "venue_statement",
      "sourceId": "venue-queens-museum",
      "claim": "The Queens Museum says it is accessible to wheelchair and mobility-device users.",
-     "excerpt": "The Museum is accessible to wheelchair and mobility-device users."
+     "excerpt": "The Museum is accessible to wheelchair and mobility-device users.",
+     "scope": "building"
     },
     {
      "id": "jh-queens-museum-via-flushing.exit.5r",
      "segmentId": "r-entry",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "static_facility",
@@ -690,7 +718,7 @@
     {
      "id": "jh-queens-museum-via-flushing.exit.6r",
      "segmentId": "r-entry",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "equipment_status",
@@ -698,12 +726,12 @@
      "finding": "unknown",
      "basis": "absence_of_report",
      "claim": "No current outage was listed for EL414 at capture. The feed lists outages only, so this is not confirmation that the equipment works.",
-     "excerpt": "Checked 107 listed outages."
+     "excerpt": "Checked 108 listed outages."
     },
     {
      "id": "jh-queens-museum-via-flushing.board0.3r",
      "segmentId": "r-board0",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "step_free",
      "finding": "source_unavailable",
@@ -716,7 +744,7 @@
     {
      "id": "jh-queens-museum-via-flushing.ride0.4r",
      "segmentId": "r-ride0",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "wheelchair_vehicle",
      "finding": "source_unavailable",
@@ -729,7 +757,7 @@
     {
      "id": "jh-queens-museum-via-flushing.entry.1r",
      "segmentId": "r-exit",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "static_facility",
@@ -742,7 +770,7 @@
     {
      "id": "jh-queens-museum-via-flushing.entry.2r",
      "segmentId": "r-exit",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "equipment_status",
@@ -750,7 +778,7 @@
      "finding": "unknown",
      "basis": "absence_of_report",
      "claim": "No current outage was listed for EL420 at capture. The feed lists outages only, so this is not confirmation that the equipment works. EL420 has an outage scheduled to begin 01/07/2027 10:00:00 PM.",
-     "excerpt": "Checked 107 listed outages."
+     "excerpt": "Checked 108 listed outages."
     }
    ],
    "segmentMeta": {
@@ -1053,7 +1081,7 @@
     {
      "id": "pp-brooklyn-botanic.entry.1",
      "segmentId": "entry",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "static_facility",
@@ -1066,7 +1094,7 @@
     {
      "id": "pp-brooklyn-botanic.entry.2",
      "segmentId": "entry",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "equipment_status",
@@ -1074,12 +1102,12 @@
      "finding": "unknown",
      "basis": "absence_of_report",
      "claim": "No current outage was listed for EL382 at capture. The feed lists outages only, so this is not confirmation that the equipment works. EL382 has an outage scheduled to begin 12/28/2026 10:00:00 PM.",
-     "excerpt": "Checked 107 listed outages."
+     "excerpt": "Checked 108 listed outages."
     },
     {
      "id": "pp-brooklyn-botanic.board0.3",
      "segmentId": "board0",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "step_free",
      "finding": "source_unavailable",
@@ -1092,7 +1120,7 @@
     {
      "id": "pp-brooklyn-botanic.ride0.4",
      "segmentId": "ride0",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "wheelchair_vehicle",
      "finding": "source_unavailable",
@@ -1105,7 +1133,7 @@
     {
      "id": "pp-brooklyn-botanic.transfer.5",
      "segmentId": "transfer",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "static_facility",
@@ -1118,7 +1146,7 @@
     {
      "id": "pp-brooklyn-botanic.transfer.6",
      "segmentId": "transfer",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "equipment_status",
@@ -1126,12 +1154,12 @@
      "finding": "unknown",
      "basis": "absence_of_report",
      "claim": "No current outage was listed for EL307, EL304 at capture. The feed lists outages only, so this is not confirmation that the equipment works. EL307 has an outage scheduled to begin 12/29/2026 10:00:00 PM. EL304 has an outage scheduled to begin 01/14/2027 10:00:00 PM.",
-     "excerpt": "Checked 107 listed outages."
+     "excerpt": "Checked 108 listed outages."
     },
     {
      "id": "pp-brooklyn-botanic.board1.7",
      "segmentId": "board1",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "step_free",
      "finding": "source_unavailable",
@@ -1144,7 +1172,7 @@
     {
      "id": "pp-brooklyn-botanic.ride1.8",
      "segmentId": "ride1",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "wheelchair_vehicle",
      "finding": "source_unavailable",
@@ -1157,7 +1185,7 @@
     {
      "id": "pp-brooklyn-botanic.exit.9",
      "segmentId": "exit",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "static_facility",
@@ -1221,7 +1249,7 @@
     {
      "id": "pp-brooklyn-botanic.exit.9r",
      "segmentId": "r-entry",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "static_facility",
@@ -1247,7 +1275,7 @@
     {
      "id": "pp-brooklyn-botanic.board1.7r",
      "segmentId": "r-board1",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "step_free",
      "finding": "source_unavailable",
@@ -1260,7 +1288,7 @@
     {
      "id": "pp-brooklyn-botanic.ride1.8r",
      "segmentId": "r-ride1",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "wheelchair_vehicle",
      "finding": "source_unavailable",
@@ -1273,7 +1301,7 @@
     {
      "id": "pp-brooklyn-botanic.transfer.5r",
      "segmentId": "r-transfer",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "static_facility",
@@ -1286,7 +1314,7 @@
     {
      "id": "pp-brooklyn-botanic.transfer.6r",
      "segmentId": "r-transfer",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "equipment_status",
@@ -1294,12 +1322,12 @@
      "finding": "unknown",
      "basis": "absence_of_report",
      "claim": "No current outage was listed for EL307, EL304 at capture. The feed lists outages only, so this is not confirmation that the equipment works. EL307 has an outage scheduled to begin 12/29/2026 10:00:00 PM. EL304 has an outage scheduled to begin 01/14/2027 10:00:00 PM.",
-     "excerpt": "Checked 107 listed outages."
+     "excerpt": "Checked 108 listed outages."
     },
     {
      "id": "pp-brooklyn-botanic.board0.3r",
      "segmentId": "r-board0",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "step_free",
      "finding": "source_unavailable",
@@ -1312,7 +1340,7 @@
     {
      "id": "pp-brooklyn-botanic.ride0.4r",
      "segmentId": "r-ride0",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "wheelchair_vehicle",
      "finding": "source_unavailable",
@@ -1325,7 +1353,7 @@
     {
      "id": "pp-brooklyn-botanic.entry.1r",
      "segmentId": "r-exit",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "static_facility",
@@ -1338,7 +1366,7 @@
     {
      "id": "pp-brooklyn-botanic.entry.2r",
      "segmentId": "r-exit",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "equipment_status",
@@ -1346,7 +1374,7 @@
      "finding": "unknown",
      "basis": "absence_of_report",
      "claim": "No current outage was listed for EL382 at capture. The feed lists outages only, so this is not confirmation that the equipment works. EL382 has an outage scheduled to begin 12/28/2026 10:00:00 PM.",
-     "excerpt": "Checked 107 listed outages."
+     "excerpt": "Checked 108 listed outages."
     }
    ],
    "segmentMeta": {
@@ -1689,7 +1717,7 @@
     {
      "id": "inwood-amnh.entry.1",
      "segmentId": "entry",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "static_facility",
@@ -1702,7 +1730,7 @@
     {
      "id": "inwood-amnh.entry.2",
      "segmentId": "entry",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "equipment_status",
@@ -1715,7 +1743,7 @@
     {
      "id": "inwood-amnh.board0.3",
      "segmentId": "board0",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "step_free",
      "finding": "source_unavailable",
@@ -1728,7 +1756,7 @@
     {
      "id": "inwood-amnh.ride0.4",
      "segmentId": "ride0",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "wheelchair_vehicle",
      "finding": "source_unavailable",
@@ -1741,7 +1769,7 @@
     {
      "id": "inwood-amnh.transfer.5",
      "segmentId": "transfer",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "static_facility",
@@ -1754,7 +1782,7 @@
     {
      "id": "inwood-amnh.transfer.6",
      "segmentId": "transfer",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "equipment_status",
@@ -1762,12 +1790,12 @@
      "finding": "unknown",
      "basis": "absence_of_report",
      "claim": "No current outage was listed for EL141, EL140 at capture. The feed lists outages only, so this is not confirmation that the equipment works.",
-     "excerpt": "Checked 107 listed outages."
+     "excerpt": "Checked 108 listed outages."
     },
     {
      "id": "inwood-amnh.board1.7",
      "segmentId": "board1",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "step_free",
      "finding": "source_unavailable",
@@ -1780,7 +1808,7 @@
     {
      "id": "inwood-amnh.ride1.8",
      "segmentId": "ride1",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "wheelchair_vehicle",
      "finding": "source_unavailable",
@@ -1793,7 +1821,7 @@
     {
      "id": "inwood-amnh.exit.9",
      "segmentId": "exit",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "static_facility",
@@ -1804,7 +1832,20 @@
      "claim": "MTA lists 81 St-Museum of Natural History (C B) exit as not ADA accessible."
     },
     {
-     "id": "inwood-amnh.dest.10",
+     "id": "inwood-amnh.exit.10",
+     "segmentId": "exit",
+     "retrievedAt": "2026-12-24T18:05:00.000Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "finding": "barrier",
+     "basis": "positive_statement",
+     "evidenceKind": "venue_statement",
+     "sourceId": "amnh-visit",
+     "claim": "The Museum says the 81st Street subway station is not wheelchair accessible.",
+     "excerpt": "The 81st Street subway station is not wheelchair accessible."
+    },
+    {
+     "id": "inwood-amnh.dest.11",
      "segmentId": "dest",
      "retrievedAt": "2026-12-24T17:57:00.000Z",
      "provenance": "unavailable",
@@ -1819,7 +1860,7 @@
     {
      "id": "inwood-amnh.exit.9r",
      "segmentId": "r-entry",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "static_facility",
@@ -1830,9 +1871,22 @@
      "claim": "MTA lists 81 St-Museum of Natural History (C B) exit as not ADA accessible."
     },
     {
+     "id": "inwood-amnh.exit.10r",
+     "segmentId": "r-entry",
+     "retrievedAt": "2026-12-24T18:05:00.000Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "finding": "barrier",
+     "basis": "positive_statement",
+     "evidenceKind": "venue_statement",
+     "sourceId": "amnh-visit",
+     "claim": "The Museum says the 81st Street subway station is not wheelchair accessible.",
+     "excerpt": "The 81st Street subway station is not wheelchair accessible."
+    },
+    {
      "id": "inwood-amnh.board1.7r",
      "segmentId": "r-board1",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "step_free",
      "finding": "source_unavailable",
@@ -1845,7 +1899,7 @@
     {
      "id": "inwood-amnh.ride1.8r",
      "segmentId": "r-ride1",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "wheelchair_vehicle",
      "finding": "source_unavailable",
@@ -1858,7 +1912,7 @@
     {
      "id": "inwood-amnh.transfer.5r",
      "segmentId": "r-transfer",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "static_facility",
@@ -1871,7 +1925,7 @@
     {
      "id": "inwood-amnh.transfer.6r",
      "segmentId": "r-transfer",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "equipment_status",
@@ -1879,12 +1933,12 @@
      "finding": "unknown",
      "basis": "absence_of_report",
      "claim": "No current outage was listed for EL141, EL140 at capture. The feed lists outages only, so this is not confirmation that the equipment works.",
-     "excerpt": "Checked 107 listed outages."
+     "excerpt": "Checked 108 listed outages."
     },
     {
      "id": "inwood-amnh.board0.3r",
      "segmentId": "r-board0",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "step_free",
      "finding": "source_unavailable",
@@ -1897,7 +1951,7 @@
     {
      "id": "inwood-amnh.ride0.4r",
      "segmentId": "r-ride0",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "wheelchair_vehicle",
      "finding": "source_unavailable",
@@ -1910,7 +1964,7 @@
     {
      "id": "inwood-amnh.entry.1r",
      "segmentId": "r-exit",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "static_facility",
@@ -1923,7 +1977,7 @@
     {
      "id": "inwood-amnh.entry.2r",
      "segmentId": "r-exit",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "equipment_status",
@@ -1987,7 +2041,8 @@
     "exit": {
      "stopId": "A21",
      "station": "81 St-Museum of Natural History",
-     "equipment": []
+     "equipment": [],
+     "note": "The Museum names the 72nd Street station (1, 2, 3 trains) with a connection on the northbound M7 on Amsterdam Avenue as the closest accessible station. That route is not assessed here."
     },
     "walk": {
      "note": "No walking route or distance is recorded because no routing provider is connected."
@@ -2004,6 +2059,7 @@
      "stopId": "A21",
      "station": "81 St-Museum of Natural History",
      "equipment": [],
+     "note": "The Museum names the 72nd Street station (1, 2, 3 trains) with a connection on the northbound M7 on Amsterdam Avenue as the closest accessible station. That route is not assessed here.",
      "returnOf": "exit"
     },
     "r-board1": {
@@ -2065,6 +2121,7 @@
     "mta-stations",
     "mta-equipment",
     "mta-gtfs",
+    "amnh-visit",
     "venue-amnh"
    ],
    "notes": []
@@ -2295,7 +2352,7 @@
     {
      "id": "inwood-amnh-via-181.bus.1",
      "segmentId": "bus",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "wheelchair_vehicle",
      "finding": "source_unavailable",
@@ -2308,7 +2365,7 @@
     {
      "id": "inwood-amnh-via-181.walk-to-181.2",
      "segmentId": "walk-to-181",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "finding": "unknown",
@@ -2321,7 +2378,7 @@
     {
      "id": "inwood-amnh-via-181.entry.3",
      "segmentId": "entry",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "static_facility",
@@ -2334,7 +2391,7 @@
     {
      "id": "inwood-amnh-via-181.entry.4",
      "segmentId": "entry",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "equipment_status",
@@ -2342,12 +2399,12 @@
      "finding": "unknown",
      "basis": "absence_of_report",
      "claim": "No current outage was listed for EL119, EL518 at capture. The feed lists outages only, so this is not confirmation that the equipment works.",
-     "excerpt": "Checked 107 listed outages."
+     "excerpt": "Checked 108 listed outages."
     },
     {
      "id": "inwood-amnh-via-181.board0.5",
      "segmentId": "board0",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "step_free",
      "finding": "source_unavailable",
@@ -2360,7 +2417,7 @@
     {
      "id": "inwood-amnh-via-181.ride0.6",
      "segmentId": "ride0",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "wheelchair_vehicle",
      "finding": "source_unavailable",
@@ -2373,7 +2430,7 @@
     {
      "id": "inwood-amnh-via-181.transfer.7",
      "segmentId": "transfer",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "static_facility",
@@ -2386,7 +2443,7 @@
     {
      "id": "inwood-amnh-via-181.transfer.8",
      "segmentId": "transfer",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "equipment_status",
@@ -2394,12 +2451,12 @@
      "finding": "unknown",
      "basis": "absence_of_report",
      "claim": "No current outage was listed for EL141, EL140 at capture. The feed lists outages only, so this is not confirmation that the equipment works.",
-     "excerpt": "Checked 107 listed outages."
+     "excerpt": "Checked 108 listed outages."
     },
     {
      "id": "inwood-amnh-via-181.board1.9",
      "segmentId": "board1",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "step_free",
      "finding": "source_unavailable",
@@ -2412,7 +2469,7 @@
     {
      "id": "inwood-amnh-via-181.ride1.10",
      "segmentId": "ride1",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "wheelchair_vehicle",
      "finding": "source_unavailable",
@@ -2425,7 +2482,7 @@
     {
      "id": "inwood-amnh-via-181.exit.11",
      "segmentId": "exit",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "static_facility",
@@ -2436,7 +2493,20 @@
      "claim": "MTA lists 81 St-Museum of Natural History (C B) exit as not ADA accessible."
     },
     {
-     "id": "inwood-amnh-via-181.dest.12",
+     "id": "inwood-amnh-via-181.exit.12",
+     "segmentId": "exit",
+     "retrievedAt": "2026-12-24T18:05:00.000Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "finding": "barrier",
+     "basis": "positive_statement",
+     "evidenceKind": "venue_statement",
+     "sourceId": "amnh-visit",
+     "claim": "The Museum says the 81st Street subway station is not wheelchair accessible.",
+     "excerpt": "The 81st Street subway station is not wheelchair accessible."
+    },
+    {
+     "id": "inwood-amnh-via-181.dest.13",
      "segmentId": "dest",
      "retrievedAt": "2026-12-24T17:57:00.000Z",
      "provenance": "unavailable",
@@ -2451,7 +2521,7 @@
     {
      "id": "inwood-amnh-via-181.exit.11r",
      "segmentId": "r-entry",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "static_facility",
@@ -2462,9 +2532,22 @@
      "claim": "MTA lists 81 St-Museum of Natural History (C B) exit as not ADA accessible."
     },
     {
+     "id": "inwood-amnh-via-181.exit.12r",
+     "segmentId": "r-entry",
+     "retrievedAt": "2026-12-24T18:05:00.000Z",
+     "provenance": "saved",
+     "requirement": "step_free",
+     "finding": "barrier",
+     "basis": "positive_statement",
+     "evidenceKind": "venue_statement",
+     "sourceId": "amnh-visit",
+     "claim": "The Museum says the 81st Street subway station is not wheelchair accessible.",
+     "excerpt": "The 81st Street subway station is not wheelchair accessible."
+    },
+    {
      "id": "inwood-amnh-via-181.board1.9r",
      "segmentId": "r-board1",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "step_free",
      "finding": "source_unavailable",
@@ -2477,7 +2560,7 @@
     {
      "id": "inwood-amnh-via-181.ride1.10r",
      "segmentId": "r-ride1",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "wheelchair_vehicle",
      "finding": "source_unavailable",
@@ -2490,7 +2573,7 @@
     {
      "id": "inwood-amnh-via-181.transfer.7r",
      "segmentId": "r-transfer",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "static_facility",
@@ -2503,7 +2586,7 @@
     {
      "id": "inwood-amnh-via-181.transfer.8r",
      "segmentId": "r-transfer",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "equipment_status",
@@ -2511,12 +2594,12 @@
      "finding": "unknown",
      "basis": "absence_of_report",
      "claim": "No current outage was listed for EL141, EL140 at capture. The feed lists outages only, so this is not confirmation that the equipment works.",
-     "excerpt": "Checked 107 listed outages."
+     "excerpt": "Checked 108 listed outages."
     },
     {
      "id": "inwood-amnh-via-181.board0.5r",
      "segmentId": "r-board0",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "step_free",
      "finding": "source_unavailable",
@@ -2529,7 +2612,7 @@
     {
      "id": "inwood-amnh-via-181.ride0.6r",
      "segmentId": "r-ride0",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "unavailable",
      "requirement": "wheelchair_vehicle",
      "finding": "source_unavailable",
@@ -2542,7 +2625,7 @@
     {
      "id": "inwood-amnh-via-181.entry.3r",
      "segmentId": "r-exit",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "static_facility",
@@ -2555,7 +2638,7 @@
     {
      "id": "inwood-amnh-via-181.entry.4r",
      "segmentId": "r-exit",
-     "retrievedAt": "2026-12-24T17:55:39.087Z",
+     "retrievedAt": "2026-12-24T18:13:14.763Z",
      "provenance": "saved",
      "requirement": "step_free",
      "evidenceKind": "equipment_status",
@@ -2563,7 +2646,7 @@
      "finding": "unknown",
      "basis": "absence_of_report",
      "claim": "No current outage was listed for EL119, EL518 at capture. The feed lists outages only, so this is not confirmation that the equipment works.",
-     "excerpt": "Checked 107 listed outages."
+     "excerpt": "Checked 108 listed outages."
     }
    ],
    "segmentMeta": {
@@ -2704,6 +2787,7 @@
     "mta-stations",
     "mta-equipment",
     "mta-gtfs",
+    "amnh-visit",
     "venue-amnh"
    ],
    "notes": []

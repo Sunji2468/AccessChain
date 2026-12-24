@@ -15,8 +15,23 @@ export interface Proposal {
 
 type ProposeHandler = (proposal: Proposal) => void;
 
+import type { EntranceChoice, Source } from "@accesschain/core";
+import type { VenueEntranceData } from "../data/fixtureTypes";
+
+export interface EntranceContext {
+  data: VenueEntranceData;
+  choice: EntranceChoice;
+  arrival: { day: number; time: string };
+  asOf: string;
+  sources: Source[];
+}
+let entranceProvider: ((venueId?: string) => EntranceContext | null) | null = null;
+export function setEntranceProvider(next: typeof entranceProvider): void {
+  entranceProvider = next;
+}
+
 const TIME = /^([01][0-9]|2[0-3]):[0-5][0-9]$/;
-const KINDS = new Set(["step_free", "wheelchair_vehicle", "max_walk", "accessible_restroom", "rest_opportunity", "avoid_stairs"]);
+const KINDS = new Set(["step_free", "wheelchair_vehicle", "max_walk", "accessible_restroom", "rest_opportunity", "avoid_stairs", "independent_entry"]);
 
 let handler: ProposeHandler | null = null;
 let coverage: Coverage | null = null;
@@ -40,6 +55,8 @@ export function installPageObject(next: Coverage): void {
     }),
     locationIds: () => ({ starts: starts.map((l) => l.id), destinations: destinations.map((l) => l.id) }),
     proposeJourneyRequest: (args: Record<string, unknown>) => proposeJourneyRequest(args),
+    getVenueEntrances: (args: { venueId?: string }) => getVenueEntrances(args.venueId),
+    assessVenueEntrances: (args: { venueId?: string }) => assessVenueEntrances(args.venueId),
   };
 }
 
@@ -71,4 +88,43 @@ export function proposeJourneyRequest(args: Record<string, unknown>) {
   if (!handler) return { ok: false, reason: "The planning form is not open, so there is nowhere to show a proposal." };
   handler(proposal);
   return { ok: true, status: "awaiting_user_review", applied: false, note: "Shown on the planning form. Nothing changes until the visitor applies it.", proposal };
+}
+
+const SRC_NAME = (sources: Source[], id: string) => sources.find((s) => s.id === id)?.name ?? id;
+
+/** What is documented about each entrance, as plain records. No condition is decided here. */
+export function getVenueEntrances(venueId?: string) {
+  const ctx = entranceProvider?.(venueId);
+  if (!ctx) return { ok: false, reason: "No assessed journey with entrance data is open. Open an assessment first." };
+  return {
+    ok: true,
+    venueId: ctx.data.venueId,
+    venue: ctx.data.label,
+    entrances: ctx.data.entrances.map((e) => ({
+      id: e.id, name: e.name, kind: e.kind, level: e.levelOrFloor ?? null, description: e.description ?? null,
+      location: e.location ? { lat: e.location.lat, lon: e.location.lon, basis: e.location.basis, source: SRC_NAME(ctx.sources, e.location.sourceId) } : null,
+      openingWindows: e.openingWindows ?? null, hoursCoverage: e.hoursCoverage ?? null,
+      documented: ctx.data.observations.filter((o) => o.segmentId.startsWith(`ent.${e.id}.`)).map((o) => ({ requirement: o.requirement, finding: o.finding, claim: o.claim, scope: o.scope ?? "entrance", source: SRC_NAME(ctx.sources, o.sourceId), provenance: o.provenance, retrievedAt: o.retrievedAt })),
+    })),
+    notes: ctx.data.notes,
+  };
+}
+
+/** The deterministic engine's result for the entrances. Agents report it and cannot change it. */
+export function assessVenueEntrances(venueId?: string) {
+  const ctx = entranceProvider?.(venueId);
+  if (!ctx) return { ok: false, reason: "No assessed journey with entrance data is open. Open an assessment first." };
+  const { choice } = ctx;
+  return {
+    ok: true,
+    venue: ctx.data.label,
+    assumedArrival: `${ctx.arrival.time} (day ${ctx.arrival.day} of the week). The arrival time is chosen by the traveler, not predicted.`,
+    assessedAt: ctx.asOf,
+    status: choice.status,
+    recommendedEntranceId: choice.recommendedId,
+    summary: choice.summary,
+    primaryEntranceProblem: choice.primaryProblem,
+    entrances: choice.ranked.map((r) => ({ id: r.entranceId, name: r.name, condition: r.condition, reasonCode: r.reasonCode, openAtArrival: r.opening.state, toConfirm: r.outstanding })),
+    reminder: "Conditions can change. This reports available evidence and is not a guarantee.",
+  };
 }

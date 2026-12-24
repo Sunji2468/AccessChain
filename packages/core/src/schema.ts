@@ -24,6 +24,10 @@ export const REQUIREMENT_KINDS = [
   "accessible_restroom",
   "rest_opportunity",
   "avoid_stairs",
+  /** The entrance is open at the planned arrival time. Added automatically for entrance assessment. */
+  "open_at_arrival",
+  /** The traveler can enter without calling for staff help or using an intercom. */
+  "independent_entry",
 ] as const;
 export const RequirementKindSchema = z.enum(REQUIREMENT_KINDS);
 export type RequirementKind = z.infer<typeof RequirementKindSchema>;
@@ -46,6 +50,8 @@ export const EVIDENCE_KINDS = [
   "venue_statement",
   "user_report",
   "computed",
+  "opening_hours",
+  "closure_notice",
 ] as const;
 export const EvidenceKindSchema = z.enum(EVIDENCE_KINDS);
 export type EvidenceKind = z.infer<typeof EvidenceKindSchema>;
@@ -60,6 +66,8 @@ export const SEGMENT_KINDS = [
   "walk",
   "destination_entrance",
   "destination_facilities",
+  /** The path from the arrival point (stop, drop-off) to a specific entrance. */
+  "final_approach",
 ] as const;
 export const SegmentKindSchema = z.enum(SEGMENT_KINDS);
 export type SegmentKind = z.infer<typeof SegmentKindSchema>;
@@ -147,6 +155,13 @@ export const ObservationSchema = z
     retrievedAt: isoTime,
     observedAt: isoTime.optional(),
     failureReason: z.string().optional(),
+    /**
+     * `building`: the source describes the whole venue and names no entrance. It never counts as support for a
+     * specific entrance. `entrance`: the source names the entrance it describes.
+     */
+    scope: z.enum(["entrance", "building"]).optional(),
+    /** What kind of physical fact this is, for display only. The engine decides from `requirement` and `finding`. */
+    feature: z.enum(["step_free", "ramp", "elevator", "door", "automatic_door", "intercom", "staff_assistance", "opening_hours", "closure", "connection", "location"]).optional(),
   })
   .refine((o) => (o.finding === "source_unavailable") === (o.basis === "failure"), {
     message: "finding source_unavailable must pair with basis failure",
@@ -164,6 +179,8 @@ export type Observation = z.infer<typeof ObservationSchema>;
 
 export const JourneySchema = z.object({
   id: z.string().min(1),
+  /** `entrance` journeys describe one entrance only, so they need no departure segment. */
+  scope: z.enum(["journey", "entrance"]).default("journey"),
   label: z.string().min(1),
   city: z.string().min(1),
   segments: z.array(SegmentSchema).min(1),

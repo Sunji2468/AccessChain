@@ -15,6 +15,12 @@ export function createStaticPage(coverage) {
     locationIds() {
       return { starts: starts.map((l) => l.id), destinations: destinations.map((l) => l.id) };
     },
+    getVenueEntrances() {
+      return { ok: false, reason: "This console has no open assessment, so there are no entrances to read." };
+    },
+    assessVenueEntrances() {
+      return { ok: false, reason: "This console has no open assessment, so there are no entrances to assess." };
+    },
     proposeJourneyRequest(args) {
       // Same rule as the app: refuse bad input and change nothing.
       for (const field of ["departTime", "returnTime"]) {

@@ -21,7 +21,7 @@ export interface Draft {
 }
 
 export const OTHER = "__other__";
-const KINDS: RequirementKind[] = ["step_free", "wheelchair_vehicle", "max_walk", "accessible_restroom", "rest_opportunity", "avoid_stairs"];
+const KINDS: RequirementKind[] = ["step_free", "wheelchair_vehicle", "max_walk", "accessible_restroom", "rest_opportunity", "avoid_stairs", "independent_entry"];
 
 function pad(n: number): string {
   return String(n).padStart(2, "0");

@@ -9,6 +9,11 @@ import { Ari, ARI_DESCRIPTION } from "./Ari";
 import { useAriState } from "./AriCompanion";
 import { IconClose, IconSend } from "./icons";
 
+const ENTRANCE_SUGGESTIONS = [
+  "Which entrance can I use at this venue?",
+  "Why is the main entrance a problem for me?",
+  "What is still unknown about the alternative entrance?",
+];
 const SUGGESTIONS = [
   "From Prospect Park to the Brooklyn Botanic Garden at 10am, step-free, and return at 4pm.",
   "I use a wheelchair and need an accessible restroom. Going to the American Museum of Natural History at 11am from Inwood.",
@@ -100,7 +105,7 @@ export function AriPanel() {
             <div>
               <p className="small muted">Try one of these, or write your own below:</p>
               <ul className="suggestions">
-                {SUGGESTIONS.map((s) => (
+                {(/assessment|entrance/i.test(context) ? ENTRANCE_SUGGESTIONS : SUGGESTIONS).map((s) => (
                   <li key={s}><button type="button" className="suggestion" onClick={() => void send(s)} disabled={busy}>{s}</button></li>
                 ))}
               </ul>

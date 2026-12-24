@@ -77,6 +77,26 @@ describe("demoPlan", () => {
     expect(step.content).toMatch(/demonstration mode/i);
   });
 
+  it("sends entrance questions to the Entrance Agent and reports only its tool result", () => {
+    const coordTools = [...tools, "entrance_agent"];
+    const first = demoPlan([coordinator, { role: "user", content: "Which entrance can I use at this venue?" }], coordTools, locations);
+    expect(first.toolCall?.name).toBe("entrance_agent");
+    const entranceSystem = { role: "system", content: "You are the Entrance Agent for AccessChain." };
+    const call = demoPlan([entranceSystem, { role: "user", content: "x" }], ["website_assess_venue_entrances"], locations);
+    expect(call.toolCall?.name).toBe("website_assess_venue_entrances");
+    const result = { status: "succeeded", result: { ok: true, venue: "Test Museum", summary: "Best documented option: East.", primaryEntranceProblem: { explanation: "Main has stairs." }, entrances: [{ name: "East", condition: "unverified", toConfirm: ["path not documented"], openAtArrival: "unknown" }], assumedArrival: "11:00.", reminder: "Not a guarantee." } };
+    const final = demoPlan([entranceSystem, { role: "user", content: "x" }, { role: "tool", name: "website_assess_venue_entrances", content: JSON.stringify(result) }], ["website_assess_venue_entrances"], locations);
+    expect(final.content).toContain("Best documented option: East.");
+    expect(final.content).toContain("Main has stairs.");
+    expect(final.content).not.toMatch(/fully accessible|guaranteed/i);
+  });
+
+  it("refuses to report when no assessment is open", () => {
+    const entranceSystem = { role: "system", content: "You are the Entrance Agent for AccessChain." };
+    const final = demoPlan([entranceSystem, { role: "user", content: "x" }, { role: "tool", name: "website_assess_venue_entrances", content: JSON.stringify({ status: "succeeded", result: { ok: false, reason: "No assessed journey is open." } }) }], ["website_assess_venue_entrances"], locations);
+    expect(final.content).toContain("No assessed journey is open.");
+  });
+
   it("never claims anything was applied", () => {
     const step = demoPlan(
       [

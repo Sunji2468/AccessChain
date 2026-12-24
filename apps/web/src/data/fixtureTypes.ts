@@ -37,3 +37,26 @@ export interface FixtureBundle {
   gtfsFacts: { hasWheelchairBoarding: boolean; hasWheelchairAccessible: boolean; hasPathways: boolean };
   journeys: FixtureJourney[];
 }
+
+import type { Entrance } from "@accesschain/core";
+
+export interface OsmCandidate {
+  id: number;
+  lat: number;
+  lon: number;
+  tags: Record<string, string>;
+}
+export interface VenueEntranceData {
+  venueId: string;
+  label: string;
+  entrances: Entrance[];
+  observations: Observation[];
+  /** OpenStreetMap entrance nodes that no source ties to a documented entrance. Shown as unknown. */
+  osmCandidates: OsmCandidate[];
+  notes: string[];
+}
+export interface EntrancesBundle {
+  schema: string;
+  capturedAt: string;
+  venues: Record<string, VenueEntranceData>;
+}

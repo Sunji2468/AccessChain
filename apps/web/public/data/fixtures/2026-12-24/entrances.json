@@ -1,0 +1,550 @@
+{
+ "schema": "accesschain.entrances/0",
+ "capturedAt": "2026-12-24T18:13:14.763Z",
+ "venues": {
+  "amnh": {
+   "venueId": "amnh",
+   "label": "American Museum of Natural History",
+   "entrances": [
+    {
+     "id": "cpw",
+     "venueId": "amnh",
+     "name": "Central Park West entrance (Floor 2)",
+     "kind": "main",
+     "levelOrFloor": "Floor 2",
+     "description": "The grand entrance on the Central Park West side. OpenStreetMap tags the located node as the main entrance.",
+     "location": {
+      "lat": 40.7808808,
+      "lon": -73.9729263,
+      "basis": "osm",
+      "sourceId": "osm-entrances"
+     },
+     "openingWindows": [
+      {
+       "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "from": "00:00",
+       "to": "10:00"
+      },
+      {
+       "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "from": "17:00",
+       "to": "24:00"
+      }
+     ],
+     "hoursCoverage": "partial",
+     "hoursSourceId": "amnh-plan",
+     "hoursRetrievedAt": "2026-12-24T18:05:00.000Z"
+    },
+    {
+     "id": "rose",
+     "venueId": "amnh",
+     "name": "81st Street / Rose Center entrance",
+     "kind": "secondary",
+     "description": "The museum names this entrance for use before 10 am and after 5 pm. No source gives its coordinates.",
+     "openingWindows": [
+      {
+       "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "from": "00:00",
+       "to": "10:00"
+      },
+      {
+       "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "from": "17:00",
+       "to": "24:00"
+      }
+     ],
+     "hoursCoverage": "partial",
+     "hoursSourceId": "amnh-plan",
+     "hoursRetrievedAt": "2026-12-24T18:05:00.000Z"
+    },
+    {
+     "id": "subway",
+     "venueId": "amnh",
+     "name": "Subway entrance (Lower Level)",
+     "kind": "transit",
+     "levelOrFloor": "Lower Level",
+     "description": "The museum's connection to the 81 St-Museum of Natural History subway station.",
+     "connections": {
+      "transit": [
+       "81 St-Museum of Natural History (B, C)"
+      ]
+     }
+    }
+   ],
+   "observations": [
+    {
+     "id": "e.amnh.cpw.1",
+     "segmentId": "ent.cpw.entrance",
+     "basis": "positive_statement",
+     "provenance": "saved",
+     "scope": "entrance",
+     "retrievedAt": "2026-12-24T18:05:00.000Z",
+     "requirement": "step_free",
+     "finding": "barrier",
+     "evidenceKind": "venue_statement",
+     "feature": "step_free",
+     "sourceId": "amnh-map",
+     "claim": "The museum's map lists the Central Park West (Floor 2) entrance as an exception to its wheelchair-accessible entrances.",
+     "excerpt": "All Museum entrances and exits are wheelchair accessible, except the Central Park West (Floor 2) and Subway (Lower Level) entrances and exits."
+    },
+    {
+     "id": "e.amnh.subway.2",
+     "segmentId": "ent.subway.entrance",
+     "basis": "positive_statement",
+     "provenance": "saved",
+     "scope": "entrance",
+     "retrievedAt": "2026-12-24T18:05:00.000Z",
+     "requirement": "step_free",
+     "finding": "barrier",
+     "evidenceKind": "venue_statement",
+     "feature": "step_free",
+     "sourceId": "amnh-map",
+     "claim": "The museum's map lists the Subway (Lower Level) entrance as an exception to its wheelchair-accessible entrances.",
+     "excerpt": "All Museum entrances and exits are wheelchair accessible, except the Central Park West (Floor 2) and Subway (Lower Level) entrances and exits."
+    },
+    {
+     "id": "e.amnh.rose.3",
+     "segmentId": "ent.rose.entrance",
+     "basis": "positive_statement",
+     "provenance": "saved",
+     "scope": "entrance",
+     "retrievedAt": "2026-12-24T18:05:00.000Z",
+     "requirement": "step_free",
+     "finding": "supported",
+     "evidenceKind": "venue_statement",
+     "feature": "step_free",
+     "sourceId": "amnh-map",
+     "claim": "The museum's map says all entrances are wheelchair accessible except two. The 81st Street / Rose Center entrance is not one of the two. The map does not describe this entrance itself.",
+     "excerpt": "All Museum entrances and exits are wheelchair accessible, except the Central Park West (Floor 2) and Subway (Lower Level) entrances and exits."
+    }
+   ],
+   "osmCandidates": [
+    {
+     "id": 2745426686,
+     "lat": 40.7804351,
+     "lon": -73.9762021,
+     "tags": {
+      "addr:housenumber": "66",
+      "addr:postcode": "10023",
+      "addr:street": "West 77th Street",
+      "entrance": "yes"
+     }
+    },
+    {
+     "id": 2745579142,
+     "lat": 40.782269,
+     "lon": -73.9719253,
+     "tags": {
+      "addr:housenumber": "1",
+      "addr:postcode": "10024",
+      "addr:street": "West 81st Street",
+      "entrance": "main"
+     }
+    },
+    {
+     "id": 3269834164,
+     "lat": 40.7805375,
+     "lon": -73.9746591,
+     "tags": {
+      "entrance": "yes"
+     }
+    },
+    {
+     "id": 10172953760,
+     "lat": 40.781694,
+     "lon": -73.9748597,
+     "tags": {
+      "entrance": "yes"
+     }
+    },
+    {
+     "id": 10172953936,
+     "lat": 40.7807573,
+     "lon": -73.9730824,
+     "tags": {
+      "entrance": "yes"
+     }
+    },
+    {
+     "id": 10172953937,
+     "lat": 40.7810469,
+     "lon": -73.9728622,
+     "tags": {
+      "entrance": "yes"
+     }
+    },
+    {
+     "id": 10172954207,
+     "lat": 40.7804376,
+     "lon": -73.9747306,
+     "tags": {
+      "entrance": "yes"
+     }
+    },
+    {
+     "id": 10172955745,
+     "lat": 40.7817747,
+     "lon": -73.9730655,
+     "tags": {
+      "entrance": "yes"
+     }
+    },
+    {
+     "id": 12023658265,
+     "lat": 40.7803613,
+     "lon": -73.9760262,
+     "tags": {
+      "addr:housenumber": "50",
+      "addr:street": "West 77th Street",
+      "entrance": "yes"
+     }
+    },
+    {
+     "id": 12475069257,
+     "lat": 40.7826801,
+     "lon": -73.9753293,
+     "tags": {
+      "entrance": "yes",
+      "level": "0"
+     }
+    }
+   ],
+   "notes": [
+    "Source files were read as search-result excerpts of the official AMNH PDFs. The museum's accessibility page itself returned HTTP 403.",
+    "The museum documents the 81st Street / Rose Center entrance for use before 10 am and after 5 pm. Hours at other times are not documented in the sources read."
+   ]
+  },
+  "brooklyn-botanic-garden": {
+   "venueId": "brooklyn-botanic-garden",
+   "label": "Brooklyn Botanic Garden",
+   "entrances": [
+    {
+     "id": "washington",
+     "venueId": "brooklyn-botanic-garden",
+     "name": "Washington Avenue entrance",
+     "kind": "main",
+     "description": "Named in OpenStreetMap with entrance=main. The garden's page lists parking at the 990 Washington Avenue entrance.",
+     "location": {
+      "lat": 40.6694629,
+      "lon": -73.9626458,
+      "basis": "osm",
+      "sourceId": "osm-entrances"
+     }
+    },
+    {
+     "id": "flatbush",
+     "venueId": "brooklyn-botanic-garden",
+     "name": "Flatbush Avenue entrance",
+     "kind": "secondary",
+     "description": "Named on the garden's page as the site of an accessible single-user restroom. No source gives its coordinates."
+    },
+    {
+     "id": "admin",
+     "venueId": "brooklyn-botanic-garden",
+     "name": "Administration Building, 1000 Washington Avenue",
+     "kind": "other",
+     "description": "The garden says wheelchair users should leave through this building after hours. It does not describe it as a public entrance."
+    }
+   ],
+   "observations": [
+    {
+     "id": "e.brooklyn-botanic-garden.washington.4",
+     "segmentId": "ent.washington.entrance",
+     "basis": "positive_statement",
+     "provenance": "saved",
+     "scope": "entrance",
+     "retrievedAt": "2026-12-24T17:59:00.000Z",
+     "requirement": "step_free",
+     "finding": "supported",
+     "evidenceKind": "venue_statement",
+     "feature": "step_free",
+     "sourceId": "venue-bbg",
+     "claim": "The garden says visitors using wheelchairs can enter by any public entrance when it is open.",
+     "excerpt": "Visitors using wheelchairs can enter the Garden using any of the public entrances when the Garden is open."
+    },
+    {
+     "id": "e.brooklyn-botanic-garden.washington.5",
+     "segmentId": "ent.washington.entrance",
+     "basis": "positive_statement",
+     "provenance": "saved",
+     "scope": "entrance",
+     "retrievedAt": "2026-12-24T18:08:00.000Z",
+     "requirement": "step_free",
+     "finding": "supported",
+     "evidenceKind": "static_facility",
+     "feature": "step_free",
+     "sourceId": "osm-entrances",
+     "claim": "OpenStreetMap contributors tag this entrance wheelchair=yes.",
+     "excerpt": "wheelchair=yes"
+    },
+    {
+     "id": "e.brooklyn-botanic-garden.flatbush.6",
+     "segmentId": "ent.flatbush.entrance",
+     "basis": "positive_statement",
+     "provenance": "saved",
+     "scope": "entrance",
+     "retrievedAt": "2026-12-24T17:59:00.000Z",
+     "requirement": "step_free",
+     "finding": "supported",
+     "evidenceKind": "venue_statement",
+     "feature": "step_free",
+     "sourceId": "venue-bbg",
+     "claim": "The garden says visitors using wheelchairs can enter by any public entrance when it is open. It names the Flatbush Avenue entrance only for a restroom.",
+     "excerpt": "Visitors using wheelchairs can enter the Garden using any of the public entrances when the Garden is open."
+    },
+    {
+     "id": "e.brooklyn-botanic-garden.admin.7",
+     "segmentId": "ent.admin.entrance",
+     "basis": "absence_of_report",
+     "provenance": "saved",
+     "scope": "entrance",
+     "retrievedAt": "2026-12-24T17:59:00.000Z",
+     "requirement": "step_free",
+     "finding": "unknown",
+     "evidenceKind": "venue_statement",
+     "feature": "connection",
+     "sourceId": "venue-bbg",
+     "claim": "The garden names this building as an after-hours exit for wheelchair users. It does not say whether visitors can enter here."
+    }
+   ],
+   "osmCandidates": [
+    {
+     "id": 1241238091,
+     "lat": 40.6675425,
+     "lon": -73.9622909,
+     "tags": {
+      "entrance": "yes"
+     }
+    },
+    {
+     "id": 1770858853,
+     "lat": 40.6693107,
+     "lon": -73.96335,
+     "tags": {
+      "entrance": "yes"
+     }
+    },
+    {
+     "id": 2494258437,
+     "lat": 40.6671921,
+     "lon": -73.9620899,
+     "tags": {
+      "entrance": "service"
+     }
+    },
+    {
+     "id": 2494258438,
+     "lat": 40.6671989,
+     "lon": -73.9620234,
+     "tags": {
+      "entrance": "service"
+     }
+    },
+    {
+     "id": 3184509297,
+     "lat": 40.6659657,
+     "lon": -73.9652372,
+     "tags": {
+      "entrance": "yes"
+     }
+    },
+    {
+     "id": 3184509306,
+     "lat": 40.6657371,
+     "lon": -73.9645199,
+     "tags": {
+      "entrance": "yes",
+      "wheelchair": "no"
+     }
+    },
+    {
+     "id": 4799342643,
+     "lat": 40.6660452,
+     "lon": -73.9620219,
+     "tags": {
+      "access": "yes",
+      "entrance": "yes",
+      "wheelchair": "yes"
+     }
+    },
+    {
+     "id": 4799342646,
+     "lat": 40.6667924,
+     "lon": -73.9622276,
+     "tags": {
+      "entrance": "yes"
+     }
+    },
+    {
+     "id": 4799342650,
+     "lat": 40.6664216,
+     "lon": -73.9619983,
+     "tags": {
+      "access": "yes",
+      "entrance": "yes",
+      "wheelchair": "yes"
+     }
+    },
+    {
+     "id": 5665232636,
+     "lat": 40.6664344,
+     "lon": -73.961876,
+     "tags": {
+      "entrance": "service"
+     }
+    },
+    {
+     "id": 7103319774,
+     "lat": 40.6659501,
+     "lon": -73.9650059,
+     "tags": {
+      "entrance": "yes"
+     }
+    },
+    {
+     "id": 7103408773,
+     "lat": 40.6657584,
+     "lon": -73.9644663,
+     "tags": {
+      "entrance": "yes"
+     }
+    },
+    {
+     "id": 11957546862,
+     "lat": 40.6694178,
+     "lon": -73.9625213,
+     "tags": {
+      "entrance": "shop"
+     }
+    },
+    {
+     "id": 11963468984,
+     "lat": 40.6692734,
+     "lon": -73.9632512,
+     "tags": {
+      "entrance": "yes"
+     }
+    },
+    {
+     "id": 11963469017,
+     "lat": 40.6695739,
+     "lon": -73.962418,
+     "tags": {
+      "entrance": "shop"
+     }
+    },
+    {
+     "id": 11963469054,
+     "lat": 40.6693917,
+     "lon": -73.9627934,
+     "tags": {
+      "entrance": "yes"
+     }
+    },
+    {
+     "id": 11963474782,
+     "lat": 40.66936,
+     "lon": -73.9634222,
+     "tags": {
+      "entrance": "yes"
+     }
+    }
+   ],
+   "notes": [
+    "The garden's page gives no opening hours, so hours are undocumented here.",
+    "The page warns that some garden paths may be narrow, rough, uneven or steep."
+   ]
+  },
+  "queens-museum": {
+   "venueId": "queens-museum",
+   "label": "Queens Museum",
+   "entrances": [
+    {
+     "id": "unspecified",
+     "venueId": "queens-museum",
+     "name": "Museum entrance (not described by the museum)",
+     "kind": "main",
+     "description": "The museum's accessibility page describes the building as a whole and names no entrance."
+    }
+   ],
+   "observations": [
+    {
+     "id": "e.queens-museum.unspecified.8",
+     "segmentId": "ent.unspecified.entrance",
+     "basis": "positive_statement",
+     "provenance": "saved",
+     "scope": "building",
+     "retrievedAt": "2026-12-24T17:58:00.000Z",
+     "requirement": "step_free",
+     "finding": "supported",
+     "evidenceKind": "venue_statement",
+     "feature": "step_free",
+     "sourceId": "venue-queens-museum",
+     "claim": "The Queens Museum says it is accessible to wheelchair and mobility-device users. The statement names no entrance.",
+     "excerpt": "The Museum is accessible to wheelchair and mobility-device users."
+    }
+   ],
+   "osmCandidates": [
+    {
+     "id": 2885688513,
+     "lat": 40.7464114,
+     "lon": -73.8495485,
+     "tags": {
+      "entrance": "yes"
+     }
+    },
+    {
+     "id": 6202706939,
+     "lat": 40.7459598,
+     "lon": -73.8464441,
+     "tags": {
+      "entrance": "yes"
+     }
+    },
+    {
+     "id": 9680254464,
+     "lat": 40.7457782,
+     "lon": -73.8470382,
+     "tags": {
+      "entrance": "yes"
+     }
+    }
+   ],
+   "notes": [
+    "The page also says the museum is actively researching ways to improve its physical accessibility."
+   ]
+  }
+ }
+}

@@ -298,3 +298,25 @@ thead th { background: var(--c-bg-sunk); }
 .results-head .ari-companion { margin: var(--space-3) 0 var(--space-6); }
 .view-switch { max-width: 100%; flex-wrap: wrap; }
 .view-switch button { flex: 1 1 auto; }
+
+/* The Last 100 Meters */
+.last100 { margin-top: var(--space-7); padding: var(--space-5) 0; border-top: 3px solid var(--c-primary); }
+.lead-sm { max-width: 60ch; }
+.l100-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin: var(--space-4) 0; }
+.l100-controls .field { margin: 0; }
+.l100-controls p { margin: 0; }
+.l100-summary { display: grid; gap: var(--space-2); justify-items: start; border: 2px solid var(--st-bd); border-radius: var(--radius); padding: var(--space-4); background: var(--c-surface); margin-bottom: var(--space-5); }
+.l100-summary p { margin: 0; max-width: 70ch; }
+.l100-grid { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 62rem) { .l100-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+.entrance-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); }
+.entrance-btn { display: grid; gap: var(--space-2); width: 100%; text-align: left; background: var(--c-surface); border: 2px solid var(--c-line); border-inline-start: 6px solid var(--st-bd, var(--c-line-strong)); border-radius: var(--radius); padding: var(--space-3) var(--space-4); font: inherit; color: inherit; cursor: pointer; }
+.entrance-list li[data-selected="true"] .entrance-btn { border-color: var(--c-primary); outline: 2px solid var(--c-primary); outline-offset: 0; }
+.aspects { display: grid; gap: var(--space-2); }
+.aspect { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); justify-content: space-between; }
+.aspect-label { font-size: var(--step--1); color: var(--c-ink-2); }
+.entrance-detail { margin-top: var(--space-5); border: 1px solid var(--c-line); border-radius: var(--radius); padding: var(--space-4); background: var(--c-bg); display: grid; gap: var(--space-3); }
+.entrance-detail h3, .entrance-detail h4 { margin: 0; }
+.map-toggle { margin-bottom: var(--space-3); }
+.map-marker.muted { border-style: dashed; width: 1.4rem; height: 1.4rem; opacity: 0.8; }
+.map-marker.muted svg { width: 12px; height: 12px; }

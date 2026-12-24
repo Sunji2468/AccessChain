@@ -72,6 +72,18 @@ export function demoPlan(messages: ChatMessage[], toolNames: string[], locations
     return { content: `Sample journeys on this site: ${journeys.map((j) => `${j.label} (${j.id})`).join("; ")}. No accessibility evidence has been gathered for them in this step.` };
   }
 
+  // Entrance Agent: report the engine's entrance result exactly. It adds no judgment of its own.
+  if (system.includes("You are the Entrance Agent")) {
+    const res = toolResult(messages, "website_assess_venue_entrances");
+    if (!res && has("website_assess_venue_entrances")) return { content: "", toolCall: { name: "website_assess_venue_entrances", arguments: {} } };
+    const r = (res?.result ?? {}) as Record<string, unknown>;
+    if (r["ok"] !== true) return { content: `I cannot report on entrances: ${String(r["reason"] ?? "the assessment returned nothing")}` };
+    const entrances = (r["entrances"] as Array<{ name: string; condition: string; toConfirm: string[]; openAtArrival: string }>) ?? [];
+    const problem = r["primaryEntranceProblem"] as { explanation?: string } | null;
+    const lines = entrances.map((e) => `${e.name}: ${e.condition}${e.toConfirm.length ? `, ${e.toConfirm.length} item${e.toConfirm.length === 1 ? "" : "s"} to confirm` : ""}; open at arrival: ${e.openAtArrival}.`);
+    return { content: `${String(r["venue"])}. ${String(r["summary"])} ${problem?.explanation ? `The main entrance: ${problem.explanation} ` : ""}Entrances, best documented first: ${lines.join(" ")} Planned arrival: ${String(r["assumedArrival"])} ${String(r["reminder"])}` };
+  }
+
   // Journey Coordinator.
   const proposed = toolResult(messages, "website_propose_journey_request");
   if (proposed) {
@@ -101,6 +113,12 @@ export function demoPlan(messages: ChatMessage[], toolNames: string[], locations
     if (parsed.returnTime) args["returnTime"] = parsed.returnTime;
     if (parsed.requirements.length) args["requirements"] = parsed.requirements;
     return { content: "", toolCall: { name: "website_propose_journey_request", arguments: args } };
+  }
+
+  const entranceAnswer = toolResult(messages, "entrance_agent");
+  if (entranceAnswer) return { content: typeof entranceAnswer.result === "string" ? entranceAnswer.result : entranceAnswer.raw.slice(0, 1500) };
+  if (/\b(entrances?|get in|enter the|door|doors|way in|which entrance)\b/i.test(userText) && has("entrance_agent")) {
+    return { content: "", toolCall: { name: "entrance_agent", arguments: { request: userText } } };
   }
 
   const delegated = toolResult(messages, "evidence_agent");

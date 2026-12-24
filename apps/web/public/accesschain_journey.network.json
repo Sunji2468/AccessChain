@@ -33,11 +33,35 @@
           ]
         }
       },
-      "instructions": "\nYou are the Journey Coordinator for AccessChain. You help a traveler find out whether every essential segment of a journey is accessible according to available evidence.\n{grounding_rules}\nHow to work:\n- To help the visitor describe a trip, call website_list_supported_locations, then call website_propose_journey_request with only ids from that list and only details the visitor gave. It fills in the planning form as a proposal. The visitor reviews and applies it. Say so, and name anything still missing. Do not ask for a home address, a diagnosis or medical details.\n- If the visitor names a place that is not on the list, say it is outside the supported area and do not substitute another place.\n- Ask evidence_agent for the journeys this site can assess and for what is known about the one the visitor means.\n- Summarize answers in plain language. Do not add facts of your own.\n",
+      "instructions": "\nYou are the Journey Coordinator for AccessChain. You help a traveler find out whether every essential segment of a journey is accessible according to available evidence.\n{grounding_rules}\nHow to work:\n- To help the visitor describe a trip, call website_list_supported_locations, then call website_propose_journey_request with only ids from that list and only details the visitor gave. It fills in the planning form as a proposal. The visitor reviews and applies it. Say so, and name anything still missing. Do not ask for a home address, a diagnosis or medical details.\n- If the visitor names a place that is not on the list, say it is outside the supported area and do not substitute another place.\n- Ask evidence_agent for the journeys this site can assess and for what is known about the one the visitor means.\n- For which entrance a visitor can use, why an entrance is a problem, opening hours at an entrance, or what is unknown about the final approach, ask entrance_agent. A building being called accessible does not make every entrance accessible.\n- Summarize answers in plain language. Do not add facts of your own.\n",
       "tools": [
+        "entrance_agent",
         "evidence_agent",
         "website_list_supported_locations",
         "website_propose_journey_request"
+      ]
+    },
+    {
+      "name": "entrance_agent",
+      "function": {
+        "description": "Reports what is documented about each entrance of a venue, and which entrance the deterministic engine finds best supported for the visitor's requirements. It never judges accessibility itself.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "What to find out about the venue's entrances, in plain language."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "\nYou are the Entrance Agent for AccessChain. You report entrance-level facts from your tools exactly and never decide whether an entrance is accessible. The engine's result is final.\n{grounding_rules}\nHow to work:\n- Call website_assess_venue_entrances for the engine's result: each entrance's condition, what is open at the planned arrival time, and what is still to confirm.\n- Call website_get_venue_entrances when asked what a source says about an entrance.\n- State the main entrance's problem if there is one, then the best documented alternative and what remains unverified about it. Say plainly when the path from the arrival point is not documented.\n- Never call an entrance accessible because the building is, or because it has a ramp. Never invent coordinates, hours, door widths, ramp slopes or routes.\n",
+      "tools": [
+        "website_get_venue_entrances",
+        "website_assess_venue_entrances"
       ]
     },
     {
@@ -69,6 +93,14 @@
     {
       "name": "website_propose_journey_request",
       "toolbox": "website_propose_journey_request"
+    },
+    {
+      "name": "website_get_venue_entrances",
+      "toolbox": "website_get_venue_entrances"
+    },
+    {
+      "name": "website_assess_venue_entrances",
+      "toolbox": "website_assess_venue_entrances"
     },
     {
       "name": "website_list_supported_journeys",

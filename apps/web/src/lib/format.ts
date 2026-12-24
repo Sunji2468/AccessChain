@@ -26,6 +26,8 @@ export const REQUIREMENT_LABEL: Record<string, string> = {
   accessible_restroom: "Accessible restroom",
   rest_opportunity: "Places to rest",
   avoid_stairs: "Avoiding stairs",
+  open_at_arrival: "Open when you arrive",
+  independent_entry: "Entering without staff help",
 };
 
 export function formatTime(iso: string): string {

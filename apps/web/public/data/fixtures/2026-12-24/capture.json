@@ -1,7 +1,7 @@
 {
  "schema": "accesschain.capture/0",
- "capturedAt": "2026-12-24T17:59:00.000Z",
- "feedsCapturedAt": "2026-12-24T17:55:39.087Z",
+ "capturedAt": "2026-12-24T18:13:14.763Z",
+ "feedsCapturedAt": "2026-12-24T18:13:14.763Z",
  "script": "apps/web/scripts/capture-fixtures.mjs",
  "inputs": [
   {
@@ -14,9 +14,9 @@
   {
    "id": "mta-equipment",
    "url": "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fnyct_ene.json",
-   "bytes": 44157,
-   "sha256": "68e9108ba7a1971f071a28b0e0b0dec3cf775da6a3ea9f3aebb50f11e392813c",
-   "records": 107
+   "bytes": 44638,
+   "sha256": "36db9d0293c3b5d00c9c19a38939292355cea4c8aaa7910ced5a0640fd3da04e",
+   "records": 108
   },
   {
    "id": "mta-equipment-inventory",
@@ -49,6 +49,26 @@
   {
    "id": "venue-bbg",
    "readAt": "2026-12-24T17:59:00.000Z",
+   "method": "Page read by hand; failed requests are recorded as unavailable observations."
+  },
+  {
+   "id": "amnh-map",
+   "readAt": "2026-12-24T18:05:00.000Z",
+   "method": "Page read by hand; failed requests are recorded as unavailable observations."
+  },
+  {
+   "id": "amnh-visit",
+   "readAt": "2026-12-24T18:05:00.000Z",
+   "method": "Page read by hand; failed requests are recorded as unavailable observations."
+  },
+  {
+   "id": "amnh-plan",
+   "readAt": "2026-12-24T18:05:00.000Z",
+   "method": "Page read by hand; failed requests are recorded as unavailable observations."
+  },
+  {
+   "id": "osm-entrances",
+   "readAt": "2026-12-24T18:08:00.000Z",
    "method": "Page read by hand; failed requests are recorded as unavailable observations."
   }
  ],

@@ -12,6 +12,8 @@ export const DEFAULT_FRESHNESS: FreshnessPolicy = {
   schedule_attribute: 90 * DAY,
   static_facility: 365 * DAY,
   venue_statement: 365 * DAY,
+  opening_hours: 90 * DAY,
+  closure_notice: 24 * 60 * MINUTE,
   user_report: 7 * DAY,
   // A computed observation is only as good as its inputs. The engine only creates these
   // for walking distance and treats them as always fresh because the inputs are in the journey.

@@ -17,6 +17,8 @@ class SiteActions {
     actions.register(SiteActions.listSupportedJourneysAction());
     actions.register(SiteActions.listSupportedLocationsAction());
     actions.register(SiteActions.proposeJourneyRequestAction());
+    actions.register(SiteActions.getVenueEntrancesAction());
+    actions.register(SiteActions.assessVenueEntrancesAction());
   }
 
   /**
@@ -59,6 +61,36 @@ class SiteActions {
       effect: "read",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
       execute: () => SiteActions.page().listSupportedLocations(),
+    };
+  }
+
+  /**
+   * Describe the read of documented entrance records for the venue of the open assessment.
+   *
+   * :return: The action definition.
+   */
+  static getVenueEntrancesAction() {
+    return {
+      name: "get_venue_entrances",
+      description: "Read the documented entrances of the venue in the open assessment: each entrance's name, level, source-given location (or null), documented opening windows, and the statements sources made about it with their sources and timestamps. Changes nothing. Returns ok false when no assessment is open.",
+      effect: "read",
+      inputSchema: { type: "object", properties: { venueId: { type: "string", description: "Venue id. Leave out for the venue in the open assessment." } }, additionalProperties: false },
+      execute: (args) => SiteActions.page().getVenueEntrances(args ?? {}),
+    };
+  }
+
+  /**
+   * Describe the read of the deterministic engine's entrance result.
+   *
+   * :return: The action definition.
+   */
+  static assessVenueEntrancesAction() {
+    return {
+      name: "assess_venue_entrances",
+      description: "Read the deterministic engine's assessment of each entrance of the venue in the open assessment, for the visitor's requirements and chosen arrival time: condition, reason code, whether it is open at arrival, what is still to confirm, the main entrance's problem and the best documented option. The result is final. Changes nothing.",
+      effect: "read",
+      inputSchema: { type: "object", properties: { venueId: { type: "string", description: "Venue id. Leave out for the venue in the open assessment." } }, additionalProperties: false },
+      execute: (args) => SiteActions.page().assessVenueEntrances(args ?? {}),
     };
   }
 

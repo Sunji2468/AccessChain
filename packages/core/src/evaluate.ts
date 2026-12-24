@@ -54,8 +54,9 @@ export const DEFAULT_APPLIES: Record<SegmentKind, RequirementKind[]> = {
   transfer: ["step_free", "avoid_stairs", "max_walk", "rest_opportunity"],
   station_exit: ["step_free", "avoid_stairs"],
   walk: ["step_free", "avoid_stairs", "max_walk", "rest_opportunity"],
-  destination_entrance: ["step_free", "avoid_stairs"],
+  destination_entrance: ["step_free", "avoid_stairs", "open_at_arrival", "independent_entry"],
   destination_facilities: ["accessible_restroom", "rest_opportunity"],
+  final_approach: ["step_free", "avoid_stairs", "max_walk", "rest_opportunity"],
 };
 
 /** Observation kinds that also inform a requirement. Stairs and step-free access describe the same fact. */
@@ -71,13 +72,15 @@ const REQUIREMENT_LABEL: Record<RequirementKind, string> = {
   accessible_restroom: "an accessible restroom",
   rest_opportunity: "somewhere to rest",
   avoid_stairs: "avoiding stairs",
+  open_at_arrival: "the entrance being open when you arrive",
+  independent_entry: "entering without staff help",
 };
 
 const STEP_FREE_STYLE: RequirementKind[] = ["step_free", "avoid_stairs"];
 
 /** Evidence about what is currently operating, as opposed to how a place is designed or documented. */
-const CURRENT_STATUS: EvidenceKind[] = ["equipment_status", "service_alert"];
-const DESIGN_LEVEL: EvidenceKind[] = ["static_facility", "schedule_attribute", "venue_statement"];
+const CURRENT_STATUS: EvidenceKind[] = ["equipment_status", "service_alert", "closure_notice"];
+const DESIGN_LEVEL: EvidenceKind[] = ["static_facility", "schedule_attribute", "venue_statement", "opening_hours"];
 
 /**
  * A current-status barrier (an elevator is out of service) does not contradict design-level support
@@ -257,8 +260,11 @@ function evaluateRequirementCore(
     const authority = ctx.sources.get(o.sourceId)?.authority;
     if (authority === "user_reported") return false;
     if (authority === "self_attested") return segment.kind === "departure";
+    // A statement about the whole building says nothing about this entrance.
+    if (o.scope === "building" && segment.kind === "destination_entrance") return false;
     return true;
   });
+  const buildingOnly = supports.filter((o) => o.scope === "building" && segment.kind === "destination_entrance");
 
   const refs = (list: Observation[], role: EvidenceRef["role"]): EvidenceRef[] =>
     list.map((o) => ({ observationId: o.id, role }));
@@ -335,6 +341,14 @@ function evaluateRequirementCore(
     };
   }
 
+  if (buildingOnly.length > 0 && buildingOnly.length === supports.length) {
+    return {
+      ...base,
+      ...decide("unverified", "BUILDING_LEVEL_ONLY", `${srcName(ctx, buildingOnly[0]!)} describes the venue as a whole ("${buildingOnly[0]!.claim}") but does not describe this entrance. A building-level statement is not enough for ${label} at "${segment.label}".`),
+      evidence: refs(buildingOnly, "insufficient"),
+    };
+  }
+
   if (supports.length > 0) {
     return {
       ...base,
@@ -365,6 +379,14 @@ function evaluateRequirementCore(
     return {
       ...base,
       ...decide("unverified", "ABSENCE_NOT_PROOF", `No report was found about ${label} at "${segment.label}". Not finding a report is not proof that it is available.`),
+      evidence: refs(absences, "insufficient"),
+    };
+  }
+
+  if (segment.kind === "final_approach") {
+    return {
+      ...base,
+      ...decide("unverified", "NO_EVIDENCE", `The path to this entrance is not documented, so ${label} on that path is unverified. No route was assumed from a straight line.`),
       evidence: refs(absences, "insufficient"),
     };
   }
@@ -420,6 +442,11 @@ const RECHECK_ACTION: Record<Exclude<Condition, "supported" | "barrier">, string
 function coverageGaps(journey: Journey, essentialReqs: Requirement[], essentialSegments: Segment[]): string[] {
   const gaps: string[] = [];
   const kinds = new Set(essentialSegments.map((s) => s.kind));
+  if (journey.scope === "entrance") {
+    if (!kinds.has("destination_entrance")) gaps.push("no essential entrance segment");
+    for (const req of essentialReqs) if (!essentialSegments.some((s) => appliesTo(s, req.kind))) gaps.push(`no segment carries ${REQUIREMENT_LABEL[req.kind]}`);
+    return gaps;
+  }
   if (!kinds.has("departure")) gaps.push("no essential departure segment");
   if (!kinds.has("destination_entrance")) gaps.push("no essential destination entrance segment");
   if (kinds.has("ride") && !kinds.has("boarding")) gaps.push("a ride with no boarding segment");

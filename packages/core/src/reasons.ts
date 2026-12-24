@@ -30,6 +30,7 @@ export const REASONS = {
   NO_EVIDENCE: "unverified",
   ABSENCE_NOT_PROOF: "unverified",
   USER_REPORT_ONLY: "unverified",
+  BUILDING_LEVEL_ONLY: "unverified",
   WALK_DISTANCE_UNKNOWN: "unverified",
   REQUIRED_EVIDENCE_MISSING: "unverified",
   INCOMPLETE_COVERAGE: "unverified",

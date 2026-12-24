@@ -26,6 +26,11 @@ A task is marked complete only after its verification step passed. Each complete
 - [x] 5. Interactive results, map, evidence explorer, alternatives (R9, R10, R12)
   - Verified: 41 Playwright tests (results flow with real MTA fixtures, live recheck success/failure/outage, return trip, self-attestation, map unavailable, map off, phone List/Map switch, axe in both themes on results and evidence pages, 320px no overflow), 24 app unit tests, 61 core tests.
   - Data verified before adapters were written: see DATA_SOURCES.md. Findings: subway GTFS has no wheelchair fields; outage feed lists outages only; station `ada` flag from data.ny.gov.
+- [x] 5b. The Last 100 Meters: entrance-level assessment (added by owner request)
+  - Core: entrance records, opening-hours evaluation, building-level evidence never counts for an entrance, closure notices supersede hours, entrance choice with no guarantee wording (76 core tests).
+  - Data: source-documented AMNH entrances (museum map and visitor guide excerpts), Brooklyn Botanic Garden entrances (official page plus OpenStreetMap tags), Queens Museum (building-level only). Coordinates only where a source gives them.
+  - App: Entrance Explorer on the results page (list, map, evidence, arrival time, labeled synthetic closure), Entrance Agent and two site actions in the published network, Ari answers through the agent.
+  - Verified: 49 Playwright tests including entrance flows, phone layout, keyboard, axe in both themes; 35 app unit tests.
 - [ ] 6. Real data sources and browser-executed agent networks (R1, R2, R4, R5)
   - [ ] 6.1 Verify MTA feeds, GTFS accessibility fields, licenses; write DATA_SOURCES.md
   - [ ] 6.2 Adapters and timestamped fixtures

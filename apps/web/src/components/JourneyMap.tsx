@@ -32,7 +32,7 @@ const COLOR: Record<Condition, string> = {
 function markerElement(p: MapPoint, selected: boolean, onClick: () => void): HTMLElement {
   const el = document.createElement("button");
   el.type = "button";
-  el.className = `map-marker${selected ? " selected" : ""}`;
+  el.className = `map-marker${selected ? " selected" : ""}${p.muted ? " muted" : ""}`;
   el.tabIndex = -1; // The timeline is the keyboard path; markers are for pointer and touch.
   el.setAttribute("aria-label", `${p.label}: ${CONDITION_LABEL[p.condition]}`);
   el.style.setProperty("--mk", COLOR[p.condition]);

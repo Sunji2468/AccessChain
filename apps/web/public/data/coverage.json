@@ -124,6 +124,11 @@
       "kind": "avoid_stairs",
       "label": "Avoid stairs",
       "help": "Stairs are a dealbreaker even if an elevator is listed."
+    },
+    {
+      "kind": "independent_entry",
+      "label": "Enter without staff help",
+      "help": "No intercom or calling for assistance at the entrance."
     }
   ],
   "journeys": [

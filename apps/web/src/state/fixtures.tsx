@@ -1,8 +1,8 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import type { FixtureBundle } from "../data/fixtureTypes";
+import type { EntrancesBundle, FixtureBundle } from "../data/fixtureTypes";
 import { publicUrl } from "../lib/base";
 
-type State = { status: "loading" } | { status: "ready"; bundle: FixtureBundle } | { status: "error"; message: string };
+type State = { status: "loading" } | { status: "ready"; bundle: FixtureBundle; entrances: EntrancesBundle } | { status: "error"; message: string };
 const Ctx = createContext<State>({ status: "loading" });
 
 /** Loads the saved evidence snapshot. If it cannot load, nothing is assessed and the page says so. */
@@ -16,9 +16,12 @@ export function FixturesProvider({ children }: { children: ReactNode }) {
       const { path } = (await latest.json()) as { path: string };
       const response = await fetch(publicUrl(`data/fixtures/${path}`), { credentials: "omit" });
       if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
-      return (await response.json()) as FixtureBundle;
+      const entrancesPath = path.replace(/bundle\.json$/, "entrances.json");
+      const ent = await fetch(publicUrl(`data/fixtures/${entrancesPath}`), { credentials: "omit" });
+      if (!ent.ok) throw new Error(`${entrancesPath}: HTTP ${ent.status}`);
+      return { bundle: (await response.json()) as FixtureBundle, entrances: (await ent.json()) as EntrancesBundle };
     })()
-      .then((bundle) => !cancelled && setState({ status: "ready", bundle }))
+      .then(({ bundle, entrances }) => !cancelled && setState({ status: "ready", bundle, entrances }))
       .catch((e: unknown) => !cancelled && setState({ status: "error", message: e instanceof Error ? e.message : String(e) }));
     return () => {
       cancelled = true;

@@ -71,7 +71,9 @@
     "agentTools": [
       "list_supported_journeys",
       "list_supported_locations",
-      "propose_journey_request"
+      "propose_journey_request",
+      "get_venue_entrances",
+      "assess_venue_entrances"
     ]
   }
 }

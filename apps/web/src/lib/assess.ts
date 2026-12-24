@@ -3,9 +3,10 @@ import type { FixtureBundle, FixtureJourney } from "../data/fixtureTypes";
 import type { Draft } from "../state/planner";
 
 export const TRAVELER_SOURCE_ID = "traveler";
+import { SYNTHETIC_SOURCE as SYNTH } from "./entrances";
 
-export function requirementsFromDraft(draft: Draft): Requirement[] {
-  return draft.requirements
+export function requirementsFromDraft(draft: Draft, withEntrance = false): Requirement[] {
+  const list: Requirement[] = draft.requirements
     .filter((r) => r.included)
     .map((r) => ({
       id: r.kind,
@@ -13,6 +14,7 @@ export function requirementsFromDraft(draft: Draft): Requirement[] {
       level: r.level,
       ...(r.kind === "max_walk" ? { params: { maxMeters: Math.max(1, Number(r.maxMeters) || 0) } } : {}),
     }));
+  return withEntrance ? [...list, { id: "open_at_arrival", kind: "open_at_arrival", level: "essential" }] : list;
 }
 
 /** Drops return segments when no return was asked for, and the facilities segment when no facility need was chosen. */
@@ -43,25 +45,25 @@ export function observationsFor(entry: FixtureJourney, journey: JourneyInput, op
   return [...own, ...extra, ...self];
 }
 
-export function evaluateEntry(bundle: FixtureBundle, entry: FixtureJourney, draft: Draft, opts: EvaluateOptions): Assessment {
+export function evaluateEntry(bundle: FixtureBundle, entry: FixtureJourney, draft: Draft, opts: EvaluateOptions, withEntrance = false): Assessment {
   const journey = segmentsFor(entry, draft);
   return assessJourney({
     journey,
-    requirements: requirementsFromDraft(draft),
+    requirements: requirementsFromDraft(draft, withEntrance),
     observations: observationsFor(entry, journey, opts),
-    sources: [...bundle.sources, travelerSource()],
+    sources: [...bundle.sources, travelerSource(), SYNTH],
     now: opts.now,
   });
 }
 
-export function compareEntries(bundle: FixtureBundle, entries: FixtureJourney[], baselineId: string, draft: Draft, opts: EvaluateOptions): CandidateResult[] {
+export function compareEntries(bundle: FixtureBundle, entries: FixtureJourney[], baselineId: string, draft: Draft, opts: EvaluateOptions, withEntrance = false): CandidateResult[] {
   return compareCandidates({
     candidates: entries.map((e) => {
       const journey = segmentsFor(e, draft);
       return { journey, observations: observationsFor(e, journey, opts) };
     }),
-    requirements: requirementsFromDraft(draft),
-    sources: [...bundle.sources, travelerSource()],
+    requirements: requirementsFromDraft(draft, withEntrance),
+    sources: [...bundle.sources, travelerSource(), SYNTH],
     now: opts.now,
     baselineId,
   });

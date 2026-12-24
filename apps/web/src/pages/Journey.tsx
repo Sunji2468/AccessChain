@@ -2,6 +2,7 @@ import { lazy, Suspense, Component, useCallback, useEffect, useMemo, useState, t
 import { Link } from "react-router-dom";
 import { CONDITION_LABEL, JOURNEY_LABEL, type Condition, type Observation, type Source } from "@accesschain/core";
 import { AriCompanion } from "../components/AriCompanion";
+import { EntranceExplorer } from "../components/EntranceExplorer";
 import { SegmentDetail } from "../components/SegmentDetail";
 import { StatusBadge } from "../components/StatusBadge";
 import type { MapPoint } from "../components/JourneyMap";
@@ -235,6 +236,8 @@ export default function Journey() {
           </section>
         )}
       </div>
+
+      <EntranceExplorer />
 
       <section id="alternatives" className="section-tight" aria-labelledby="alt-title">
         <h2 id="alt-title">{barriers.length > 0 ? "Where the barrier is, and what else you could try" : "Other ways to make this trip"}</h2>

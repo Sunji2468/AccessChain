@@ -110,17 +110,17 @@ test("the traveler's own confirmation supports only the departure", async ({ pag
   await expect(page.locator("#stop-entry")).not.toContainText("Supported by available evidence");
 });
 
-test("a venue page that could not be read shows as an unavailable source with the reason", async ({ page }) => {
+test("a source that publishes no wheelchair fields shows as unavailable, with the reason", async ({ page }) => {
   await assess(page, "Inwood to American Museum of Natural History");
-  await page.getByRole("button", { name: /American Museum of Natural History entrance/ }).click();
-  const detail = page.locator("#detail-dest");
+  await page.getByRole("button", { name: /Board the A train/ }).click();
+  const detail = page.locator("#detail-board0");
   await expect(detail).toContainText("Unavailable source");
-  await expect(detail).toContainText("HTTP 403");
+  await expect(detail).toContainText("wheelchair_boarding");
 });
 
 test("the page stays fully usable when the map cannot load", async ({ page }) => {
   await assess(page, "Jackson Heights to Queens Museum");
-  await expect(page.getByText(/The map could not load|could not be drawn/)).toBeVisible({ timeout: 15000 });
+  await expect(page.getByText(/The map could not load|could not be drawn/).first()).toBeVisible({ timeout: 15000 });
   await page.getByRole("button", { name: /Exit at Mets-Willets Point/ }).click();
   await expect(page.locator("#detail-exit")).toBeVisible();
 });
