@@ -1,0 +1,656 @@
+{
+ "passed": 108,
+ "failed": 0,
+ "flaky": 0,
+ "skipped": 0,
+ "tests": [
+  {
+   "file": "a11y.spec.ts",
+   "title": "axe: / in light theme",
+   "status": "passed",
+   "ms": 6051
+  },
+  {
+   "file": "a11y.spec.ts",
+   "title": "axe: /home in light theme",
+   "status": "passed",
+   "ms": 2882
+  },
+  {
+   "file": "a11y.spec.ts",
+   "title": "axe: /plan in light theme",
+   "status": "passed",
+   "ms": 3060
+  },
+  {
+   "file": "a11y.spec.ts",
+   "title": "axe: /explore in light theme",
+   "status": "passed",
+   "ms": 5302
+  },
+  {
+   "file": "a11y.spec.ts",
+   "title": "axe: /developers in light theme",
+   "status": "passed",
+   "ms": 2942
+  },
+  {
+   "file": "a11y.spec.ts",
+   "title": "axe: /settings in light theme",
+   "status": "passed",
+   "ms": 2981
+  },
+  {
+   "file": "a11y.spec.ts",
+   "title": "axe: /journeys in light theme",
+   "status": "passed",
+   "ms": 1734
+  },
+  {
+   "file": "a11y.spec.ts",
+   "title": "axe: /saved in light theme",
+   "status": "passed",
+   "ms": 1893
+  },
+  {
+   "file": "a11y.spec.ts",
+   "title": "axe: / in dark theme",
+   "status": "passed",
+   "ms": 6085
+  },
+  {
+   "file": "a11y.spec.ts",
+   "title": "axe: /home in dark theme",
+   "status": "passed",
+   "ms": 1806
+  },
+  {
+   "file": "a11y.spec.ts",
+   "title": "axe: /plan in dark theme",
+   "status": "passed",
+   "ms": 1474
+  },
+  {
+   "file": "a11y.spec.ts",
+   "title": "axe: /explore in dark theme",
+   "status": "passed",
+   "ms": 5181
+  },
+  {
+   "file": "a11y.spec.ts",
+   "title": "axe: /developers in dark theme",
+   "status": "passed",
+   "ms": 1641
+  },
+  {
+   "file": "a11y.spec.ts",
+   "title": "axe: /settings in dark theme",
+   "status": "passed",
+   "ms": 1469
+  },
+  {
+   "file": "a11y.spec.ts",
+   "title": "axe: /journeys in dark theme",
+   "status": "passed",
+   "ms": 1655
+  },
+  {
+   "file": "a11y.spec.ts",
+   "title": "axe: /saved in dark theme",
+   "status": "passed",
+   "ms": 1561
+  },
+  {
+   "file": "a11y.spec.ts",
+   "title": "axe: landing demo with outage and the Ari panel open",
+   "status": "passed",
+   "ms": 5522
+  },
+  {
+   "file": "agent-runtime.spec.ts",
+   "title": "published network executes on the official runtime in a browser",
+   "status": "passed",
+   "ms": 453
+  },
+  {
+   "file": "ari-planner.spec.ts",
+   "title": "Ari's natural-language request runs the agent network and only proposes values",
+   "status": "passed",
+   "ms": 1161
+  },
+  {
+   "file": "ari-planner.spec.ts",
+   "title": "the planner is fully usable with Ari turned off",
+   "status": "passed",
+   "ms": 822
+  },
+  {
+   "file": "ari-planner.spec.ts",
+   "title": "the form reports errors in a summary and keeps essential needs separate from preferences",
+   "status": "passed",
+   "ms": 727
+  },
+  {
+   "file": "ari-planner.spec.ts",
+   "title": "reduced motion setting is applied to the document",
+   "status": "passed",
+   "ms": 496
+  },
+  {
+   "file": "byok.spec.ts",
+   "title": "without a key the agents run in labeled demonstration mode",
+   "status": "passed",
+   "ms": 4383
+  },
+  {
+   "file": "byok.spec.ts",
+   "title": "a visitor's own key runs the network on their model and goes only to that provider",
+   "status": "passed",
+   "ms": 1886
+  },
+  {
+   "file": "byok.spec.ts",
+   "title": "the key is stored only when the visitor asks, and can be removed",
+   "status": "passed",
+   "ms": 3853
+  },
+  {
+   "file": "byok.spec.ts",
+   "title": "an unrecognized key asks for the provider instead of guessing",
+   "status": "passed",
+   "ms": 1364
+  },
+  {
+   "file": "byok.spec.ts",
+   "title": "axe: the model settings panel",
+   "status": "passed",
+   "ms": 1462
+  },
+  {
+   "file": "entrance-page.spec.ts",
+   "title": "the entrance page opens from the venue sheet and keeps unknowns unknown",
+   "status": "passed",
+   "ms": 2364
+  },
+  {
+   "file": "entrance-page.spec.ts",
+   "title": "a statement about the whole building is labeled as such and not counted",
+   "status": "passed",
+   "ms": 526
+  },
+  {
+   "file": "entrance-page.spec.ts",
+   "title": "a documented barrier is shown as a barrier, with sources in a collapsed section",
+   "status": "passed",
+   "ms": 1838
+  },
+  {
+   "file": "entrance-page.spec.ts",
+   "title": "an unknown entrance gives a clear not-found page",
+   "status": "passed",
+   "ms": 322
+  },
+  {
+   "file": "entrance-page.spec.ts",
+   "title": "axe: entrance page in light theme",
+   "status": "passed",
+   "ms": 2314
+  },
+  {
+   "file": "entrance-page.spec.ts",
+   "title": "axe: entrance page in dark theme",
+   "status": "passed",
+   "ms": 723
+  },
+  {
+   "file": "entrance-page.spec.ts",
+   "title": "the entrance page does not scroll sideways at 320px",
+   "status": "passed",
+   "ms": 669
+  },
+  {
+   "file": "entrances.spec.ts",
+   "title": "the main entrance fails, a documented alternative is found, and it is not called accessible",
+   "status": "passed",
+   "ms": 1258
+  },
+  {
+   "file": "entrances.spec.ts",
+   "title": "selecting an entrance shows its evidence, sources, hours and what is missing",
+   "status": "passed",
+   "ms": 1356
+  },
+  {
+   "file": "entrances.spec.ts",
+   "title": "opening hours follow the arrival time",
+   "status": "passed",
+   "ms": 1184
+  },
+  {
+   "file": "entrances.spec.ts",
+   "title": "an illustrative closure is labeled synthetic and removes the alternative",
+   "status": "passed",
+   "ms": 1266
+  },
+  {
+   "file": "entrances.spec.ts",
+   "title": "a venue statement about the whole building is not accepted for an entrance",
+   "status": "passed",
+   "ms": 1055
+  },
+  {
+   "file": "entrances.spec.ts",
+   "title": "the entrance explorer works on a phone, by keyboard, without the map",
+   "status": "passed",
+   "ms": 1144
+  },
+  {
+   "file": "entrances.spec.ts",
+   "title": "axe: entrance explorer in light theme",
+   "status": "passed",
+   "ms": 1985
+  },
+  {
+   "file": "entrances.spec.ts",
+   "title": "axe: entrance explorer in dark theme",
+   "status": "passed",
+   "ms": 2049
+  },
+  {
+   "file": "entrances.spec.ts",
+   "title": "Ari answers entrance questions by running the Entrance Agent on the real assessment",
+   "status": "passed",
+   "ms": 2259
+  },
+  {
+   "file": "explore.spec.ts",
+   "title": "the coverage message comes from the data and claims nothing beyond it",
+   "status": "passed",
+   "ms": 1210
+  },
+  {
+   "file": "explore.spec.ts",
+   "title": "places are judged against the traveler's needs and say so in words",
+   "status": "passed",
+   "ms": 1601
+  },
+  {
+   "file": "explore.spec.ts",
+   "title": "with no needs chosen the page says nothing is being judged",
+   "status": "passed",
+   "ms": 960
+  },
+  {
+   "file": "explore.spec.ts",
+   "title": "filters narrow the list and an empty result explains itself",
+   "status": "passed",
+   "ms": 967
+  },
+  {
+   "file": "explore.spec.ts",
+   "title": "search finds a place by name or alias and offers to clear",
+   "status": "passed",
+   "ms": 1206
+  },
+  {
+   "file": "explore.spec.ts",
+   "title": "selecting a place opens its sheet with entrances, the main problem and honest wording",
+   "status": "passed",
+   "ms": 1411
+  },
+  {
+   "file": "explore.spec.ts",
+   "title": "the sheet can be minimized, expanded and closed with the keyboard",
+   "status": "passed",
+   "ms": 1463
+  },
+  {
+   "file": "explore.spec.ts",
+   "title": "planning from a venue carries the place and the start into the planner",
+   "status": "passed",
+   "ms": 1337
+  },
+  {
+   "file": "explore.spec.ts",
+   "title": "a place whose assessment is unknown is not shown as supported",
+   "status": "passed",
+   "ms": 1094
+  },
+  {
+   "file": "explore.spec.ts",
+   "title": "the map being unavailable never hides the places",
+   "status": "passed",
+   "ms": 1250
+  },
+  {
+   "file": "explore.spec.ts",
+   "title": "phones switch between Map and List and never scroll sideways",
+   "status": "passed",
+   "ms": 1321
+  },
+  {
+   "file": "explore.spec.ts",
+   "title": "axe: explore with an open sheet in light theme",
+   "status": "passed",
+   "ms": 1975
+  },
+  {
+   "file": "explore.spec.ts",
+   "title": "axe: explore with an open sheet in dark theme",
+   "status": "passed",
+   "ms": 1947
+  },
+  {
+   "file": "keyboard.spec.ts",
+   "title": "the skip link is the first stop and moves focus to the main content",
+   "status": "passed",
+   "ms": 642
+  },
+  {
+   "file": "keyboard.spec.ts",
+   "title": "every stop in the header and the first page controls shows a visible focus indicator",
+   "status": "passed",
+   "ms": 1352
+  },
+  {
+   "file": "keyboard.spec.ts",
+   "title": "Ask Ari opens by keyboard, keeps focus inside, closes with Escape and returns focus",
+   "status": "passed",
+   "ms": 2079
+  },
+  {
+   "file": "keyboard.spec.ts",
+   "title": "Explore can be used by keyboard: choose a place, read its entrances, open the entrance page",
+   "status": "passed",
+   "ms": 2037
+  },
+  {
+   "file": "keyboard.spec.ts",
+   "title": "the planner can be completed and submitted without a pointer",
+   "status": "passed",
+   "ms": 1381
+  },
+  {
+   "file": "keyboard.spec.ts",
+   "title": "the consent dialog for another site is reachable and answerable by keyboard",
+   "status": "passed",
+   "ms": 862
+  },
+  {
+   "file": "peer.spec.ts",
+   "title": "a partner on another origin is contacted only after the visitor allows it",
+   "status": "passed",
+   "ms": 5210
+  },
+  {
+   "file": "peer.spec.ts",
+   "title": "declining sends nothing to the partner and the answer says so",
+   "status": "passed",
+   "ms": 5276
+  },
+  {
+   "file": "peer.spec.ts",
+   "title": "pressing Escape on the consent dialog counts as a refusal",
+   "status": "passed",
+   "ms": 4847
+  },
+  {
+   "file": "preferences.spec.ts",
+   "title": "needs can be chosen for one trip without saving anything",
+   "status": "passed",
+   "ms": 1311
+  },
+  {
+   "file": "preferences.spec.ts",
+   "title": "a profile can be saved, reused, renamed, made the default and deleted",
+   "status": "passed",
+   "ms": 2634
+  },
+  {
+   "file": "preferences.spec.ts",
+   "title": "a profile can be picked on the planner and changes there apply to that trip only",
+   "status": "passed",
+   "ms": 1912
+  },
+  {
+   "file": "preferences.spec.ts",
+   "title": "a requirement nobody has documented stays unverified and never passes",
+   "status": "passed",
+   "ms": 1275
+  },
+  {
+   "file": "preferences.spec.ts",
+   "title": "an entrance type the traveler avoids is listed but not recommended",
+   "status": "passed",
+   "ms": 805
+  },
+  {
+   "file": "preferences.spec.ts",
+   "title": "a documented door width is compared with the minimum the traveler sets",
+   "status": "passed",
+   "ms": 563
+  },
+  {
+   "file": "preferences.spec.ts",
+   "title": "preferences page passes axe in both themes and has no horizontal scroll at 320px",
+   "status": "passed",
+   "ms": 1792
+  },
+  {
+   "file": "responsive.spec.ts",
+   "title": "no horizontal scrolling at 320px",
+   "status": "passed",
+   "ms": 12574
+  },
+  {
+   "file": "responsive.spec.ts",
+   "title": "no horizontal scrolling at 375px",
+   "status": "passed",
+   "ms": 12577
+  },
+  {
+   "file": "responsive.spec.ts",
+   "title": "no horizontal scrolling at 390px",
+   "status": "passed",
+   "ms": 12048
+  },
+  {
+   "file": "responsive.spec.ts",
+   "title": "no horizontal scrolling at 768px",
+   "status": "passed",
+   "ms": 11781
+  },
+  {
+   "file": "responsive.spec.ts",
+   "title": "no horizontal scrolling at 1024px",
+   "status": "passed",
+   "ms": 10906
+  },
+  {
+   "file": "responsive.spec.ts",
+   "title": "no horizontal scrolling at 1440px",
+   "status": "passed",
+   "ms": 11359
+  },
+  {
+   "file": "responsive.spec.ts",
+   "title": "bottom navigation shows on phones and hides on desktop",
+   "status": "passed",
+   "ms": 573
+  },
+  {
+   "file": "responsive.spec.ts",
+   "title": "resizing with the Ari panel open keeps it usable",
+   "status": "passed",
+   "ms": 792
+  },
+  {
+   "file": "results.spec.ts",
+   "title": "a real barrier is found, named and sourced, and the journey is never called supported",
+   "status": "passed",
+   "ms": 1237
+  },
+  {
+   "file": "results.spec.ts",
+   "title": "every status is shown with an icon and words, not color alone",
+   "status": "passed",
+   "ms": 2108
+  },
+  {
+   "file": "results.spec.ts",
+   "title": "the alternative is assessed on its own evidence and is not declared accessible",
+   "status": "passed",
+   "ms": 1856
+  },
+  {
+   "file": "results.spec.ts",
+   "title": "a failed live recheck is reported as unavailable and invents nothing",
+   "status": "passed",
+   "ms": 1973
+  },
+  {
+   "file": "results.spec.ts",
+   "title": "a live recheck that finds no listing still does not claim the elevator works",
+   "status": "passed",
+   "ms": 2109
+  },
+  {
+   "file": "results.spec.ts",
+   "title": "a live recheck that lists an outage turns the segment into a known barrier and names the change",
+   "status": "passed",
+   "ms": 1651
+  },
+  {
+   "file": "results.spec.ts",
+   "title": "the way back is assessed only when a return time is set",
+   "status": "passed",
+   "ms": 3156
+  },
+  {
+   "file": "results.spec.ts",
+   "title": "the traveler's own confirmation supports only the departure",
+   "status": "passed",
+   "ms": 1905
+  },
+  {
+   "file": "results.spec.ts",
+   "title": "a source that publishes no wheelchair fields shows as unavailable, with the reason",
+   "status": "passed",
+   "ms": 1936
+  },
+  {
+   "file": "results.spec.ts",
+   "title": "the page stays fully usable when the map cannot load",
+   "status": "passed",
+   "ms": 2093
+  },
+  {
+   "file": "results.spec.ts",
+   "title": "the map can be turned off in settings and the list is complete",
+   "status": "passed",
+   "ms": 2346
+  },
+  {
+   "file": "results.spec.ts",
+   "title": "phones get a List and Map switch with the list first",
+   "status": "passed",
+   "ms": 1924
+  },
+  {
+   "file": "results.spec.ts",
+   "title": "axe: results and evidence pages in light theme",
+   "status": "passed",
+   "ms": 3674
+  },
+  {
+   "file": "results.spec.ts",
+   "title": "axe: results and evidence pages in dark theme",
+   "status": "passed",
+   "ms": 4053
+  },
+  {
+   "file": "results.spec.ts",
+   "title": "no horizontal scrolling on results and evidence at 320px",
+   "status": "passed",
+   "ms": 1674
+  },
+  {
+   "file": "saved.spec.ts",
+   "title": "saving keeps the request and the evidence snapshot, and nothing personal",
+   "status": "passed",
+   "ms": 1575
+  },
+  {
+   "file": "saved.spec.ts",
+   "title": "My journeys says plainly that nothing is monitored in the background",
+   "status": "passed",
+   "ms": 1103
+  },
+  {
+   "file": "saved.spec.ts",
+   "title": "a saved journey survives a reload and shows its snapshot time and provenance",
+   "status": "passed",
+   "ms": 3108
+  },
+  {
+   "file": "saved.spec.ts",
+   "title": "a recheck that finds an outage names the part, the old and new condition, and the new evidence",
+   "status": "passed",
+   "ms": 1813
+  },
+  {
+   "file": "saved.spec.ts",
+   "title": "a recheck that changes only the wording of the evidence says the condition is the same",
+   "status": "passed",
+   "ms": 1641
+  },
+  {
+   "file": "saved.spec.ts",
+   "title": "a failed recheck is recorded as a failed read and never as a pass",
+   "status": "passed",
+   "ms": 1818
+  },
+  {
+   "file": "saved.spec.ts",
+   "title": "opening a saved journey loads its request into the results page",
+   "status": "passed",
+   "ms": 1174
+  },
+  {
+   "file": "saved.spec.ts",
+   "title": "a journey can be renamed, grouped, pinned and deleted with a confirmation",
+   "status": "passed",
+   "ms": 2057
+  },
+  {
+   "file": "saved.spec.ts",
+   "title": "a place can be saved from Explore, listed on Saved, and removed",
+   "status": "passed",
+   "ms": 1276
+  },
+  {
+   "file": "saved.spec.ts",
+   "title": "Settings can download everything stored and clear it",
+   "status": "passed",
+   "ms": 1682
+  },
+  {
+   "file": "saved.spec.ts",
+   "title": "axe: saved journeys with a change history in light theme",
+   "status": "passed",
+   "ms": 2206
+  },
+  {
+   "file": "saved.spec.ts",
+   "title": "axe: saved journeys with a change history in dark theme",
+   "status": "passed",
+   "ms": 1926
+  },
+  {
+   "file": "saved.spec.ts",
+   "title": "saved pages do not scroll sideways at 320px",
+   "status": "passed",
+   "ms": 1466
+  }
+ ]
+}

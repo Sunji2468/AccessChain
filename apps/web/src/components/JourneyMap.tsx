@@ -63,6 +63,8 @@ export default function JourneyMap({ points, selectedId, onSelect, dark, onFail,
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markers = useRef<Marker[]>([]);
   const [ready, setReady] = useState(false);
+  // True once the map has drawn what it was asked to, or after a fixed wait. Until then a quiet placeholder sits over it.
+  const [settled, setSettled] = useState(false);
   const pointsRef = useRef(points);
   pointsRef.current = points;
   const paddingRef = useRef(padding);
@@ -89,12 +91,16 @@ export default function JourneyMap({ points, selectedId, onSelect, dark, onFail,
     map.addControl(new maplibregl.AttributionControl({ compact: false, customAttribution: ATTRIBUTION }));
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
     map.on("load", () => setReady(true));
+    map.once("idle", () => setSettled(true));
+    const giveUp = window.setTimeout(() => setSettled(true), 12000);
     map.on("error", (e: { error?: { message?: string } }) => {
       const message = e.error?.message ?? "";
       if (/style|Failed to fetch|NetworkError/i.test(message) && !map.isStyleLoaded()) onFail(message || "The map style could not be loaded.");
     });
     mapRef.current = map;
     return () => {
+      window.clearTimeout(giveUp);
+      setSettled(false);
       markers.current.forEach((m) => m.remove());
       markers.current = [];
       map.remove();
@@ -123,5 +129,10 @@ export default function JourneyMap({ points, selectedId, onSelect, dark, onFail,
     if (map && p) map.easeTo({ center: [p.lon, p.lat], ...(zoomOnSelect ? { zoom: Math.max(map.getZoom(), 15.5) } : {}), duration: 0 });
   }, [selectedId, points, zoomOnSelect]);
 
-  return <div ref={container} className={`map-canvas${dark && softDark ? " map-soft-dark" : ""} ${className}`.trim()} role="region" aria-label="Map of stations and venue. The same information is in the list." />;
+  return (
+    <div className="map-wrap">
+      <div ref={container} className={`map-canvas${dark && softDark ? " map-soft-dark" : ""} ${className}`.trim()} role="region" aria-label="Map of stations and venue. The same information is in the list." />
+      {!settled && <div className="map-placeholder" role="status"><span>Map loading</span></div>}
+    </div>
+  );
 }

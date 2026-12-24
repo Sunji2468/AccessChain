@@ -1,0 +1,112 @@
+
+ RUN  v2.1.9 /Users/saisrujanasrivangapandu/Accessbility_help/apps/web
+
+ ✓ src/data/fixtures.test.ts (2 tests) 29ms
+stdout | src/data/fixtures.test.ts > saved MTA fixtures > prints the engine's reading of each journey
+
+jh-queens-museum: barrier / JOURNEY_BLOCKED
+     dep          unverified  NO_EVIDENCE
+     entry        unverified  REQUIRED_EVIDENCE_MISSING
+     board0       unavailable SOURCE_UNAVAILABLE
+     ride0        unavailable SOURCE_UNAVAILABLE
+     exit         barrier     BARRIER_CONFIRMED
+     walk         unverified  NO_EVIDENCE
+     dest         unverified  BUILDING_LEVEL_ONLY
+     facilities   supported   NO_ESSENTIAL_REQUIREMENT_APPLIES
+   R r-walk       unverified  NO_EVIDENCE
+   R r-entry      barrier     BARRIER_CONFIRMED
+   R r-board0     unavailable SOURCE_UNAVAILABLE
+   R r-ride0      unavailable SOURCE_UNAVAILABLE
+   R r-exit       unverified  REQUIRED_EVIDENCE_MISSING
+
+jh-queens-museum-via-flushing: unavailable / JOURNEY_SOURCE_UNAVAILABLE
+     dep          unverified  NO_EVIDENCE
+     entry        unverified  REQUIRED_EVIDENCE_MISSING
+     board0       unavailable SOURCE_UNAVAILABLE
+     ride0        unavailable SOURCE_UNAVAILABLE
+     exit         unverified  REQUIRED_EVIDENCE_MISSING
+     walk         unverified  NO_EVIDENCE
+     dest         unverified  BUILDING_LEVEL_ONLY
+     facilities   supported   NO_ESSENTIAL_REQUIREMENT_APPLIES
+   R r-walk       unverified  NO_EVIDENCE
+   R r-entry      unverified  REQUIRED_EVIDENCE_MISSING
+   R r-board0     unavailable SOURCE_UNAVAILABLE
+   R r-ride0      unavailable SOURCE_UNAVAILABLE
+   R r-exit       unverified  REQUIRED_EVIDENCE_MISSING
+
+pp-brooklyn-botanic: unavailable / JOURNEY_SOURCE_UNAVAILABLE
+     dep          unverified  NO_EVIDENCE
+     entry        unverified  REQUIRED_EVIDENCE_MISSING
+     board0       unavailable SOURCE_UNAVAILABLE
+     ride0        unavailable SOURCE_UNAVAILABLE
+     transfer     unverified  REQUIRED_EVIDENCE_MISSING
+     board1       unavailable SOURCE_UNAVAILABLE
+     ride1        unavailable SOURCE_UNAVAILABLE
+     exit         supported   SUPPORTED_BY_EVIDENCE
+     walk         unverified  NO_EVIDENCE
+     dest         supported   SUPPORTED_BY_EVIDENCE
+     facilities   supported   NO_ESSENTIAL_REQUIREMENT_APPLIES
+   R r-walk       unverified  NO_EVIDENCE
+   R r-entry      supported   SUPPORTED_BY_EVIDENCE
+   R r-board1     unavailable SOURCE_UNAVAILABLE
+   R r-ride1      unavailable SOURCE_UNAVAILABLE
+   R r-transfer   unverified  REQUIRED_EVIDENCE_MISSING
+   R r-board0     unavailable SOURCE_UNAVAILABLE
+   R r-ride0      unavailable SOURCE_UNAVAILABLE
+   R r-exit       unverified  REQUIRED_EVIDENCE_MISSING
+
+inwood-amnh: barrier / JOURNEY_BLOCKED
+     dep          unverified  NO_EVIDENCE
+     entry        barrier     BARRIER_CONFIRMED
+     board0       unavailable SOURCE_UNAVAILABLE
+     ride0        unavailable SOURCE_UNAVAILABLE
+     transfer     unverified  REQUIRED_EVIDENCE_MISSING
+     board1       unavailable SOURCE_UNAVAILABLE
+     ride1        unavailable SOURCE_UNAVAILABLE
+     exit         barrier     BARRIER_CONFIRMED
+     walk         unverified  NO_EVIDENCE
+     dest         unavailable SOURCE_UNAVAILABLE
+     facilities   supported   NO_ESSENTIAL_REQUIREMENT_APPLIES
+   R r-walk       unverified  NO_EVIDENCE
+   R r-entry      barrier     BARRIER_CONFIRMED
+   R r-board1     unavailable SOURCE_UNAVAILABLE
+   R r-ride1      unavailable SOURCE_UNAVAILABLE
+   R r-transfer   unverified  REQUIRED_EVIDENCE_MISSING
+   R r-board0     unavailable SOURCE_UNAVAILABLE
+   R r-ride0      unavailable SOURCE_UNAVAILABLE
+   R r-exit       barrier     BARRIER_CONFIRMED
+
+inwood-amnh-via-181: barrier / JOURNEY_BLOCKED
+     dep          unverified  NO_EVIDENCE
+     bus          unavailable SOURCE_UNAVAILABLE
+     walk-to-181  unverified  ABSENCE_NOT_PROOF
+     entry        unverified  REQUIRED_EVIDENCE_MISSING
+     board0       unavailable SOURCE_UNAVAILABLE
+     ride0        unavailable SOURCE_UNAVAILABLE
+     transfer     unverified  REQUIRED_EVIDENCE_MISSING
+     board1       unavailable SOURCE_UNAVAILABLE
+     ride1        unavailable SOURCE_UNAVAILABLE
+     exit         barrier     BARRIER_CONFIRMED
+     walk         unverified  NO_EVIDENCE
+     dest         unavailable SOURCE_UNAVAILABLE
+     facilities   supported   NO_ESSENTIAL_REQUIREMENT_APPLIES
+   R r-walk       unverified  NO_EVIDENCE
+   R r-entry      barrier     BARRIER_CONFIRMED
+   R r-board1     unavailable SOURCE_UNAVAILABLE
+   R r-ride1      unavailable SOURCE_UNAVAILABLE
+   R r-transfer   unverified  REQUIRED_EVIDENCE_MISSING
+   R r-board0     unavailable SOURCE_UNAVAILABLE
+   R r-ride0      unavailable SOURCE_UNAVAILABLE
+   R r-exit       unverified  REQUIRED_EVIDENCE_MISSING
+
+ ✓ src/lib/assess.test.ts (12 tests) 39ms
+ ✓ src/lib/entrances.test.ts (11 tests) 34ms
+ ✓ src/lib/snapshot.test.ts (4 tests) 45ms
+ ✓ src/agent/parseRequest.test.ts (12 tests) 7ms
+ ✓ src/state/profiles.test.ts (3 tests) 2ms
+
+ Test Files  6 passed (6)
+      Tests  44 passed (44)
+   Start at  16:17:46
+   Duration  999ms (transform 233ms, setup 0ms, collect 722ms, tests 156ms, environment 816ms, prepare 527ms)
+

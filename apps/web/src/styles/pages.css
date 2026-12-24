@@ -134,3 +134,14 @@
 .consent-inner { padding: var(--space-5); display: grid; gap: var(--space-3); }
 .consent-inner h2 { margin: 0; font-size: var(--step-2); color: var(--c-primary); }
 .consent-inner p { margin: 0 0 var(--space-2); max-width: none; overflow-wrap: anywhere; }
+
+/* Map loading placeholder: a plain land-colored cover with a label. It makes no promise about speed. */
+.map-wrap { position: relative; min-width: 0; }
+.map-wrap > .map-canvas { position: relative; }
+.map-placeholder { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; background: #f4f0ea; border-radius: inherit; pointer-events: none; }
+.map-placeholder span { font-size: var(--step--1); color: #4a5953; background: rgba(255, 255, 255, 0.85); border: 1px solid var(--c-line); border-radius: 999px; padding: 0.25rem 0.8rem; }
+:root[data-theme="dark"] .map-placeholder { background: #2a2f2c; }
+:root[data-theme="dark"] .map-placeholder span { color: #b6c1bb; background: rgba(26, 33, 30, 0.85); }
+.hmap-map .map-wrap, .mp-map .map-wrap, .explore-map .map-wrap { height: 100%; }
+@media (prefers-reduced-motion: no-preference) { .map-placeholder span { animation: map-pulse 1.8s ease-in-out infinite; } }
+@keyframes map-pulse { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }

@@ -1,0 +1,23 @@
+
+
+Partner network: http://127.0.0.1:5180/visitor_desk
+Caller origin: http://127.0.0.1:5173
+Read: http://127.0.0.1:5180/agent-manifest.json (200)
+Read: http://127.0.0.1:5180/visitor_desk.network.json (200)
+Read: http://127.0.0.1:5180/links.json (200)
+
+What the partner's network can reach. It runs in this site's visitor's browser, on the visitor's key, and its instructions read every request.
+Its bridge shares no actions, so it gets none of the partner's website_* tools and answers only from its instructions.
+Its front agent's instructions start: "You are the Visitor Desk of the Riverside Museum. This is a demonstration site and everything below is invented for testing. Say so in your first sentence."
+It runs on the visitor's model, or else this site's front-agent model, within this site's step limit. Below are the models it names:
+  - visitor_desk (front agent): model alibaba/qwen3.8-flash, max_steps 6
+      nothing beyond the partner's own agents
+  links.json: none
+
+Add to this site:
+  allowed_peers in agent-manifest.json: "http://127.0.0.1:5180"
+  tools of the calling agent: "http://127.0.0.1:5180/visitor_desk"
+  link_labels in the .hocon: "http://127.0.0.1:5180/visitor_desk": "Riverside Museum Visitor Desk (demonstration)" (suggested; write your own)
+  Tool name the model sees: visitor_desk
+
+OK: http://127.0.0.1:5180/visitor_desk can be called from http://127.0.0.1:5173.

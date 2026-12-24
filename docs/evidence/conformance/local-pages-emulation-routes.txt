@@ -1,0 +1,55 @@
+PASS  [files] agent-manifest.json: 200 application/json ACAO=*
+PASS  [files] links.json: 200 application/json ACAO=*
+PASS  [files] accesschain_journey.network.json: 200 application/json ACAO=*
+PASS  [files] accesschain_journey.hocon: 200 text/plain
+PASS  [files] agent-mcp.json: 200 application/json ACAO=*
+PASS  [files] .well-known/nsdeploy.json: 200 application/json ACAO=*
+PASS  [files] .well-known/nsdeploy-agent.json: 200 application/json ACAO=*
+PASS  [files] bridge/action-bridge.html: 200 text/html
+PASS  [files] bridge/agent-manifest.json: 200 application/json
+PASS  [files] runtime/index.js: 200 text/javascript
+PASS  [files] runtime/engine.js: 200 text/javascript
+PASS  [files] site-actions.js: 200 text/javascript
+PASS  [files] data/coverage.json: 200 application/json
+PASS  [files] data/fixtures/latest.json: 200 application/json
+PASS  [files] accessbench.json: 200 application/json
+PASS  [files] photos/hero.jpg: 200 image/jpeg
+PASS  [files] site is served over https: http on this computer
+PASS  [files] manifest points at a network file that loads: accesschain_journey -> ./accesschain_journey.network.json
+PASS  [routes] direct /: HTTP 200, h1 "A better way to get there."
+PASS  [routes] refresh /: HTTP 200, h1 "A better way to get there."
+PASS  [routes] direct /explore: HTTP 404, h1 "Explore places"
+PASS  [routes] refresh /explore: HTTP 404, h1 "Explore places"
+PASS  [routes] direct /explore?venue=amnh: HTTP 404, h1 "Explore places"
+PASS  [routes] refresh /explore?venue=amnh: HTTP 404, h1 "Explore places"
+PASS  [routes] direct /plan: HTTP 404, h1 "Plan your journey"
+PASS  [routes] refresh /plan: HTTP 404, h1 "Plan your journey"
+PASS  [routes] direct /preferences: HTTP 404, h1 "Accessibility needs"
+PASS  [routes] refresh /preferences: HTTP 404, h1 "Accessibility needs"
+PASS  [routes] direct /journeys: HTTP 404, h1 "My journeys"
+PASS  [routes] refresh /journeys: HTTP 404, h1 "My journeys"
+PASS  [routes] direct /saved: HTTP 404, h1 "Saved destinations"
+PASS  [routes] refresh /saved: HTTP 404, h1 "Saved destinations"
+PASS  [routes] direct /settings: HTTP 404, h1 "Display, motion and Ari"
+PASS  [routes] refresh /settings: HTTP 404, h1 "Display, motion and Ari"
+PASS  [routes] direct /developers: HTTP 404, h1 "Agent network and developer tools"
+PASS  [routes] refresh /developers: HTTP 404, h1 "Agent network and developer tools"
+PASS  [routes] direct /home: HTTP 404, h1 "Where to next?"
+PASS  [routes] refresh /home: HTTP 404, h1 "Where to next?"
+PASS  [routes] direct /entrances/amnh/rose: HTTP 404, h1 "81st Street / Rose Center entrance"
+PASS  [routes] refresh /entrances/amnh/rose: HTTP 404, h1 "81st Street / Rose Center entrance"
+PASS  [routes] direct /entrances/brooklyn-botanic-garden/unspecified: HTTP 404, h1 "Entrance not found"
+PASS  [routes] refresh /entrances/brooklyn-botanic-garden/unspecified: HTTP 404, h1 "Entrance not found"
+PASS  [routes] direct /journey/current: HTTP 404, h1 "This journey cannot be assessed yet"
+PASS  [routes] refresh /journey/current: HTTP 404, h1 "This journey cannot be assessed yet"
+PASS  [routes] direct /journey/current/evidence: HTTP 404, h1 "Evidence Explorer"
+PASS  [routes] refresh /journey/current/evidence: HTTP 404, h1 "Evidence Explorer"
+PASS  [routes] direct /this-page-does-not-exist: HTTP 404, h1 "Page not found"
+PASS  [routes] refresh /this-page-does-not-exist: HTTP 404, h1 "Page not found"
+PASS  [navigation] header link Explore: /AccessChain/explore
+PASS  [navigation] header link My journeys: /AccessChain/journeys
+PASS  [navigation] header link Saved: /AccessChain/saved
+PASS  [navigation] browser Back returns to the previous page: /AccessChain/journeys
+PASS  [runtime] the official runtime loads from the site's path and the agent network answers (demonstration mode, no key)
+
+53 of 53 checks passed for http://127.0.0.1:8090/AccessChain/

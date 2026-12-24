@@ -1,0 +1,18 @@
+
+ RUN  v2.1.9 /Users/saisrujanasrivangapandu/Accessbility_help/packages/core
+
+ ✓ test/entrances.test.ts (17 tests) 24ms
+ ✓ test/engine.test.ts (53 tests) 52ms
+ ✓ test/accessbench.test.ts (109 tests) 12ms
+stderr | test/entranceRecord.test.ts > JSON Schema > validates the example and rejects a broken record
+unknown format "uri" ignored in schema at path "#/definitions/AccessChainEntranceRecord/properties/sources/items/properties/url"
+unknown format "uri" ignored in schema at path "#/definitions/AccessChainEntranceRecord/properties/sources/items/properties/url"
+
+ ✓ test/entranceRecord.test.ts (16 tests) 75ms
+ ✓ test/invariants.test.ts (12 tests) 297ms
+
+ Test Files  5 passed (5)
+      Tests  207 passed (207)
+   Start at  16:17:45
+   Duration  839ms (transform 256ms, setup 0ms, collect 831ms, tests 459ms, environment 1ms, prepare 336ms)
+

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { useAri } from "../state/ari";
 import { useSettings } from "../state/settings";
@@ -51,16 +51,20 @@ function AriEntry() {
 
 export function Layout() {
   const { pathname, hash } = useLocation();
+  const firstRender = useRef(true);
   useEffect(() => {
+    // On the first load the page starts at the top, so the first Tab reaches the skip link and the header.
+    // Only moving between pages inside the app sends focus to the main content, as a screen reader needs.
+    const initial = firstRender.current;
+    firstRender.current = false;
     if (hash) {
       document.getElementById(hash.slice(1))?.scrollIntoView();
-    } else {
+    } else if (!initial) {
       window.scrollTo(0, 0);
     }
     const main = document.getElementById("main");
-    if (main && !hash) main.focus({ preventScroll: true });
+    if (main && !hash && !initial) main.focus({ preventScroll: true });
   }, [pathname, hash]);
-
   return (
     <>
       <a className="skip-link" href="#main">Skip to main content</a>

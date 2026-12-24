@@ -19,11 +19,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: node scripts/secret-scan.mjs
       # Copies the official runtime into public/runtime and fails if the published network is stale.
       - run: npm run agent:check -w @accesschain/web
       - run: npm run typecheck

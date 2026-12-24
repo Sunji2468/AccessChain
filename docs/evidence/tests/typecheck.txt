@@ -1,0 +1,12 @@
+
+> accesschain-monorepo@0.1.0 typecheck
+> npm run typecheck -w @accesschain/core && npm run typecheck -w @accesschain/web
+
+
+> @accesschain/core@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> @accesschain/web@0.1.0 typecheck
+> tsc --noEmit
+

@@ -1,0 +1,30 @@
+Partner network: http://127.0.0.1:8090/AccessChain/accesschain_journey
+Caller origin: http://127.0.0.1:5180
+Read: http://127.0.0.1:8090/AccessChain/agent-manifest.json (200)
+Read: http://127.0.0.1:8090/AccessChain/accesschain_journey.network.json (200)
+Read: http://127.0.0.1:8090/AccessChain/links.json (200)
+Read: http://127.0.0.1:8090/AccessChain/bridge/action-bridge.html (200)
+Read: http://127.0.0.1:8090/AccessChain/runtime/action-bridge.js (200)
+Read: http://127.0.0.1:8090/AccessChain/bridge/agent-manifest.json (200)
+
+What the partner's network can reach. It runs in this site's visitor's browser, on the visitor's key, and its instructions read every request.
+Its bridge shares no actions, so it gets none of the partner's website_* tools and answers only from its instructions.
+Its front agent's instructions start: "You are the Journey Coordinator for AccessChain. You help a traveler find out whether every essential segment of a journey is accessible according to available evidence."
+It runs on the visitor's model, or else this site's front-agent model, within this site's step limit. Below are the models it names:
+  - journey_coordinator (front agent): model alibaba/qwen3.8-flash, max_steps 12
+      website action list_supported_locations, if the partner's bridge shares it with this site
+      website action propose_journey_request, if the partner's bridge shares it with this site
+  - entrance_agent: model alibaba/qwen3.8-flash, max_steps 12
+      website action get_venue_entrances, if the partner's bridge shares it with this site
+      website action assess_venue_entrances, if the partner's bridge shares it with this site
+  - evidence_agent: model alibaba/qwen3.8-flash, max_steps 12
+      website action list_supported_journeys, if the partner's bridge shares it with this site
+  links.json: none
+
+Add to this site:
+  allowed_peers in agent-manifest.json: "http://127.0.0.1:8090"
+  tools of the calling agent: "http://127.0.0.1:8090/AccessChain/accesschain_journey"
+  link_labels in the .hocon: "http://127.0.0.1:8090/AccessChain/accesschain_journey": "AccessChain" (suggested; write your own)
+  Tool name the model sees: AccessChain_accesschain_journey
+
+OK: http://127.0.0.1:8090/AccessChain/accesschain_journey can be called from http://127.0.0.1:5180.
